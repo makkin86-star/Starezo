@@ -1,0 +1,1428 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>スタレゾ S4 ビルドシミュレーター（日本版）</title>
+<meta name="description" content="スターレゾナンス日本版S4全18流派の装備・刻印・イマジン編成＆必要素材計算＆Discord短縮URL共有ツール。">
+<meta property="og:title" content="スタレゾ S4 ビルドシミュレーター（日本版）">
+<meta property="og:description" content="全9クラス18流派対応！装備祈り強度・固定値合計・ルーン発動・必要素材を自動計算し、Discord短縮URLで友達に共有できます。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://makkin86-star.github.io/Starezo/builder.html">
+<meta property="og:site_name" content="スタレゾ S4 攻略ガイド">
+<meta name="theme-color" content="#2563eb">
+<style>
+:root{
+  --bg:#f2f4f9;--card:#ffffff;--card2:#f8faff;--ink:#1a202c;--sub:#5a6478;
+  --acc:#2563eb;--acc-soft:#eef2ff;--acc-ink:#27408f;
+  --ok:#16a34a;--ok-soft:#dcfce7;--ok-ink:#166534;
+  --ng:#94a3b8;--ng-soft:#f1f5f9;--ng-ink:#64748b;
+  --warn:#d97706;--warn-soft:#fffbeb;--bad:#dc2626;--bad-soft:#fef2f2;
+  --line:#e2e8f0;--shadow:0 2px 10px rgba(15,23,42,.05);
+  --nav-bg:rgba(255,255,255,.95);--th-bg:#f1f5f9;--zebra:#f8fafc;
+  --note-bg:#eff6ff;--gim-bg:#ffffff;--role-bg:#f8fafc;--wipe-bg:#fff7ed;
+  --check-bg:#f0fdf4;--route-bg:#f8fafc;--noimg-bg:#f1f5f9;--noimg-ink:#475569;
+  --pv-bg:#f8fafc;--rec-bg:#f5f3ff;--rec-ink:#6d28d9;--rec-bd:#c4b5fd;
+  --tag-bg:#ede9fe;--tag-ink:#5b21b6;
+}
+[data-theme="dark"]{
+  --bg:#18191c;--card:#23252a;--card2:#2b2d33;--ink:#f2f3f5;--sub:#a3aab8;
+  --acc:#7c94ff;--acc-soft:#2d3247;--acc-ink:#c7d2fe;
+  --ok:#22c55e;--ok-soft:#173324;--ok-ink:#86efac;
+  --ng:#64748b;--ng-soft:#2b2d33;--ng-ink:#94a3b8;
+  --warn:#f59e0b;--warn-soft:#332613;--bad:#ef4444;--bad-soft:#381c20;
+  --line:#363942;--shadow:0 2px 12px rgba(0,0,0,.28);
+  --nav-bg:rgba(24,25,28,.95);--th-bg:#2d3038;--zebra:#282a30;
+  --note-bg:#1c2738;--gim-bg:#292b31;--role-bg:#1f2126;--wipe-bg:#332217;
+  --check-bg:#192b21;--route-bg:#1f2126;--noimg-bg:#1f2126;--noimg-ink:#a3aab8;
+  --pv-bg:#202227;--rec-bg:#2f2547;--rec-ink:#c4b5fd;--rec-bd:#6d28d9;
+  --tag-bg:#352957;--tag-ink:#ddd6fe;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic",Meiryo,sans-serif;background:var(--bg);color:var(--ink);line-height:1.75;font-size:15.5px;-webkit-text-size-adjust:100%;-webkit-font-smoothing:antialiased}
+header{background:linear-gradient(135deg,#1e3282 0%,#4c2fc2 55%,#2563eb 100%);color:#fff;padding:16px 14px 15px}
+.hdr-in{max-width:820px;margin:0 auto}
+.site-tabs{display:inline-flex;flex-wrap:wrap;background:rgba(0,0,0,.24);padding:3px;border-radius:999px;gap:3px;margin-bottom:10px}
+.site-tabs a{color:rgba(255,255,255,.88);text-decoration:none;font-size:.8rem;font-weight:700;padding:5px 11px;border-radius:999px;transition:.15s}
+.site-tabs a.active{background:#fff;color:#1e3282;box-shadow:0 1px 4px rgba(0,0,0,.2)}
+.hdr-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+header h1{margin:0 0 4px;font-size:1.3rem;line-height:1.35;letter-spacing:-.01em}
+.hdr-meta{margin:4px 0 0;font-size:.82rem;opacity:.92;display:flex;flex-wrap:wrap;gap:4px 12px}
+.theme-btn{flex-shrink:0;background:rgba(255,255,255,.18);color:#fff;border:1px solid rgba(255,255,255,.32);border-radius:999px;padding:5px 11px;font-size:.78rem;font-weight:700;cursor:pointer}
+.back-bar{max-width:820px;margin:0 auto;padding:8px 12px 0;display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:.84rem}
+.back-link{display:inline-flex;align-items:center;gap:4px;text-decoration:none;color:var(--acc);font-weight:700}
+nav.sticky-nav{position:sticky;top:0;z-index:60;background:var(--nav-bg);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);box-shadow:0 2px 8px rgba(0,0,0,.06)}
+.nav-row{max-width:820px;margin:0 auto;overflow-x:auto;white-space:nowrap;-webkit-overflow-scrolling:touch;padding:8px 12px;scrollbar-width:none}
+.nav-row::-webkit-scrollbar{display:none}
+.nav-row a{display:inline-block;padding:6px 12px;margin-right:6px;border-radius:999px;background:var(--acc-soft);color:var(--acc-ink);text-decoration:none;font-size:.83rem;font-weight:700}
+.nav-row a.on{background:var(--ok-soft);color:var(--ok-ink)}
+.nav-row a.pv{background:var(--ng-soft);color:var(--ng-ink)}
+main{max-width:820px;margin:0 auto;padding:10px 12px 72px}
+section{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 14px;margin:14px 0;box-shadow:var(--shadow)}
+section.preview{background:var(--pv-bg);border:2px dashed var(--line)}
+h2{font-size:1.18rem;margin:0 0 10px;padding-bottom:8px;border-bottom:2px solid var(--acc);line-height:1.4;display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+h3{font-size:1.02rem;margin:18px 0 8px;padding-left:10px;border-left:4px solid var(--acc);line-height:1.4;display:flex;align-items:center;justify-content:space-between;gap:8px}
+h4{font-size:.96rem;margin:0 0 6px}
+p{margin:8px 0}
+a{color:var(--acc)}
+.d-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:12px 0}
+@media(min-width:680px){.d-grid{grid-template-columns:repeat(3,1fr);gap:12px}}
+.d-card{display:flex;flex-direction:column;text-decoration:none;color:var(--ink);background:var(--card2);border:1.5px solid var(--line);border-radius:14px;padding:12px 11px;transition:.15s}
+.d-card:hover,.d-card:active{border-color:var(--acc);transform:translateY(-1px);box-shadow:0 4px 12px rgba(59,109,240,.12)}
+.d-card.pv-card{border-style:dashed;opacity:.88}
+.d-card .d-top{display:flex;align-items:center;justify-content:space-between;gap:4px;margin-bottom:6px}
+.d-card .d-num{font-size:.72rem;font-weight:800;color:var(--sub)}
+.d-card .d-name{font-size:.98rem;font-weight:800;line-height:1.3;margin-bottom:4px;color:var(--ink)}
+.d-card .d-boss{font-size:.78rem;color:var(--sub);line-height:1.35}
+.d-card .d-drop{font-size:.74rem;color:var(--acc);font-weight:700;margin-top:auto;padding-top:6px}
+.quick-links{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:10px}
+.q-btn{display:flex;align-items:center;justify-content:center;gap:6px;text-decoration:none;background:var(--acc-soft);color:var(--acc-ink);font-weight:700;font-size:.85rem;padding:10px 8px;border-radius:12px;border:1px solid var(--line);text-align:center}
+.role-tabs{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 8px}
+.rtab{flex:1;min-width:84px;border:1.5px solid var(--line);background:var(--card2);color:var(--ink);border-radius:10px;padding:8px 6px;font-size:.84rem;font-weight:800;cursor:pointer;text-align:center;transition:.15s}
+.rtab.act[data-rt="t"]{background:#2563eb;color:#fff;border-color:#2563eb}
+.rtab.act[data-rt="h"]{background:#16a34a;color:#fff;border-color:#16a34a}
+.rtab.act[data-rt="d"]{background:#dc2626;color:#fff;border-color:#dc2626}
+.role-panel{display:none;background:var(--card2);border:1.5px solid var(--line);border-radius:12px;padding:12px 13px;margin-bottom:10px}
+.role-panel.show{display:block}
+.role-panel ul{margin:4px 0 0;padding-left:18px}
+.common-box{background:var(--note-bg);border-left:4px solid #3b82f6;border-radius:10px;padding:10px 12px;font-size:.9rem;margin-top:8px}
+.common-box ul{margin:4px 0 0;padding-left:18px}
+.top3{background:var(--warn-soft);border:1px solid rgba(217,119,6,.3);border-radius:12px;padding:12px 14px;margin:10px 0}
+.top3 h3{margin:0 0 6px;border:none;padding:0;font-size:.98rem;color:var(--warn)}
+.top3 ol{margin:0;padding-left:20px;font-size:.93rem}
+.top3 li{margin:4px 0}
+.gim-ctrl{display:flex;justify-content:flex-end;gap:6px;margin-bottom:8px}
+.mini-btn{background:var(--card2);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:4px 10px;font-size:.76rem;font-weight:700;cursor:pointer}
+details.gim{border:1px solid var(--line);border-radius:12px;margin:10px 0;background:var(--gim-bg);overflow:hidden}
+details.gim summary{list-style:none;cursor:pointer;padding:12px 13px;display:flex;align-items:center;gap:8px;font-weight:800;font-size:.93rem;line-height:1.4;user-select:none}
+details.gim summary::-webkit-details-marker{display:none}
+details.gim summary::after{content:"＋ 詳細";margin-left:auto;font-size:.71rem;font-weight:700;color:var(--acc);background:var(--acc-soft);padding:2px 8px;border-radius:999px;flex-shrink:0}
+details.gim[open] summary::after{content:"－ 閉じる"}
+details.gim[open] summary{border-bottom:1px solid var(--line);background:var(--card2)}
+.gim-body{padding:12px 13px}
+.num{display:inline-flex;align-items:center;justify-content:center;background:var(--acc);color:#fff;border-radius:50%;width:22px;height:22px;font-size:.74rem;font-weight:700;flex-shrink:0}
+.master-tag{display:inline-block;font-size:.67rem;font-weight:800;background:#7c3aed;color:#fff;padding:1px 6px;border-radius:5px;margin-left:4px;vertical-align:1px}
+.roles{list-style:none;margin:8px 0 0;padding:0}
+.roles li{margin:5px 0;padding:7px 9px;background:var(--role-bg);border-radius:9px;font-size:.9rem}
+.chip{display:inline-block;font-size:.71rem;font-weight:700;padding:1px 7px;border-radius:6px;color:#fff;margin-right:6px;vertical-align:1px}
+.chip.t{background:#2563eb}.chip.h{background:#16a34a}.chip.d{background:#dc2626}.chip.a{background:#64748b}
+.rec{display:inline-block;font-size:.67rem;border:1px solid var(--rec-bd);color:var(--rec-ink);border-radius:5px;padding:0 5px;margin-right:5px;background:var(--rec-bg);font-weight:700}
+.badge{display:inline-block;font-size:.7rem;font-weight:700;padding:2px 8px;border-radius:999px;color:#fff;vertical-align:middle}
+.b-ok{background:var(--ok)}.b-ng{background:var(--ng)}.b-today{background:var(--warn)}
+.b-p1{background:#2563eb}.b-p2{background:#16a34a}.b-p3{background:#d97706}.b-p4{background:#9333ea}
+.tag{display:inline-block;font-size:.72rem;font-weight:700;padding:1px 7px;border-radius:6px;background:var(--tag-bg);color:var(--tag-ink);margin-right:4px}
+.copy-btn{background:var(--acc-soft);color:var(--acc-ink);border:1px solid var(--line);border-radius:8px;padding:4px 9px;font-size:.74rem;font-weight:700;cursor:pointer}
+.meta-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:10px 0 12px}
+@media(min-width:600px){.meta-grid{grid-template-columns:repeat(4,1fr)}}
+.meta-item{background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:.82rem}
+.meta-item span{display:block;font-size:.7rem;color:var(--sub);font-weight:700;margin-bottom:2px}
+.meta-item b{font-size:.9rem}
+table{width:100%;border-collapse:collapse;font-size:.85rem;margin:10px 0;border-radius:10px;overflow:hidden}
+th,td{border:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:top}
+th{background:var(--th-bg);font-weight:700;white-space:nowrap}
+tr:nth-child(even) td{background:var(--zebra)}
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.box{border-radius:11px;padding:11px 13px;margin:10px 0;font-size:.9rem}
+.note{background:var(--note-bg);border-left:4px solid #3b82f6}
+.warn{background:var(--warn-soft);border-left:4px solid var(--warn)}
+.alert{background:var(--bad-soft);border-left:4px solid var(--bad)}
+.ok{background:var(--ok-soft);border-left:4px solid var(--ok)}
+.figs{display:grid;grid-template-columns:1fr;gap:10px;margin-top:10px}
+@media(min-width:600px){.figs.multi{grid-template-columns:repeat(2,1fr)}}
+figure{margin:0;background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:6px;position:relative}
+figure img{width:100%;height:auto;border-radius:7px;display:block;cursor:zoom-in}
+figure::after{content:"🔍 拡大";position:absolute;right:11px;top:11px;background:rgba(0,0,0,.62);color:#fff;font-size:.66rem;font-weight:700;padding:2px 7px;border-radius:999px;pointer-events:none}
+figcaption{font-size:.76rem;color:var(--sub);margin-top:5px;padding:0 2px;line-height:1.45}
+.src{font-size:.71rem}
+.noimg{background:var(--noimg-bg);border:1px dashed var(--ng);border-radius:10px;padding:11px;font-size:.86rem;color:var(--noimg-ink);margin:10px 0}
+.check{list-style:none;padding:0;margin:8px 0}
+.check li{margin:6px 0;padding:8px 10px;background:var(--check-bg);border:1px solid var(--line);border-radius:10px;font-size:.9rem}
+.check input{width:18px;height:18px;vertical-align:middle;margin-right:8px;accent-color:var(--ok)}
+.check label{display:flex;align-items:flex-start;cursor:pointer}
+.check input:checked + span{text-decoration:line-through;opacity:.62}
+.chk-stat{font-size:.76rem;font-weight:700;color:var(--ok);background:var(--ok-soft);padding:2px 8px;border-radius:999px}
+.check-reset{background:transparent;color:var(--sub);border:1px solid var(--line);border-radius:8px;padding:4px 10px;font-size:.75rem;cursor:pointer;margin-top:4px}
+.route{background:var(--route-bg);border:1px solid var(--line);border-radius:11px;padding:11px 13px;font-size:.89rem;margin:10px 0}
+.phase-card{border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:12px;padding:12px 13px;margin:10px 0;background:var(--card2)}
+.goal-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin:10px 0}
+.goal-card{display:block;text-decoration:none;color:var(--ink);background:var(--card2);border:1.5px solid var(--line);border-radius:12px;padding:11px;transition:.15s}
+.goal-card:hover{border-color:var(--acc)}
+.goal-card b{display:block;font-size:.92rem;margin:4px 0 2px}
+.goal-card span{font-size:.76rem;color:var(--sub)}
+.prog-wrap{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:11px 13px;margin:10px 0}
+.prog-top{display:flex;justify-content:space-between;font-size:.84rem;font-weight:700;margin-bottom:6px}
+.prog-bar{height:9px;background:var(--line);border-radius:999px;overflow:hidden}
+.prog-fill{height:100%;background:linear-gradient(90deg,#2563eb,#7c3aed);width:0%;transition:width .25s}
+.pager{display:flex;justify-content:space-between;gap:8px;margin-top:16px}
+.pager a{flex:1;text-align:center;text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 8px;font-size:.84rem;font-weight:700;color:var(--ink)}
+.grid2{display:grid;grid-template-columns:1fr;gap:12px}
+@media(min-width:640px){.grid2{grid-template-columns:1fr 1fr}}
+ul{padding-left:20px}
+li{margin:4px 0}
+.legend{font-size:.79rem;color:var(--sub)}
+footer{font-size:.78rem;color:var(--sub);padding:10px 14px 44px;max-width:820px;margin:0 auto;text-align:center}
+#lb{display:none;position:fixed;inset:0;z-index:200;background:rgba(0,0,0,.92);padding:16px;flex-direction:column;align-items:center;justify-content:center}
+#lb.open{display:flex}
+#lb img{max-width:100%;max-height:82vh;border-radius:8px}
+#lb p{color:#e5e7eb;font-size:.84rem;margin:10px 0 0;text-align:center}
+#totop{position:fixed;right:14px;bottom:18px;z-index:90;width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:1.05rem;font-weight:700;box-shadow:0 3px 10px rgba(0,0,0,.22);cursor:pointer;display:none}
+#totop.show{display:block}
+
+.b-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px;align-items:flex-end}
+.b-row label{flex:1;min-width:110px;display:flex;flex-direction:column;font-size:.74rem;color:var(--sub);font-weight:700;gap:3px}
+select,textarea{width:100%;padding:7px 8px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:.86rem;font-family:inherit}
+.slot-card{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:8px 0;background:var(--card2)}
+.slot-det summary{flex-wrap:wrap;gap:4px 8px}
+.slot-det.is-rune{border-left:4px solid #7c3aed}
+.slot-det.is-gyoko{border-left:4px solid #d97706}
+.slot-sub{font-size:.75rem;color:var(--sub);font-weight:600}
+.fixed-pill{background:var(--acc-soft);color:var(--acc-ink);padding:7px 10px;border-radius:8px;font-size:.82rem;border:1px solid var(--line);flex:1}
+.stat-bars{display:grid;grid-template-columns:repeat(auto-fit,minmax(95px,1fr));gap:6px;margin-top:6px}
+.st-pill{background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:7px 8px;text-align:center}
+.st-pill span{display:block;font-size:.71rem;color:var(--sub);font-weight:700}
+.st-pill b{font-size:.94rem}
+.btn-bar{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.act-btn{flex:1;min-width:130px;padding:9px 10px;border-radius:10px;border:none;background:var(--acc);color:#fff;font-weight:700;font-size:.83rem;cursor:pointer}
+.act-btn.sub{background:var(--acc-soft);color:var(--acc-ink);border:1px solid var(--line)}
+.preset-item{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;margin:6px 0;background:var(--card2);font-size:.85rem}
+.undo-bar{display:none;align-items:center;justify-content:space-between;gap:8px;background:var(--warn-soft);border:1px solid var(--warn);border-radius:10px;padding:8px 11px;margin-top:8px;font-size:.84rem}
+</style>
+<script>(function(){var s=localStorage.getItem('sr-theme');var d=s?s==='dark':window.matchMedia('(prefers-color-scheme: dark)').matches;if(d)document.documentElement.setAttribute('data-theme','dark');})();</script>
+</head><body>
+<header>
+<div class="hdr-in">
+<div class="site-tabs">
+<a href="index.html">🗺️ ダンジョン一覧</a>
+<a href="roadmap.html">🚀 育成ロードマップ</a>
+<a href="roadmap.html#routine">📅 日課・週課</a>
+<a href="reference.html">📊 数値資料</a>
+<a href="builder.html" class="active">🛠️ ビルド</a>
+</div>
+<div class="hdr-top">
+<div>
+<h1>🛠️ スタレゾ S4 ビルドシミュレーター</h1>
+<div class="hdr-meta"><span>📅 日本版S4確認：2026/11/30</span><span>⚠️ マスター12/14〜・レイド等の将来装備を含む</span></div>
+</div>
+<button id="themeBtn" class="theme-btn" type="button">🌙</button>
+</div>
+</div>
+</header>
+<main>
+<div id="noticeBox" style="display:none"></div>
+
+<section>
+<h2>1. 流派とプリセットを選ぶ</h2>
+<div class="b-row">
+  <label style="flex:2">クラス・流派<select id="specSel"></select></label>
+</div>
+<div class="btn-bar">
+  <button type="button" class="act-btn" id="btnEndPreset">👑 最終目標（暁光380＋ルーン370）</button>
+  <button type="button" class="act-btn sub" id="btnP1Preset">🔰 開始目標（全身Lv320）</button>
+</div>
+<div class="b-row" id="gyokoRouteWrap" style="display:none">
+  <label>暁光武器の入手ルート（暁光選択時のみ）
+    <select id="gyokoRouteSel">
+      <option value="upgrade">蒼海Lv280からアップグレード（光コア20）</option>
+      <option value="direct">直接製作（闇コア120＋ルーノ10万）</option>
+    </select>
+  </label>
+</div>
+<div class="undo-bar" id="undoBar">
+  <span>流派・プリセットを変更しました</span>
+  <button type="button" class="mini-btn" id="btnUndo">↩ 変更前に戻す</button>
+</div>
+</section>
+
+<section id="resultSec">
+<h2>2. 固定値合計・ルーン発動・共有</h2>
+<div id="statSummary"></div>
+<div class="btn-bar">
+  <button type="button" class="act-btn" id="btnCopyUrl">🔗 Discord用短縮URLコピー</button>
+  <button type="button" class="act-btn sub" id="btnCopyText">📋 Discord用テキストコピー</button>
+  <button type="button" class="act-btn sub" id="btnSavePreset">💾 端末に保存</button>
+</div>
+<div id="manualCopyWrap" style="display:none;margin-top:8px">
+  <label style="font-size:.78rem;color:var(--sub);font-weight:700">手動コピー欄</label>
+  <textarea id="manualCopyText" rows="4" readonly></textarea>
+</div>
+</section>
+
+<section>
+<h2>3. 部位ごとの装備編集（タップで展開）</h2>
+<p class="legend">ルーン防具の2枠・通常金武器のペアはゲーム仕様に準拠。変更したい部位だけタップしてください。</p>
+<div id="slotsWrap"></div>
+</section>
+
+<section>
+<h2>4. バトルイマジン（2枠）</h2>
+<div id="imaginesWrap"></div>
+</section>
+
+<section>
+<details class="gim"><summary><span>📦 必要素材・素体・周回先を見る</span></summary>
+  <div class="gim-body" id="matSummary"></div>
+</details>
+<details class="gim"><summary><span>💾 保存済みプリセット一覧</span></summary>
+  <div class="gim-body" id="presetList"></div>
+</details>
+</section>
+</main>
+<footer>最終確認日：2026年11月30日 ／ <a href="index.html">ダンジョン一覧</a> ・ <a href="roadmap.html">育成ロードマップ</a> ・ <a href="reference.html">数値資料</a> ・ <a href="builder.html">ビルド</a></footer>
+<script>
+(function(){
+  var r=document.documentElement,tb=document.getElementById('themeBtn');
+  function upd(){tb.textContent=r.getAttribute('data-theme')==='dark'?'☀️ ライト':'🌙 ダーク';}
+  upd();
+  tb.addEventListener('click',function(){
+    var dark=r.getAttribute('data-theme')==='dark';
+    if(dark){r.removeAttribute('data-theme');localStorage.setItem('sr-theme','light');}
+    else{r.setAttribute('data-theme','dark');localStorage.setItem('sr-theme','dark');}
+    upd();
+  });
+})();
+</script>
+<script>
+// Starezo S4 Build Planner - Master Data v2
+// Verified against blueprotocol-fan.com/sr-raid-gear/ & GameWith class stat tables (2026-11-30).
+// NOTE: All numeric tables assume 装備完成度100 (Perfection 100).
+const S4_DATA = {
+  subStats: ['会心', 'ファスト', '幸運', '器用さ', '万能'],
+
+  // 11 equipment slots
+  slots: [
+    { id: 'weapon',  name: '武器',       kind: 'weapon', runeOk: false, sigilGroup: 'wep_acc', drop: '遠天の神檻(12/3〜)' },
+    { id: 'helm',    name: 'ヘルム',     kind: 'armor',  runeOk: true,  sigilGroup: 'armor',   drop: '迷妄・巨竜の爪痕' },
+    { id: 'body',    name: '胴部',       kind: 'armor',  runeOk: true,  sigilGroup: 'armor',   drop: '荒廃の庭' },
+    { id: 'glove',   name: 'ガントレット', kind: 'armor', runeOk: true,  sigilGroup: 'armor',   drop: '鏡中の審判' },
+    { id: 'boots',   name: '靴',         kind: 'armor',  runeOk: true,  sigilGroup: 'armor',   drop: '迷妄・暗霧要塞' },
+    { id: 'braceL',  name: '腕輪-左',    kind: 'brace',  runeOk: true,  sigilGroup: 'brace',   drop: '迷妄・流月の野' },
+    { id: 'braceR',  name: '腕輪-右',    kind: 'brace',  runeOk: true,  sigilGroup: 'brace',   drop: '迷妄・流月の野' },
+    { id: 'ear',     name: '耳飾り',     kind: 'acc',    runeOk: false, sigilGroup: 'wep_acc', drop: '鏡中の審判' },
+    { id: 'neck',    name: '首飾り',     kind: 'acc',    runeOk: false, sigilGroup: 'wep_acc', drop: '迷妄・巨竜の爪痕' },
+    { id: 'ring',    name: '指輪',       kind: 'acc',    runeOk: false, sigilGroup: 'wep_acc', drop: '荒廃の庭' },
+    { id: 'charm',   name: '護符',       kind: 'acc',    runeOk: false, sigilGroup: 'brace',   drop: '迷妄・暗霧要塞' }
+  ],
+
+  // Forbidden evolution sub-stats on NORMAL non-weapon gear (30 entries, does NOT apply to 改鋳3枠目 or ルーン装備)
+  forbiddenSub: {
+    helm:   { 筋力: '万能',   敏捷: 'ファスト', 知力: '会心' },
+    body:   { 筋力: '幸運',   敏捷: '器用さ',   知力: '会心' },
+    glove:  { 筋力: 'ファスト', 敏捷: '会心',   知力: '万能' },
+    boots:  { 筋力: '器用さ', 敏捷: '会心',     知力: '幸運' },
+    ear:    { 筋力: '器用さ', 敏捷: 'ファスト', 知力: '万能' },
+    neck:   { 筋力: 'ファスト', 敏捷: '器用さ', 知力: '幸運' },
+    ring:   { 筋力: '幸運',   敏捷: '万能',     知力: '器用さ' },
+    braceL: { 筋力: '会心',   敏捷: '万能',     知力: 'ファスト' },
+    braceR: { 筋力: '会心',   敏捷: '幸運',     知力: '器用さ' },
+    charm:  { 筋力: '万能',   敏捷: '幸運',     知力: 'ファスト' }
+  },
+
+  // Base stats at perfection 100
+  gearStats: {
+    normal_armor: {
+      320: { prayer: 120, main: 552, s1: 6000,  s2: 3000,  reforge: 1800, reforge100: 50,  reforgePick: 5,  cat: '恒常型触媒石', catCost: 5 },
+      340: { prayer: 201, main: 585, s1: 8000,  s2: 4000,  reforge: 2400, reforge100: 66,  reforgePick: 5,  cat: '精制型触媒石', catCost: 6 },
+      360: { prayer: 300, main: 650, s1: 13500, s2: 6750,  reforge: 4050, reforge100: 66,  reforgePick: 5,  cat: '特異型触媒石', catCost: 9 }
+    },
+    rune_armor: {
+      340: { prayer: 201, main: 585, s1: 8000,  s2: 8000,  reforge: 2400, reforge100: 66,  reforgePick: 5,  alloy340: 60 },
+      350: { prayer: 201, main: 617, s1: 10750, s2: 10750, reforge: 2400, reforge100: 66,  reforgePick: 5,  alloy340: 60, crys340: 20 },
+      360: { prayer: 300, main: 650, s1: 13500, s2: 13500, reforge: 4050, reforge100: 66,  reforgePick: 5,  alloy360: 80 },
+      365: { prayer: 300, main: 682, s1: 14250, s2: 14250, reforge: 4050, reforge100: 66,  reforgePick: 5,  alloy360: 80, crys360: 25 },
+      370: { prayer: 300, main: 715, s1: 14875, s2: 14875, reforge: 4050, reforge100: 66,  reforgePick: 5,  alloy360: 80, crys360: 50 }
+    },
+    normal_weapon: {
+      320: { prayer: 120, atk: 323, main: 552, s1: 12000, s2: 6000,  reforge: 3600, reforge100: 100, reforgePick: 10, cat: '恒常型触媒石', catCost: 10 },
+      340: { prayer: 201, atk: 342, main: 585, s1: 16000, s2: 8000,  reforge: 4800, reforge100: 132, reforgePick: 10, cat: '精制型触媒石', catCost: 12 },
+      360: { prayer: 300, atk: 380, main: 650, s1: 27000, s2: 13500, reforge: 8100, reforge100: 132, reforgePick: 10, cat: '特異型触媒石', catCost: 18 }
+    },
+    raid_weapon: {
+      // Base: 完成度100のLv340/360金武器 + ルーノ20,000/50,000 + 清輝の熾金50/100
+      350: { prayer: 252, atk: 361, main: 617, s1: 21500, s2: 21500, reforge: 0, shikin: 50,  luno: 20000, baseWepLv: 340, reforge100: 132 },
+      370: { prayer: 375, atk: 433, main: 741, s1: 35000, s2: 35000, reforge: 0, shikin: 100, luno: 50000, baseWepLv: 360, reforge100: 132 }
+    },
+    gyoko_weapon: {
+      // UG from 蒼海280: lightCore 20 + darkCore (0/8/44/90) + shikin (0/0/50/150)
+      // Direct craft: darkCore 120 + luno 100,000 + above darkCore & shikin
+      320: { prayer: 180, atk: 337, main: 600, s1: 6000,  s2: 6000,  reforge: 0, lightCore: 20, darkCore: 0,  shikin: 0 },
+      340: { prayer: 252, atk: 361, main: 617, s1: 8000,  s2: 8000,  reforge: 0, lightCore: 20, darkCore: 8,  shikin: 0 },
+      360: { prayer: 375, atk: 433, main: 741, s1: 10750, s2: 10750, reforge: 0, lightCore: 20, darkCore: 44, shikin: 50 },
+      380: { prayer: 525, atk: 475, main: 812, s1: 17500, s2: 17500, reforge: 0, lightCore: 20, darkCore: 90, shikin: 150 }
+    }
+  },
+
+  gyokoCommonRare: ['会心+6%', 'ファスト+6%', '幸運+6%', '器用さ+6%', '万能+8%'],
+
+  normalRare: {
+    weapon: {
+      筋力: ['対ボスダメージ+3.5%', '物理攻撃力+3.5%', '攻撃速度+3.5%', 'ブレイク効率+18%'],
+      敏捷: ['対ボスダメージ+3.5%', '物理攻撃力+3.5%', '攻撃速度+3.5%', '詠唱速度+7%'],
+      知力: ['対ボスダメージ+3.5%', '魔法攻撃力+3.5%', '攻撃速度+3.5%', '詠唱速度+7%']
+    },
+    acc: {
+      筋力: ['対ボスダメージ+2%', '物理攻撃力+2%', '攻撃速度+2%', 'ブレイク効率+9%'],
+      敏捷: ['対ボスダメージ+2%', '物理攻撃力+2%', '攻撃速度+2%', '詠唱速度+4%'],
+      知力: ['対ボスダメージ+2%', '魔法攻撃力+2%', '攻撃速度+2%', '詠唱速度+4%']
+    },
+    helm:   ['詠唱速度+2%', 'HP上限+4000~6000', '物理防御力+240~400', '全属性耐性+120~200'],
+    body:   ['バリア強度+4%', 'HP上限+4000~6000', '物理防御力+240~400', '全属性耐性+120~200'],
+    glove:  ['攻撃速度+1%', 'HP上限+4000~6000', '物理防御力+240~400', '全属性耐性+120~200'],
+    boots:  ['移動速度+400', 'HP上限+4000~6000', '物理防御力+240~400', '全属性耐性+120~200'],
+    brace:  ['回復力+4%', 'HP上限+4000~6000', '物理防御力+240~400', '全属性耐性+120~200']
+  },
+
+  // S4 Sigils [通常, 精, 極] (Representative main S4 sigils)
+  sigils: {
+    wep_acc: [
+      { id: 'none', name: '未装着', stats: {} },
+      { id: 'lapis_str', name: '【赤】ラプシスの刻印 (筋力)', stats: { 全属性攻撃力: [101,112,123], 筋力: [133,140,147] } },
+      { id: 'lapis_int', name: '【赤】ラプシス・白夜の刻印 (知力)', stats: { 全属性攻撃力: [101,112,123], 知力: [133,140,147] } },
+      { id: 'lapis_agi', name: '【赤】ラプシス・極夜の刻印 (敏捷)', stats: { 全属性攻撃力: [101,112,123], 敏捷: [133,140,147] } },
+      { id: 'host',      name: '【金】夢現の宿主の刻印', stats: { 全属性攻撃力: [92,101,112] } }
+    ],
+    armor: [
+      { id: 'none', name: '未装着', stats: {} },
+      { id: 'vanguard', name: '【金】渓谷の尖兵 (会心/万能)', stats: { 会心: [4040,4300,4560], 万能: [3520,3780,4040] } },
+      { id: 'cultist',  name: '【金】貝を集めし邪教徒 (ファスト/万能)', stats: { ファスト: [4040,4300,4560], 万能: [3520,3780,4040] } },
+      { id: 'wanderer', name: '【金】流浪の旅人 (幸運/万能)', stats: { 幸運: [4040,4300,4560], 万能: [3520,3780,4040] } },
+      { id: 'shadow',   name: '【金】渓流の異影 (器用さ/万能)', stats: { 器用さ: [4040,4300,4560], 万能: [3520,3780,4040] } }
+    ],
+    brace: [
+      { id: 'none', name: '未装着', stats: {} },
+      { id: 'fighter', name: '【紫】渓谷の闘技者 (会心/万能)', stats: { 会心: [3000,3260,3520], 万能: [2480,2740,3000] } },
+      { id: 'sage',    name: '【紫】ゴブリンセージ (ファスト/万能)', stats: { ファスト: [3000,3260,3520], 万能: [2480,2740,3000] } },
+      { id: 'hunter',  name: '【紫】渓谷の遊猟者 (幸運/万能)', stats: { 幸運: [3000,3260,3520], 万能: [2480,2740,3000] } },
+      { id: 'fin',     name: '【紫】ダークリバーフィン (器用さ/万能)', stats: { 器用さ: [3000,3260,3520], 万能: [2480,2740,3000] } }
+    ]
+  },
+
+  // S4 + Legacy Battle Imagines (G0..G5)
+  // flatPassive: added to fixed totals; pctEffects: shown separately in 割合・条件付き効果
+  imagines: [
+    { id: 'none', name: '未選択', summary: () => '未選択', flat: () => ({}), pct: () => null },
+    { id: 'shokuka', name: '【S4ガシャ金】触花の残影',
+      summary: g => `器用さ特化：全属性攻UP＋器用さ90%到達でクラススキル単体+${[15,18,21,24,27,30][g]}%（P:器用さ最大+${[6,7.8,9.6,11.4,13.2,15][g]}%）`,
+      flat: () => ({}), pct: g => `触花の残影 G${g}: 器用さ最大+${[6,7.8,9.6,11.4,13.2,15][g]}%（条件付き） / 発動中クラススキル単体+${[15,18,21,24,27,30][g]}%` },
+    { id: 'genka', name: '【S4ガシャ金】幻花の残骸',
+      summary: g => `ファスト特化：全属性攻UP＋ファスト90%到達でCD-${[15,18,21,24,27,30][g]}%（P:ファスト最大+${[6,7.8,9.6,11.4,13.2,15][g]}%）`,
+      flat: () => ({}), pct: g => `幻花の残骸 G${g}: ファスト最大+${[6,7.8,9.6,11.4,13.2,15][g]}%（条件付き） / 発動中CD-${[15,18,21,24,27,30][g]}%` },
+    { id: 'tsukikage', name: '【S4ガシャ金】月影と陽炎',
+      summary: g => `幸運特化：発動中 幸運+${[5,6,7,8,9,10][g]}%＆発生率+${[35,42,49,56,63,70][g]}%（P:幸運一撃で魔法追撃/祝福）`,
+      flat: () => ({}), pct: g => `月影と陽炎 G${g}: 発動中 幸運+${[5,6,7,8,9,10][g]}%・発生率+${[35,42,49,56,63,70][g]}%` },
+    { id: 'tonatiuh', name: '【S4ガシャ金】トナティウ',
+      summary: g => `通常攻撃特化：20秒間 通常攻撃に+${[50,60,70,80,90,100][g]}%追撃（CD${[90,90,90,75,75,60][g]}s）`,
+      flat: () => ({}), pct: g => `トナティウ G${g}: 発動中 通常攻撃追撃+${[50,60,70,80,90,100][g]}%` },
+    { id: 'keiryu', name: '【S4ボス金】渓流の異影',
+      summary: g => `15秒木杭設置でダメ拡散（P:筋/知/敏+${[6,7.8,9.6,11.4,13.2,15][g]}%）`,
+      flat: () => ({}), pct: g => `渓流の異影 G${g}: 常時 筋力/知力/敏捷+${[6,7.8,9.6,11.4,13.2,15][g]}%` },
+    { id: 'ruro', name: '【S4ボス金】流浪の旅人',
+      summary: g => `20秒間 幸運+${[10,12,14,16,18,20][g]}%（P:幸運+${[35840,46592,57344,68096,78848,89600][g].toLocaleString()}）`,
+      flat: g => ({ 幸運: [35840,46592,57344,68096,78848,89600][g] }), pct: g => `流浪の旅人 G${g}: 発動中 幸運+${[10,12,14,16,18,20][g]}%（固定値は上表に加算済）` },
+    { id: 'kai', name: '【S4ボス金】貝を集めし邪教徒',
+      summary: g => `20秒間 会心+${[10,12,14,16,18,20][g]}%（P:会心+${[35840,46592,57344,68096,78848,89600][g].toLocaleString()}）`,
+      flat: g => ({ 会心: [35840,46592,57344,68096,78848,89600][g] }), pct: g => `貝を集めし邪教徒 G${g}: 発動中 会心+${[10,12,14,16,18,20][g]}%（固定値は上表に加算済）` },
+    { id: 'senpei', name: '【S4ボス金】渓谷の尖兵',
+      summary: g => `PT支援(タンク向け)：周囲10名の全属性ボーナス+${[3.5,4.2,4.9,5.6,6.3,7][g]}%〜（レジストで加算）`,
+      flat: () => ({}), pct: g => `渓谷の尖兵 G${g}: 発動中 PT全属性ボーナス+${[3.5,4.2,4.9,5.6,6.3,7][g]}%〜` },
+    { id: 'yume', name: '【S4ボス金】夢現の宿主',
+      summary: g => `PT支援：最大HP${[50,60,70,80,90,100][g]}%シールド＋周囲10名の攻撃力+${[6,7.2,8.4,9.6,10.8,12][g]}%`,
+      flat: () => ({}), pct: g => `夢現の宿主 G${g}: 発動中 PT攻撃力+${[6,7.2,8.4,9.6,10.8,12][g]}%` },
+    { id: 'tina', name: '【S1〜3流用】ティナ', summary: () => '支援定番（響奏など）', flat: () => ({}), pct: () => 'ティナ（過去シーズン流用）' },
+    { id: 'gatogrif', name: '【S1〜3流用】ガトグリフ', summary: () => '支援定番（響奏など）', flat: () => ({}), pct: () => 'ガトグリフ（過去シーズン流用）' },
+    { id: 'igoreus', name: '【S1〜3流用】イゴレウス', summary: () => '火力定番（鷹弓・雷刃・炎舞・氷牙・乱風など）', flat: () => ({}), pct: () => 'イゴレウス（過去シーズン流用）' },
+    { id: 'rolora', name: '【S1〜3流用】ロローラ', summary: () => '火力定番（鷹弓・雷刃・炎舞など）', flat: () => ({}), pct: () => 'ロローラ（過去シーズン流用）' },
+    { id: 'boyce', name: '【S1〜3流用】ボイス', summary: () => '氷牙などの流用候補', flat: () => ({}), pct: () => 'ボイス（過去シーズン流用）' }
+  ],
+
+  // 9 Classes / 18 Specs
+  // fixedStats: Game-assigned 2-stat pair used by ルーン防具 & 通常金武器 (aligned with GameWith class table)
+  // set2Full / set4Full: Full exact wording including duration/cooldown/stack limits (C-005)
+  specs: [
+    { id:'sb_rai', cls:'ストームブレイド', name:'雷刃型', role:'アタッカー', main:'敏捷', fixedStats:['会心','器用さ'], recImg:['igoreus','rolora'],
+      set2:'雷閃で究極CD-1s／究極で無窮雷陣CD-5s',
+      set2Full:'雷閃を発動するたび究極スキルの残りリキャスト-1秒。究極スキルを発動するたび無窮雷陣の残りリキャスト-5秒。',
+      set4:'一閃・飛雷系が会心時、最終ダメ+15%',
+      set4Full:'一閃、飛雷およびその強化スキル(墜竜閃、瞬影斬)が会心時、最終ダメージ+15%。',
+      rare3:['敏捷+6%','物理攻撃力+8%','物理ダメージ+8%','雷属性ボーナス+8%','会心ダメージ+15%'],
+      rare4:['物理増強+4%','雷印消費スキル物理増強+5%','無窮雷陣中物理増強+6%'] },
+    { id:'sb_tsuki', cls:'ストームブレイド', name:'月影型', role:'アタッカー', main:'敏捷', fixedStats:['幸運','ファスト'], recImg:['tsukikage','ruro'],
+      set2:'刻印回復中、幸運一撃ダメ倍率+30%',
+      set2Full:'刻印回復の効果中、幸運の一撃ダメージ倍率+30%。',
+      set4:'月影殺メイン命中時、千雷CD-0.7s',
+      set4Full:'月影殺がメイン対象にダメージを与えると、千雷の残りリキャスト-0.7秒。',
+      rare3:['敏捷+6%','物理攻撃力+8%','物理ダメージ+8%','雷属性ボーナス+8%','幸運+6%'],
+      rare4:['物理増強+4%','マスタリースキル物理増強+5%','千雷中物理増強+6%'] },
+    { id:'fm_hyoga', cls:'フロストメイジ', name:'氷牙型', role:'アタッカー', main:'知力', fixedStats:['会心','幸運'], recImg:['igoreus','boyce'],
+      set2:'フロストファング＆メテオ会心ダメ+15%',
+      set2Full:'フロストファングとメテオストームの会心ダメージ+15%。',
+      set4:'幸運一撃80回でブリザード発動＆知力UP',
+      set4Full:'幸運の一撃が80回発生するたび、次にダメージを与えるとブリザードを1回発動する（10秒に1回まで）。ブリザードを召喚するたび知力+2.5%、持続15秒、最大3スタック。',
+      rare3:['知力+6%','魔法攻撃力+8%','魔法ダメージ+8%','氷属性ボーナス+8%','会心ダメージ+15%'],
+      rare4:['魔法増強+4%','パーマフロスト中魔法増強+6%','幸運の一撃魔法増強+6%'] },
+    { id:'fm_soten', cls:'フロストメイジ', name:'霜天型', role:'アタッカー', main:'知力', fixedStats:['器用さ','ファスト'], recImg:['shokuka','genka'],
+      set2:'パーマフロスト中、詠唱加速＆最大時知力+5%',
+      set2Full:'パーマフロストの効果中、詠唱速度が毎秒2%、最大10%までアップする。効果が最大に達すると知力+5%。',
+      set4:'2回毎に「狂澜」（タイドプール必中会心）',
+      set4Full:'パーマフロストを2回使用するたび狂澜を獲得（戦闘開始時も即獲得）。次のパーマフロスト効果中、タイドプールは必ず会心になり幸運の一撃を発動できる。',
+      rare3:['知力+6%','魔法攻撃力+8%','魔法ダメージ+8%','氷属性ボーナス+8%','詠唱速度+10%'],
+      rare4:['魔法増強+4%','パーマフロスト中魔法増強+6%','持続ダメスキル魔法増強+6%'] },
+    { id:'ts_soen', cls:'ツインストライカー', name:'双炎型', role:'アタッカー', main:'筋力', fixedStats:['幸運','器用さ'], recImg:['tsukikage','ruro'],
+      set2:'究極で双炎ランクS即獲得＆15秒攻撃+12%',
+      set2Full:'究極スキルを使用すると双炎ランクSを即座に獲得し、15秒間攻撃力+12%。',
+      set4:'バーニングギア中のランク獲得毎にCD短縮',
+      set4Full:'バーニングギアの効果中、双炎ランクを1回獲得するごとに、バーニングギア終了時のリキャストを1.5秒短縮する（最大10秒）。',
+      rare3:['筋力+6%','物理攻撃力+8%','物理ダメージ+8%','火属性ボーナス+8%','幸運の一撃ダメ倍率+20%'],
+      rare4:['物理増強+4%','幸運の一撃物理増強+5%','バーニングギア中物理増強+5%'] },
+    { id:'ts_enbu', cls:'ツインストライカー', name:'炎舞型', role:'アタッカー', main:'筋力', fixedStats:['会心','ファスト'], recImg:['igoreus','rolora'],
+      set2:'バーニングラッシュ等、物理防御30%無視',
+      set2Full:'バーニングラッシュ（最後の一撃を含む）、フレイムスピンのダメージは対象の物理防御力を30%無視する。',
+      set4:'熱き戦意でイグニッション延長＆CD短縮',
+      set4Full:'熱き戦意状態に入るとイグニッション効果時間を延長、終了時にリキャスト短縮。延長/短縮時間は 5秒×(1+ファスト%)。',
+      rare3:['筋力+6%','物理攻撃力+8%','物理ダメージ+8%','火属性ボーナス+8%','会心ダメージ+15%'],
+      rare4:['物理増強+4%','マスタリースキル物理増強+5%','イグニッション中物理増強+5%'] },
+    { id:'gl_reppu', cls:'ゲイルランサー', name:'烈風型', role:'アタッカー', main:'筋力', fixedStats:['ファスト','器用さ'], recImg:['shokuka','kai'],
+      set2:'勇心消費8回で龍撃陣／回復100で風姿CD-1s',
+      set2Full:'勇心を消費するスキルを8回使用するごとに龍撃陣を自動で1回発射。勇心を100pt回復するたび風姿卓絶の残りリキャスト-1秒。',
+      set4:'瞬影螺旋3回毎に3回目が2回ダメージ',
+      set4Full:'瞬影螺旋を3回発動するたび、3回目は2回ダメージを与える。',
+      rare3:['筋力+6%','物理攻撃力+8%','物理ダメージ+8%','風属性ボーナス+8%','会心ダメージ+15%'],
+      rare4:['物理増強+4%','風姿卓絶中物理増強+6%','マスタリースキル物理増強+5%'] },
+    { id:'gl_ranpu', cls:'ゲイルランサー', name:'乱風型', role:'アタッカー', main:'筋力', fixedStats:['会心','幸運'], recImg:['igoreus','ruro'],
+      set2:'風怒に新効果：幸運+6%',
+      set2Full:'風怒に新効果：幸運+6%。',
+      set4:'風怒を2スタック可能（追加分30%）',
+      set4Full:'風怒を2スタックできる（ただし追加スタックによる効果は30%）。',
+      rare3:['筋力+6%','物理攻撃力+8%','物理ダメージ+8%','風属性ボーナス+8%','幸運の一撃ダメ倍率+20%'],
+      rare4:['物理増強+4%','風姿卓絶中物理増強+6%','幸運の一撃物理増強+6%'] },
+    { id:'hg_goshin', cls:'ヘヴィガーディアン', name:'剛身型', role:'タンク', main:'筋力', fixedStats:['万能','器用さ'], recImg:['senpei','yume'],
+      set2:'砕星衝命中で6秒間その対象から被ダメ-5%',
+      set2Full:'砕星衝が対象に命中すると、6秒間その対象から受けるダメージが5%低下する。',
+      set4:'砂塵外套メイン命中で20%で晶義+1',
+      set4Full:'砂塵外套がメイン対象にダメージを与えると、20%の確率で晶義を1つ獲得する。',
+      rare3:['筋力+6%','物理攻撃力+12%','物理ダメージ+8%','岩属性ボーナス+8%','バリア強度+15%'],
+      rare4:['物理増強+4%','魔法軽減+6%','憤怒状態時物理増強+8%'] },
+    { id:'hg_goshu', cls:'ヘヴィガーディアン', name:'剛守型', role:'タンク', main:'筋力', fixedStats:['器用さ','幸運'], recImg:['senpei','yume'],
+      set2:'巨岩の轟撃発動で砂塵外套CD-0.5s',
+      set2Full:'巨岩の轟撃を発動すると、砂塵外套の残りリキャスト-0.5秒。',
+      set4:'砂塵外套中、岩塊撃が必ず弱点攻撃',
+      set4Full:'砂塵外套の効果中、岩塊撃は必ず弱点攻撃を発動する。',
+      rare3:['筋力+6%','物理攻撃力+12%','物理ダメージ+8%','岩属性ボーナス+8%','幸運+6%'],
+      rare4:['物理増強+4%','魔法軽減+6%','護刃の衝撃中物理増強+8%'] },
+    { id:'da_rokyu', cls:'ディバインアーチャー', name:'狼弓型', role:'アタッカー', main:'敏捷', fixedStats:['ファスト','器用さ'], recImg:['shokuka','tonatiuh'],
+      set2:'ハウリングボルト命中でメンタルフォーカスCD短縮',
+      set2Full:'ハウリングボルトがダメージを与えると、メンタルフォーカスの残りリキャスト-0.05秒（1回のリキャストで最大6秒短縮）。',
+      set4:'メンタルフォーカス中、器用さ1%毎に会心ダメ+0.3%',
+      set4Full:'メンタルフォーカスの効果中、器用さ1%につき会心ダメージ+0.3%。',
+      rare3:['敏捷+6%','物理攻撃力+8%','物理ダメージ+8%','光属性ボーナス+8%','会心ダメージ+15%'],
+      rare4:['物理増強+4%','メンタルフォーカス中物理増強+6%','狼ダメ物理増強+5%'] },
+    { id:'da_takakyu', cls:'ディバインアーチャー', name:'鷹弓型', role:'アタッカー', main:'敏捷', fixedStats:['会心','ファスト'], recImg:['igoreus','rolora'],
+      set2:'クアッドブラストで会心ダメ+3%（最大4層）',
+      set2Full:'クアッドブラストを使用すると会心ダメージ+3%、持続10秒、最大4スタック。',
+      set4:'フォーカス中の爆裂矢爆発でエナジーショットCD短縮',
+      set4Full:'メンタルフォーカスの効果中、爆裂矢が爆発するたび爆発スタック数×0.5秒エナジーショットのCD短縮（最大10秒）。',
+      rare3:['敏捷+6%','物理攻撃力+8%','物理ダメージ+8%','光属性ボーナス+8%','会心ダメージ+15%'],
+      rare4:['物理増強+4%','メンタルフォーカス中物理増強+6%','臣鷹出撃物理増強+5%'] },
+    { id:'sf_kosai', cls:'シールドファイター', name:'光砕型', role:'タンク', main:'筋力', fixedStats:['会心','器用さ'], recImg:['senpei','yume'],
+      set2:'レコニング命中で「畏光」（付与者への攻撃-5%）',
+      set2Full:'レコニング、ブレイズレコニングが命中した対象に「畏光」を付与（付与者に対する攻撃力-5%、5秒間持続）。',
+      set4:'畏光が全員に有効化＆付与者へさらに+5%',
+      set4Full:'畏光の効果がパーティ全員に対して有効になり（重複不可・同時1つのみ）、付与者に対する攻撃力低下効果がさらに+5%。',
+      rare3:['筋力+6%','物理攻撃力+12%','物理ダメージ+8%','光属性ボーナス+8%','物理防御力+15%'],
+      rare4:['物理増強+4%','魔法軽減+6%','ブレイヴバッシュ中物理増強+8%'] },
+    { id:'sf_kotate', cls:'シールドファイター', name:'光盾型', role:'タンク', main:'筋力', fixedStats:['ファスト','器用さ'], recImg:['senpei','yume'],
+      set2:'各エネミーから受ける最初のダメージ-60%',
+      set2Full:'各エネミーから受ける最初のダメージ-60%。',
+      set4:'メイン20回命中で光盾障壁（聖印対象から被ダメ軽減）',
+      set4Full:'メイン対象に20回ダメージを与えると光盾障壁を1スタック獲得。聖印を持つ対象から自身が受けるダメージを1スタックにつき0.5%軽減。',
+      rare3:['筋力+6%','物理攻撃力+12%','物理ダメージ+8%','光属性ボーナス+8%','HP上限+15%'],
+      rare4:['物理増強+4%','魔法軽減+6%','光盾障壁中物理増強+8%'] },
+    { id:'vo_isaki', cls:'ヴァーダントオラクル', name:'威咲型', role:'ヒーラー', main:'知力', fixedStats:['幸運','器用さ'], recImg:['tsukikage','ruro'],
+      set2:'スタッグチャージで8秒被ダメ-15%＆エネルギー回復',
+      set2Full:'スタッグチャージを発動すると、8秒間受けるダメージ-15%、1秒ごとにエネルギーを2pt回復する。',
+      set4:'リジェネイトパルスで20秒幸運一撃+20%＆茨即爆',
+      set4Full:'リジェネイトパルスを発動すると20秒間、幸運の一撃ダメージ+20%。また対象に継続の茨を再付与するたび、前回の残りダメージ回数分を即座に与える。',
+      rare3:['知力+6%','魔法攻撃力+8%','魔法ダメージ+8%','森属性ボーナス+8%','幸運の一撃ダメ+15%'],
+      rare4:['魔法増強+4%','インフュージョン中魔法増強+6%','幸運効果魔法増強+6%'] },
+    { id:'vo_shinyu', cls:'ヴァーダントオラクル', name:'森癒型', role:'ヒーラー', main:'知力', fixedStats:['ファスト','器用さ'], recImg:['tina','yume'],
+      set2:'バイタルブルーム回復+10%（リジェネ毎に+5%）',
+      set2Full:'バイタルブルームの回復量+10%、対象が持つリジェネレーション1スタックごとにさらに+5%。',
+      set4:'グローヴウィッシュ過剰回復を10秒バリア変換',
+      set4Full:'グローヴウィッシュの過剰回復量が10秒持続するバリアに変換される（スタック上限は対象HPの20%）。',
+      rare3:['知力+6%','魔法攻撃力+8%','魔法ダメージ+8%','森属性ボーナス+8%','回復力+10%'],
+      rare4:['魔法増強+4%','鼓舞効果+10%','回復マスタリー魔法増強+8%'] },
+    { id:'bp_kyoon', cls:'ビートパフォーマー', name:'狂音型', role:'ヒーラー', main:'知力', fixedStats:['ファスト','幸運'], recImg:['tsukikage','keiryu'],
+      set2:'ブレイブメロディー中、非会心毎に会心率+3%',
+      set2Full:'ブレイブメロディーの効果中、幸運の一撃が会心にならないたび会心率+3%（会心になるとリセット）。',
+      set4:'フレイムラプソディー時、幸運一撃会心ダメ180%固定',
+      set4Full:'フレイムラプソディー状態時、幸運の一撃の会心ダメージは常に180%で計算される。',
+      rare3:['知力+6%','魔法攻撃力+8%','魔法ダメージ+8%','火属性ボーナス+8%','幸運効果ダメ+15%'],
+      rare4:['魔法増強+4%','幸運効果魔法増強+6%','アンコール後20秒魔法増強+6%'] },
+    { id:'bp_kyoso', cls:'ビートパフォーマー', name:'響奏型', role:'ヒーラー', main:'知力', fixedStats:['ファスト','会心'], recImg:['tina','gatogrif'],
+      set2:'サージクインテット発動で10秒間、会心回復+10%',
+      set2Full:'サージクインテットを発動すると10秒間、会心回復+10%。',
+      set4:'コーラスヒーリングで6秒間、会心回復+5%（最大3層）',
+      set4Full:'コーラスヒーリングを発動すると、6秒間会心回復+5%、最大3スタック。',
+      rare3:['知力+6%','魔法攻撃力+8%','魔法ダメージ+8%','火属性ボーナス+8%','会心回復+15%'],
+      rare4:['魔法増強+4%','ヒーリングメロディー中知力+8%','回復スキル魔法増強+8%'] }
+  ]
+};
+if (typeof module !== 'undefined') module.exports = S4_DATA;
+
+// Starezo S4 Build Planner - Application Logic v2 (Zero dependencies, XSS-safe)
+// Addresses review findings C-001..C-011.
+(function (root) {
+  'use strict';
+
+  const D = (typeof S4_DATA !== 'undefined') ? S4_DATA : require('./builder_data');
+  const PUBLIC_URL = 'https://makkin86-star.github.io/Starezo/builder.html';
+  const B36 = '0123456789abcdefghijklmnopqrstuvwxyz';
+
+  function esc(str) {
+    return String(str == null ? '' : str)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+
+  function getSpec(specId) {
+    return D.specs.find(s => s.id === specId) || D.specs[0];
+  }
+
+  // Class weapon drop pairs: the 2 specs belonging to the same class (C-002)
+  function getClassWeaponPairs(spec) {
+    const sameCls = D.specs.filter(s => s.cls === spec.cls);
+    return sameCls.map(s => ({
+      key: s.fixedStats[0] + '|' + s.fixedStats[1],
+      label: `${s.fixedStats[0]}・${s.fixedStats[1]}（${s.name}）`,
+      s1: s.fixedStats[0],
+      s2: s.fixedStats[1]
+    }));
+  }
+
+  function allowedSubs(slotId, mainStat) {
+    const forb = D.forbiddenSub[slotId] && D.forbiddenSub[slotId][mainStat];
+    return D.subStats.filter(s => s !== forb);
+  }
+
+  function validLvs(slot, type) {
+    if (slot.kind === 'weapon') return type === 'gyoko' ? [320,340,360,380] : type === 'raid' ? [350,370] : [320,340,360];
+    return type === 'rune' ? [340,350,360,365,370] : [320,340,360];
+  }
+
+  function validNormalRares(slot, spec) {
+    if (slot.kind === 'weapon') return D.normalRare.weapon[spec.main];
+    if (slot.kind === 'acc') return D.normalRare.acc[spec.main];
+    return D.normalRare[slot.kind === 'brace' ? 'brace' : slot.id] || [];
+  }
+
+  function defaultSigilFor(slot, spec) {
+    if (slot.sigilGroup === 'wep_acc') {
+      return spec.main === '筋力' ? 'lapis_str' : spec.main === '知力' ? 'lapis_int' : 'lapis_agi';
+    }
+    const st = spec.fixedStats[0];
+    if (slot.sigilGroup === 'armor') {
+      return st === '会心' ? 'vanguard' : st === 'ファスト' ? 'cultist' : st === '幸運' ? 'wanderer' : 'shadow';
+    }
+    return st === '会心' ? 'fighter' : st === 'ファスト' ? 'sage' : st === '幸運' ? 'hunter' : 'fin';
+  }
+
+  function createDefaultState(specId, presetMode) {
+    const spec = getSpec(specId);
+    const isEnd = presetMode === 'end';
+    const runeSlots = ['helm', 'body', 'glove', 'boots'];
+    const gear = {};
+
+    D.slots.forEach(slot => {
+      if (slot.kind === 'weapon') {
+        gear[slot.id] = {
+          type: isEnd ? 'gyoko' : 'normal',
+          lv: isEnd ? 380 : 320,
+          s1: spec.fixedStats[0],
+          s2: spec.fixedStats[1],
+          rf: spec.fixedStats[0],
+          rare1: isEnd ? D.gyokoCommonRare[0] : D.normalRare.weapon[spec.main][0],
+          rare2: D.gyokoCommonRare[1],
+          rare3: spec.rare3[0],
+          rare4: spec.rare4[0],
+          sigil: isEnd ? defaultSigilFor(slot, spec) : 'host',
+          sigilRank: isEnd ? 2 : 0
+        };
+      } else {
+        const useRune = isEnd && runeSlots.includes(slot.id);
+        const subs = useRune ? spec.fixedStats : allowedSubs(slot.id, spec.main);
+        const s1 = useRune ? spec.fixedStats[0] : (subs.includes(spec.fixedStats[0]) ? spec.fixedStats[0] : subs[0]);
+        const s2 = useRune ? spec.fixedStats[1] : ((subs.includes(spec.fixedStats[1]) && spec.fixedStats[1] !== s1) ? spec.fixedStats[1] : (subs.find(x => x !== s1) || subs[0]));
+        const rList = validNormalRares(slot, spec);
+        gear[slot.id] = {
+          type: useRune ? 'rune' : 'normal',
+          lv: useRune ? 370 : (isEnd ? 360 : 320),
+          s1, s2,
+          rf: spec.fixedStats[0],
+          rare1: useRune ? '' : (rList[0] || ''),
+          sigil: defaultSigilFor(slot, spec),
+          sigilRank: isEnd ? 2 : 0
+        };
+      }
+    });
+
+    return normalizeState({
+      v: 2,
+      specId: spec.id,
+      gyokoRoute: 'upgrade',
+      gear,
+      imagines: [
+        { id: spec.recImg[0] || 'none', g: isEnd ? 5 : 0 },
+        { id: spec.recImg[1] || 'none', g: isEnd ? 5 : 0 }
+      ]
+    }).state;
+  }
+
+  // Single strict validator & normalizer used for URL decode, localStorage, and UI edits (C-001, C-002, C-009, C-010)
+  function normalizeState(raw) {
+    const warnings = [];
+    if (!raw || typeof raw !== 'object') {
+      return { ok: false, reason: 'データ形式が不正です', state: createDefaultState(D.specs[0].id, 'end') };
+    }
+    const spec = D.specs.find(s => s.id === raw.specId);
+    if (!spec) {
+      return { ok: false, reason: '未対応の流派IDです', state: createDefaultState(D.specs[0].id, 'end') };
+    }
+    const gyokoRoute = raw.gyokoRoute === 'direct' ? 'direct' : 'upgrade';
+    const rawGear = (raw.gear && typeof raw.gear === 'object') ? raw.gear : {};
+    const gear = {};
+
+    D.slots.forEach(slot => {
+      const rg = (rawGear[slot.id] && typeof rawGear[slot.id] === 'object') ? rawGear[slot.id] : {};
+      let type = rg.type;
+      if (slot.kind === 'weapon') {
+        if (!['gyoko', 'raid', 'normal'].includes(type)) type = 'normal';
+      } else {
+        if (type === 'rune' && !slot.runeOk) type = 'normal';
+        if (!['normal', 'rune'].includes(type)) type = 'normal';
+      }
+
+      const lvs = validLvs(slot, type);
+      const lvNum = Number(rg.lv);
+      const lv = lvs.includes(lvNum) ? lvNum : lvs[lvs.length - 1];
+
+      let s1, s2;
+      if (slot.kind === 'weapon') {
+        if (type === 'normal') {
+          // C-002: Normal gold weapon is restricted to class's 2 spec pairs
+          const pairs = getClassWeaponPairs(spec);
+          const match = pairs.find(p => (p.s1 === rg.s1 && p.s2 === rg.s2) || (p.s1 === rg.s2 && p.s2 === rg.s1));
+          const chosen = match || pairs[0];
+          s1 = chosen.s1; s2 = chosen.s2;
+        } else {
+          // Gyoko / Raid weapon: fixed to spec's 2 stats
+          s1 = spec.fixedStats[0]; s2 = spec.fixedStats[1];
+        }
+      } else if (type === 'rune') {
+        // C-001: Rune armor is strictly fixed to spec's 2 stats
+        s1 = spec.fixedStats[0]; s2 = spec.fixedStats[1];
+      } else {
+        const subs = allowedSubs(slot.id, spec.main);
+        s1 = subs.includes(rg.s1) ? rg.s1 : subs[0];
+        s2 = subs.includes(rg.s2) ? rg.s2 : (subs.find(x => x !== s1) || subs[0]);
+      }
+
+      const rf = (slot.kind === 'weapon' && type !== 'normal')
+        ? spec.fixedStats[0]
+        : (D.subStats.includes(rg.rf) ? rg.rf : spec.fixedStats[0]);
+
+      // Normalize rare stats strictly by current type (C-010)
+      let rare1 = '', rare2 = '', rare3 = '', rare4 = '';
+      if (slot.kind === 'weapon' && type === 'gyoko') {
+        rare1 = D.gyokoCommonRare.includes(rg.rare1) ? rg.rare1 : D.gyokoCommonRare[0];
+        rare2 = D.gyokoCommonRare.includes(rg.rare2) ? rg.rare2 : D.gyokoCommonRare[1];
+        rare3 = spec.rare3.includes(rg.rare3) ? rg.rare3 : spec.rare3[0];
+        rare4 = spec.rare4.includes(rg.rare4) ? rg.rare4 : spec.rare4[0];
+      } else if (slot.kind === 'weapon' && type === 'raid') {
+        rare3 = spec.rare3.includes(rg.rare3) ? rg.rare3 : spec.rare3[0];
+      } else if (type === 'normal') {
+        const rList = validNormalRares(slot, spec);
+        rare1 = rList.includes(rg.rare1) ? rg.rare1 : (rList[0] || '');
+      }
+
+      const sigList = D.sigils[slot.sigilGroup] || [];
+      const sigil = sigList.some(x => x.id === rg.sigil) ? rg.sigil : sigList[0].id;
+      const sr = Number.isInteger(Number(rg.sigilRank)) ? Math.max(0, Math.min(2, parseInt(rg.sigilRank, 10))) : 0;
+
+      if (rg.type !== undefined && rg.type !== type) warnings.push(slot.name + ':種類');
+      if (rg.lv !== undefined && Number(rg.lv) !== lv) warnings.push(slot.name + ':Lv');
+      if (rg.s1 !== undefined && rg.s1 !== s1) warnings.push(slot.name + ':ステ1');
+      if (rg.s2 !== undefined && rg.s2 !== s2) warnings.push(slot.name + ':ステ2');
+      if (rg.rare1 !== undefined && type === 'normal' && rg.rare1 !== rare1) warnings.push(slot.name + ':レアステ');
+
+      gear[slot.id] = { type, lv, s1, s2, rf, rare1, rare2, rare3, rare4, sigil, sigilRank: sr };
+    });
+
+    const rawIm = Array.isArray(raw.imagines) ? raw.imagines : [];
+    const imagines = [0, 1].map(i => {
+      const it = (rawIm[i] && typeof rawIm[i] === 'object') ? rawIm[i] : {};
+      const id = D.imagines.some(x => x.id === it.id) ? it.id : 'none';
+      const g = Number.isInteger(Number(it.g)) ? Math.max(0, Math.min(5, parseInt(it.g, 10))) : 0;
+      return { id, g };
+    });
+
+    return { ok: true, warnings, state: { v: 2, specId: spec.id, gyokoRoute, gear, imagines } };
+  }
+
+  // --- Ultra-Compact Share Codec v2 (Fixed-order ASCII, ~110 chars data, <170 chars URL!) (C-008) ---
+  function encodeCompact(st) {
+    const n = normalizeState(st).state;
+    const spec = getSpec(n.specId);
+    const out = ['v2.'];
+    out.push(B36[D.specs.indexOf(spec)]);
+    out.push(n.gyokoRoute === 'direct' ? '1' : '0');
+
+    D.slots.forEach(slot => {
+      const g = n.gear[slot.id];
+      const types = slot.kind === 'weapon' ? ['normal', 'raid', 'gyoko'] : ['normal', 'rune'];
+      const ti = Math.max(0, types.indexOf(g.type));
+      const lvs = validLvs(slot, g.type);
+      const li = Math.max(0, lvs.indexOf(g.lv));
+      out.push(B36[ti], B36[li]);
+
+      if (slot.kind === 'weapon') {
+        if (g.type === 'normal') {
+          const pairs = getClassWeaponPairs(spec);
+          const pi = Math.max(0, pairs.findIndex(p => p.s1 === g.s1 && p.s2 === g.s2));
+          const rList = validNormalRares(slot, spec);
+          out.push(B36[pi], B36[Math.max(0, D.subStats.indexOf(g.rf))], B36[Math.max(0, rList.indexOf(g.rare1))]);
+        } else if (g.type === 'raid') {
+          out.push(B36[Math.max(0, spec.rare3.indexOf(g.rare3))]);
+        } else {
+          out.push(
+            B36[Math.max(0, D.gyokoCommonRare.indexOf(g.rare1))],
+            B36[Math.max(0, D.gyokoCommonRare.indexOf(g.rare2))],
+            B36[Math.max(0, spec.rare3.indexOf(g.rare3))],
+            B36[Math.max(0, spec.rare4.indexOf(g.rare4))]
+          );
+        }
+      } else if (g.type === 'rune') {
+        out.push(B36[Math.max(0, D.subStats.indexOf(g.rf))]);
+      } else {
+        const subs = allowedSubs(slot.id, spec.main);
+        const rList = validNormalRares(slot, spec);
+        out.push(
+          B36[Math.max(0, subs.indexOf(g.s1))],
+          B36[Math.max(0, subs.indexOf(g.s2))],
+          B36[Math.max(0, D.subStats.indexOf(g.rf))],
+          B36[Math.max(0, rList.indexOf(g.rare1))]
+        );
+      }
+      const sigList = D.sigils[slot.sigilGroup];
+      out.push(B36[Math.max(0, sigList.findIndex(x => x.id === g.sigil))], B36[g.sigilRank]);
+    });
+
+    n.imagines.forEach(im => {
+      out.push(B36[Math.max(0, D.imagines.findIndex(x => x.id === im.id))], B36[im.g]);
+    });
+    return out.join('');
+  }
+
+  function decodeCompact(str) {
+    if (typeof str !== 'string' || !str.length) return { ok: false, reason: '共有コードが空です' };
+    if (str.startsWith('v2.')) {
+      try {
+        let p = 3;
+        const read = () => {
+          if (p >= str.length) throw new Error('EOF');
+          const v = B36.indexOf(str[p++]);
+          if (v < 0) throw new Error('BADCHAR');
+          return v;
+        };
+        const si = read();
+        if (si >= D.specs.length) throw new Error('SPEC');
+        const spec = D.specs[si];
+        const gyokoRoute = read() === 1 ? 'direct' : 'upgrade';
+        const gear = {};
+
+        D.slots.forEach(slot => {
+          const types = slot.kind === 'weapon' ? ['normal', 'raid', 'gyoko'] : ['normal', 'rune'];
+          const ti = read();
+          const type = types[ti] || 'normal';
+          const lvs = validLvs(slot, type);
+          const li = read();
+          const lv = lvs[li] || lvs[0];
+          const g = { type, lv, s1: spec.fixedStats[0], s2: spec.fixedStats[1], rf: spec.fixedStats[0], rare1: '', rare2: '', rare3: '', rare4: '', sigil: 'none', sigilRank: 0 };
+
+          if (slot.kind === 'weapon') {
+            if (type === 'normal') {
+              const pairs = getClassWeaponPairs(spec);
+              const pair = pairs[read()] || pairs[0];
+              g.s1 = pair.s1; g.s2 = pair.s2;
+              g.rf = D.subStats[read()] || spec.fixedStats[0];
+              g.rare1 = validNormalRares(slot, spec)[read()] || '';
+            } else if (type === 'raid') {
+              g.rare3 = spec.rare3[read()] || spec.rare3[0];
+            } else {
+              g.rare1 = D.gyokoCommonRare[read()] || D.gyokoCommonRare[0];
+              g.rare2 = D.gyokoCommonRare[read()] || D.gyokoCommonRare[1];
+              g.rare3 = spec.rare3[read()] || spec.rare3[0];
+              g.rare4 = spec.rare4[read()] || spec.rare4[0];
+            }
+          } else if (type === 'rune') {
+            g.rf = D.subStats[read()] || spec.fixedStats[0];
+          } else {
+            const subs = allowedSubs(slot.id, spec.main);
+            g.s1 = subs[read()] || subs[0];
+            g.s2 = subs[read()] || subs[0];
+            g.rf = D.subStats[read()] || spec.fixedStats[0];
+            g.rare1 = validNormalRares(slot, spec)[read()] || '';
+          }
+          const sigList = D.sigils[slot.sigilGroup];
+          g.sigil = (sigList[read()] || sigList[0]).id;
+          g.sigilRank = read();
+          gear[slot.id] = g;
+        });
+
+        const imagines = [0, 1].map(() => {
+          const im = D.imagines[read()] || D.imagines[0];
+          return { id: im.id, g: read() };
+        });
+        return normalizeState({ v: 2, specId: spec.id, gyokoRoute, gear, imagines });
+      } catch (e) {
+        return { ok: false, reason: '共有コード(v2)が破損しています' };
+      }
+    }
+
+    // Legacy v1 Base64JSON migration (C-008, C-009)
+    try {
+      const pad = str.replace(/-/g, '+').replace(/_/g, '/') + '==='.slice((str.length + 3) % 4);
+      const bin = (typeof atob === 'function') ? atob(pad) : Buffer.from(pad, 'base64').toString('binary');
+      const bytes = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      const parsed = JSON.parse(new TextDecoder().decode(bytes));
+      return normalizeState(parsed);
+    } catch (e) {
+      return { ok: false, reason: '旧版共有コードの復元に失敗しました' };
+    }
+  }
+
+  function getShareUrl(st) {
+    const base = (typeof location !== 'undefined' && location.protocol && location.protocol.indexOf('http') === 0)
+      ? (location.origin + location.pathname)
+      : PUBLIC_URL;
+    return base + '?b=' + encodeCompact(st);
+  }
+
+  // --- Calculation Engine (C-006, C-007) ---
+  function computeSummary(rawSt) {
+    const st = normalizeState(rawSt).state;
+    const spec = getSpec(st.specId);
+    const totals = {
+      prayer: 0, atk: 0, main: 0, allElemAtk: 0,
+      会心: 0, ファスト: 0, 幸運: 0, 器用さ: 0, 万能: 0
+    };
+    const mats = {
+      lightCore: 0, darkCore: 0, shikin: 0, luno: 0,
+      alloy340: 0, crys340: 0, alloy360: 0, crys360: 0,
+      reforge100: { 320: 0, 340: 0, 360: 0 },
+      reforgePick: { 320: 0, 340: 0, 360: 0 },
+      rebuild: 0, refine: 0, cat: {},
+      baseNotes: []
+    };
+    const normalDrops = new Set();
+    const otherSources = new Set();
+    let runeCount = 0;
+    const pctEffects = [];
+
+    D.slots.forEach(slot => {
+      const g = st.gear[slot.id];
+      let row = null;
+
+      if (slot.kind === 'weapon') {
+        if (g.type === 'gyoko') {
+          row = D.gearStats.gyoko_weapon[g.lv];
+          if (st.gyokoRoute === 'upgrade') {
+            mats.lightCore += row.lightCore;
+            mats.darkCore += row.darkCore;
+            mats.baseNotes.push('素体：Lv.280 蒼海武器（NPCルネールでアップグレード）');
+            otherSources.add('S1〜S3回帰レイド（光コア）');
+          } else {
+            mats.darkCore += 120 + row.darkCore;
+            mats.luno += 100000;
+            mats.baseNotes.push('暁光Lv.320 直接製作（闇コア120＋バインドルーノ100,000）');
+          }
+          if (mats.darkCore > 0 || row.shikin > 0) otherSources.add('S4 20人レイド／不安定な空間（闇コア・清輝の熾金）');
+          mats.shikin += row.shikin;
+          pctEffects.push(`暁光武器 Lv.${g.lv}: ${g.rare1} / ${g.rare2} / ${g.rare3} / ${g.rare4}`);
+        } else if (g.type === 'raid') {
+          row = D.gearStats.raid_weapon[g.lv];
+          mats.shikin += row.shikin;
+          mats.luno += row.luno;
+          mats.reforge100[row.baseWepLv] += row.reforge100;
+          mats.baseNotes.push(`素体：完成度100のLv.${row.baseWepLv}金武器（遠天の神檻）＋バインドルーノ${row.luno.toLocaleString()}`);
+          normalDrops.add('遠天の神檻（素体金武器）');
+          otherSources.add('S4 20人レイド／不安定な空間（清輝の熾金）');
+          pctEffects.push(`レイド赤武器 Lv.${g.lv}: ${g.rare3}`);
+        } else {
+          row = D.gearStats.normal_weapon[g.lv];
+          normalDrops.add(slot.drop);
+          mats.reforge100[g.lv] += row.reforge100;
+          mats.reforgePick[g.lv] += row.reforgePick;
+          mats.rebuild += 10; mats.refine += 100;
+          mats.cat[row.cat] = (mats.cat[row.cat] || 0) + row.catCost;
+          if (g.rare1) pctEffects.push(`武器(通常金): ${g.rare1}`);
+        }
+      } else {
+        if (g.type === 'rune') {
+          runeCount++;
+          row = D.gearStats.rune_armor[g.lv];
+          mats.alloy340 += row.alloy340 || 0;
+          mats.crys340  += row.crys340 || 0;
+          mats.alloy360 += row.alloy360 || 0;
+          mats.crys360  += row.crys360 || 0;
+          const rkLv = g.lv <= 350 ? 340 : 360;
+          mats.reforge100[rkLv] += row.reforge100;
+          mats.reforgePick[rkLv] += row.reforgePick;
+          otherSources.add('S4 20人レイド（ルーン合金・結晶 ※日本版解放難易度要確認）');
+        } else {
+          row = D.gearStats.normal_armor[g.lv];
+          normalDrops.add(slot.drop);
+          mats.reforge100[g.lv] += row.reforge100;
+          mats.reforgePick[g.lv] += row.reforgePick;
+          mats.rebuild += 5; mats.refine += 50;
+          mats.cat[row.cat] = (mats.cat[row.cat] || 0) + row.catCost;
+          if (g.rare1) pctEffects.push(`${slot.name}(通常金): ${g.rare1}`);
+        }
+      }
+
+      if (row) {
+        totals.prayer += row.prayer || 0;
+        totals.atk    += row.atk || 0;
+        totals.main   += row.main || 0;
+        totals[g.s1]  += row.s1 || 0;
+        totals[g.s2]  += row.s2 || 0;
+        if (row.reforge) totals[g.rf] += row.reforge;
+      }
+
+      const sig = (D.sigils[slot.sigilGroup] || []).find(x => x.id === g.sigil);
+      if (sig && sig.stats) {
+        Object.keys(sig.stats).forEach(k => {
+          const val = sig.stats[k][g.sigilRank] || 0;
+          if (k === '全属性攻撃力') totals.allElemAtk += val;
+          else if (k === spec.main) totals.main += val;
+          else if (totals[k] !== undefined) totals[k] += val;
+        });
+      }
+    });
+
+    st.imagines.forEach((im, idx) => {
+      const def = D.imagines.find(x => x.id === im.id);
+      if (!def || def.id === 'none') return;
+      const flat = def.flat(im.g);
+      Object.keys(flat).forEach(k => { if (totals[k] !== undefined) totals[k] += flat[k]; });
+      const pTxt = def.pct(im.g);
+      if (pTxt) pctEffects.push(`イマジン枠${idx + 1}｜${pTxt}`);
+    });
+
+    return {
+      spec, totals, mats, runeCount, pctEffects,
+      normalDrops: Array.from(normalDrops),
+      otherSources: Array.from(otherSources)
+    };
+  }
+
+  function buildDiscordText(st) {
+    const res = computeSummary(st);
+    const { spec, totals, runeCount } = res;
+    const wep = st.gear.weapon;
+    const wepLabel = wep.type === 'gyoko' ? `暁光Lv.${wep.lv}` : wep.type === 'raid' ? `レイド赤Lv.${wep.lv}` : `通常金Lv.${wep.lv}`;
+    const url = getShareUrl(st);
+    const imTxt = st.imagines
+      .map(im => { const d = D.imagines.find(x => x.id === im.id); return d && d.id !== 'none' ? `${d.name.replace(/^【[^】]+】/, '')}G${im.g}` : null; })
+      .filter(Boolean).join(' / ') || '未設定';
+    return [
+      `【スタレゾS4 ビルド】${spec.cls}（${spec.name}）`,
+      `・武器：${wepLabel} ／ ルーン防具：${runeCount}部位 ／ イマジン：${imTxt}`,
+      `・装備祈り強度：${totals.prayer} ／ ${spec.main}：${totals.main} ／ 全属性攻：+${totals.allElemAtk}`,
+      `・固定値合計：会心${totals.会心.toLocaleString()} / ファスト${totals.ファスト.toLocaleString()} / 幸運${totals.幸運.toLocaleString()} / 器用さ${totals.器用さ.toLocaleString()} / 万能${totals.万能.toLocaleString()}`,
+      `🔗 ${url}`
+    ].join('\n');
+  }
+
+  // Export for automated Node.js verification
+  if (typeof module !== 'undefined') {
+    module.exports = { createDefaultState, normalizeState, encodeCompact, decodeCompact, getShareUrl, computeSummary, buildDiscordText, getClassWeaponPairs };
+    return;
+  }
+
+  // --- Browser UI ---
+  const $ = id => document.getElementById(id);
+  let state = createDefaultState(D.specs[0].id, 'end');
+  let undoSnapshot = null;
+  let dirty = false;
+
+  function showNotice(msg, isErr) {
+    const box = $('noticeBox');
+    if (!msg) { box.style.display = 'none'; return; }
+    box.className = 'box ' + (isErr ? 'alert' : 'ok');
+    box.textContent = msg;
+    box.style.display = 'block';
+  }
+
+  function renderTopControls() {
+    const sel = $('specSel');
+    sel.innerHTML = D.specs.map(s =>
+      `<option value="${esc(s.id)}"${s.id === state.specId ? ' selected' : ''}>${esc(s.cls)}｜${esc(s.name)}（${esc(s.role)}・${esc(s.main)}）</option>`
+    ).join('');
+
+    // Show Gyoko route selector ONLY when Gyoko weapon is selected (C-011)
+    const isGyoko = state.gear.weapon.type === 'gyoko';
+    $('gyokoRouteWrap').style.display = isGyoko ? 'flex' : 'none';
+    $('gyokoRouteSel').value = state.gyokoRoute;
+
+    const ub = $('undoBar');
+    ub.style.display = undoSnapshot ? 'flex' : 'none';
+  }
+
+  function renderSummary() {
+    const res = computeSummary(state);
+    const { spec, totals, mats, runeCount, pctEffects, normalDrops, otherSources } = res;
+
+    $('statSummary').innerHTML = `
+      <div class="meta-grid">
+        <div class="meta-item"><span>装備由来 祈り強度</span><b>${totals.prayer.toLocaleString()}</b></div>
+        <div class="meta-item"><span>${esc(spec.main)} / 武器攻撃</span><b>${totals.main.toLocaleString()} / ${totals.atk.toLocaleString()}</b></div>
+        <div class="meta-item"><span>全属性攻撃(刻印)</span><b>+${totals.allElemAtk.toLocaleString()}</b></div>
+        <div class="meta-item"><span>ルーン装備</span><b>${runeCount} / 6 部位</b></div>
+      </div>
+      <p class="legend" style="margin:6px 0 4px"><b>① 固定値合計</b>（装備完成度100＋刻印＋イマジン固定値パッシブ）</p>
+      <div class="stat-bars">
+        ${D.subStats.map(k => `<div class="st-pill"><span>${esc(k)}</span><b>${totals[k].toLocaleString()}</b></div>`).join('')}
+      </div>
+      <div class="box ${runeCount >= 4 ? 'ok' : runeCount >= 2 ? 'note' : 'warn'}" style="margin-top:10px">
+        <b>ルーンセット効果（${esc(spec.cls)}・${esc(spec.name)}）</b><br>
+        ${runeCount >= 2 ? '✅' : '⬜'} <b>2部位</b>：${esc(spec.set2)}<br>
+        ${runeCount >= 4 ? '✅' : '⬜'} <b>4部位</b>：${esc(spec.set4)}
+        <details style="margin-top:6px"><summary style="cursor:pointer;font-size:.82rem;font-weight:700">条件・持続・上限の詳細を見る</summary>
+          <p style="margin:4px 0;font-size:.84rem"><b>2部位詳細：</b>${esc(spec.set2Full)}<br><b>4部位詳細：</b>${esc(spec.set4Full)}</p>
+        </details>
+      </div>
+      <details class="gim" style="margin-top:8px"><summary><span>② 合計に含めていない装備・イマジン効果（${pctEffects.length}件）</span></summary>
+        <div class="gim-body">
+          <p class="legend">割合バフ・発動条件付き効果・HP/移動速度などのレア効果や流用イマジンは、上の固定値合計には合算せず一覧表示しています。</p>
+          <ul>${pctEffects.map(x => `<li>${esc(x)}</li>`).join('') || '<li>なし</li>'}</ul>
+        </div>
+      </details>`;
+
+    const matLines = [];
+    mats.baseNotes.forEach(x => matLines.push(`【素体・前提】${x}`));
+    if (mats.lightCore) matLines.push(`光り輝く星のコア ×${mats.lightCore}`);
+    if (mats.darkCore)  matLines.push(`闇なき星のコア ×${mats.darkCore}`);
+    if (mats.shikin)    matLines.push(`清輝の熾金 ×${mats.shikin}`);
+    if (mats.luno)      matLines.push(`ルーノ（バインド） ×${mats.luno.toLocaleString()}`);
+    if (mats.alloy340)  matLines.push(`逐光合金(Lv340ルーン) ×${mats.alloy340}`);
+    if (mats.crys340)   matLines.push(`逐光結晶(Lv350突破) ×${mats.crys340}`);
+    if (mats.alloy360)  matLines.push(`照愿合金(Lv360ルーン) ×${mats.alloy360}`);
+    if (mats.crys360)   matLines.push(`照愿結晶(Lv365/370突破) ×${mats.crys360}`);
+    [320, 340, 360].forEach(lv => {
+      const c100 = mats.reforge100[lv], cPick = mats.reforgePick[lv];
+      if (c100 || cPick) matLines.push(`改鋳石Lv.${lv} ×${c100 + cPick}（完成度100用:${c100} ＋ 3枠目指定用:${cPick}）`);
+    });
+    if (mats.rebuild) matLines.push(`レアステ改造（各1回想定）：再構築晶石 ×${mats.rebuild} ／ 精練素材 ×${mats.refine}`);
+    Object.keys(mats.cat).forEach(c => matLines.push(`${c} ×${mats.cat[c]}`));
+
+    $('matSummary').innerHTML = `
+      <ul>${matLines.map(x => `<li>${esc(x)}</li>`).join('') || '<li>なし</li>'}</ul>
+      <p style="font-size:.88rem"><b>通常装備ドロップ先：</b>${normalDrops.length ? esc(normalDrops.join(' / ')) : 'なし'}<br>
+      <b>レイド・交換・製作前提：</b>${otherSources.length ? esc(otherSources.join(' / ')) : 'なし'}</p>`;
+  }
+
+  function renderSlots() {
+    const spec = getSpec(state.specId);
+    const wrap = $('slotsWrap');
+    const openSet = new Set();
+    wrap.querySelectorAll('details[data-sid][open]').forEach(el => openSet.add(el.getAttribute('data-sid')));
+
+    wrap.innerHTML = D.slots.map(slot => {
+      const g = state.gear[slot.id];
+      const typeLabel = g.type === 'gyoko' ? '暁光' : g.type === 'raid' ? 'レイド赤' : g.type === 'rune' ? 'ルーン' : '通常金';
+      const sigList = D.sigils[slot.sigilGroup];
+      const sigName = (sigList.find(x => x.id === g.sigil) || sigList[0]).name.replace(/^【[^】]+】/, '');
+      const rkLabel = ['通常', '精', '極'][g.sigilRank];
+
+      let typeOpts = '';
+      if (slot.kind === 'weapon') {
+        typeOpts = `<option value="gyoko"${g.type==='gyoko'?' selected':''}>暁光武器</option>
+                    <option value="raid"${g.type==='raid'?' selected':''}>レイド赤武器</option>
+                    <option value="normal"${g.type==='normal'?' selected':''}>通常金武器</option>`;
+      } else {
+        typeOpts = `<option value="normal"${g.type==='normal'?' selected':''}>通常金装備</option>` +
+          (slot.runeOk ? `<option value="rune"${g.type==='rune'?' selected':''}>ルーン装備</option>` : '');
+      }
+      const lvs = validLvs(slot, g.type);
+      const lvOpts = lvs.map(l => `<option value="${l}"${g.lv===l?' selected':''}>Lv.${l}</option>`).join('');
+
+      let statHtml = '';
+      if (slot.kind === 'weapon' && g.type === 'normal') {
+        const pairs = getClassWeaponPairs(spec);
+        const curKey = g.s1 + '|' + g.s2;
+        statHtml = `<div class="b-row">
+          <label style="flex:2">進化ステ（クラス対応ペア）<select data-s="${slot.id}" data-f="wepPair">${pairs.map(p => `<option value="${esc(p.key)}"${curKey===p.key?' selected':''}>${esc(p.label)}</option>`).join('')}</select></label>
+          <label>改鋳3枠目<select data-s="${slot.id}" data-f="rf">${D.subStats.map(x=>`<option${g.rf===x?' selected':''}>${esc(x)}</option>`).join('')}</select></label>
+        </div>`;
+      } else if (slot.kind === 'weapon') {
+        statHtml = `<div class="b-row"><div class="fixed-pill">進化ステ固定：<b>${esc(g.s1)}・${esc(g.s2)}</b>（改鋳なし）</div></div>`;
+      } else if (g.type === 'rune') {
+        statHtml = `<div class="b-row">
+          <div class="fixed-pill" style="flex:2">ルーン固定2枠：<b>${esc(g.s1)}・${esc(g.s2)}</b></div>
+          <label>改鋳3枠目（任意）<select data-s="${slot.id}" data-f="rf">${D.subStats.map(x=>`<option${g.rf===x?' selected':''}>${esc(x)}</option>`).join('')}</select></label>
+        </div>`;
+      } else {
+        const subs = allowedSubs(slot.id, spec.main);
+        const forb = D.forbiddenSub[slot.id] && D.forbiddenSub[slot.id][spec.main];
+        statHtml = `<div class="b-row">
+          <label>進化ステ1<select data-s="${slot.id}" data-f="s1">${subs.map(x=>`<option${g.s1===x?' selected':''}>${esc(x)}</option>`).join('')}</select></label>
+          <label>進化ステ2<select data-s="${slot.id}" data-f="s2">${subs.map(x=>`<option${g.s2===x?' selected':''}>${esc(x)}</option>`).join('')}</select></label>
+          <label>改鋳3枠目（制限なし）<select data-s="${slot.id}" data-f="rf">${D.subStats.map(x=>`<option${g.rf===x?' selected':''}>${esc(x)}</option>`).join('')}</select></label>
+        </div><p class="legend" style="margin:3px 0 0">※この部位の通常除外：${esc(forb || 'なし')}（改鋳3枠目は選択可）</p>`;
+      }
+
+      let rareHtml = '';
+      if (slot.kind === 'weapon' && g.type === 'gyoko') {
+        rareHtml = `
+          <div class="b-row">
+            <label>暁光①<select data-s="${slot.id}" data-f="rare1">${D.gyokoCommonRare.map(x=>`<option${g.rare1===x?' selected':''}>${esc(x)}</option>`).join('')}</select></label>
+            <label>暁光②<select data-s="${slot.id}" data-f="rare2">${D.gyokoCommonRare.map(x=>`<option${g.rare2===x?' selected':''}>${esc(x)}</option>`).join('')}</select></label>
+          </div>
+          <div class="b-row">
+            <label>暁光③(専用)<select data-s="${slot.id}" data-f="rare3">${spec.rare3.map(x=>`<option${g.rare3===x?' selected':''}>${esc(x)}</option>`).join('')}</select></label>
+            <label>暁光④(専用)<select data-s="${slot.id}" data-f="rare4">${spec.rare4.map(x=>`<option${g.rare4===x?' selected':''}>${esc(x)}</option>`).join('')}</select></label>
+          </div>`;
+      } else if (slot.kind === 'weapon' && g.type === 'raid') {
+        rareHtml = `<div class="b-row"><label>レイドレアステ<select data-s="${slot.id}" data-f="rare3">${spec.rare3.map(x=>`<option${g.rare3===x?' selected':''}>${esc(x)}</option>`).join('')}</select></label></div>`;
+      } else if (g.type === 'normal') {
+        const rList = validNormalRares(slot, spec);
+        rareHtml = `<div class="b-row"><label>レアステ（装備改造）<select data-s="${slot.id}" data-f="rare1">${rList.map(x=>`<option${g.rare1===x?' selected':''}>${esc(x)}</option>`).join('')}</select></label></div>`;
+      }
+
+      return `<details class="gim slot-det${g.type==='rune'?' is-rune':''}${g.type==='gyoko'?' is-gyoko':''}" data-sid="${slot.id}"${openSet.has(slot.id)?' open':''}>
+        <summary>
+          <span><b>${esc(slot.name)}</b>｜${esc(typeLabel)} Lv.${g.lv}</span>
+          <span class="slot-sub">${esc(g.s1)}・${esc(g.s2)} / ${esc(sigName)}(${rkLabel})</span>
+        </summary>
+        <div class="gim-body">
+          <div class="b-row">
+            <label>種類<select data-s="${slot.id}" data-f="type">${typeOpts}</select></label>
+            <label>Lv<select data-s="${slot.id}" data-f="lv">${lvOpts}</select></label>
+          </div>
+          ${statHtml}
+          ${rareHtml}
+          <div class="b-row">
+            <label style="flex:2">S4刻印<select data-s="${slot.id}" data-f="sigil">${sigList.map(x=>`<option value="${esc(x.id)}"${g.sigil===x.id?' selected':''}>${esc(x.name)}</option>`).join('')}</select></label>
+            <label>等級<select data-s="${slot.id}" data-f="sigilRank">
+              <option value="0"${g.sigilRank===0?' selected':''}>通常</option>
+              <option value="1"${g.sigilRank===1?' selected':''}>精</option>
+              <option value="2"${g.sigilRank===2?' selected':''}>極</option>
+            </select></label>
+          </div>
+          <div style="text-align:right;margin-top:8px"><a href="#resultSec" class="mini-btn" style="text-decoration:none">↑ 合計結果を見る</a></div>
+        </div>
+      </details>`;
+    }).join('');
+
+    wrap.querySelectorAll('select').forEach(sel => {
+      sel.addEventListener('change', () => {
+        const sid = sel.getAttribute('data-s');
+        const f = sel.getAttribute('data-f');
+        const g = state.gear[sid];
+        dirty = true;
+        if (f === 'wepPair') {
+          const parts = sel.value.split('|');
+          g.s1 = parts[0]; g.s2 = parts[1];
+        } else if (f === 'lv' || f === 'sigilRank') {
+          g[f] = parseInt(sel.value, 10);
+        } else {
+          g[f] = sel.value;
+          if (f === 'type') {
+            g.lv = sid === 'weapon' ? (g.type === 'gyoko' ? 380 : g.type === 'raid' ? 370 : 360) : (g.type === 'rune' ? 370 : 360);
+          }
+        }
+        // Always normalize after any edit so dependent fields stay 100% consistent (C-010)
+        state = normalizeState(state).state;
+        renderAll();
+      });
+    });
+  }
+
+  function renderImagines() {
+    const wrap = $('imaginesWrap');
+    wrap.innerHTML = [0, 1].map(idx => {
+      const cur = state.imagines[idx];
+      const def = D.imagines.find(x => x.id === cur.id) || D.imagines[0];
+      return `<div class="slot-card">
+        <div class="b-row">
+          <label style="flex:2">バトルイマジン枠${idx + 1}
+            <select data-im="${idx}" data-f="id">${D.imagines.map(x=>`<option value="${esc(x.id)}"${cur.id===x.id?' selected':''}>${esc(x.name)}</option>`).join('')}</select>
+          </label>
+          <label>ランク
+            <select data-im="${idx}" data-f="g">${[0,1,2,3,4,5].map(n=>`<option value="${n}"${cur.g===n?' selected':''}>G${n}</option>`).join('')}</select>
+          </label>
+        </div>
+        <p class="legend" style="margin:6px 0 0">${esc(def.summary(cur.g))}</p>
+      </div>`;
+    }).join('');
+
+    wrap.querySelectorAll('select').forEach(sel => {
+      sel.addEventListener('change', () => {
+        const idx = parseInt(sel.getAttribute('data-im'), 10);
+        const f = sel.getAttribute('data-f');
+        dirty = true;
+        state.imagines[idx][f] = f === 'g' ? parseInt(sel.value, 10) : sel.value;
+        state = normalizeState(state).state;
+        renderAll();
+      });
+    });
+  }
+
+  function loadStoredPresets() {
+    let list = [];
+    try {
+      const rawV2 = localStorage.getItem('sr-b-presets-v2');
+      if (rawV2) {
+        const p = JSON.parse(rawV2);
+        if (Array.isArray(p)) list = p.filter(x => x && typeof x === 'object' && typeof x.label === 'string' && x.state);
+      } else {
+        // Migrate legacy v1 presets if present
+        const rawV1 = localStorage.getItem('sr-b-presets');
+        if (rawV1) {
+          const p1 = JSON.parse(rawV1);
+          if (Array.isArray(p1)) {
+            list = p1.filter(x => x && typeof x === 'object' && typeof x.label === 'string' && x.state);
+            localStorage.setItem('sr-b-presets-v2', JSON.stringify(list));
+          }
+        }
+      }
+    } catch (e) {}
+    return list;
+  }
+
+  function renderPresets() {
+    const list = loadStoredPresets();
+    const wrap = $('presetList');
+    if (!list.length) {
+      wrap.innerHTML = '<p class="legend">保存済みビルドはまだありません。</p>';
+      return;
+    }
+    wrap.innerHTML = list.map((p, i) => `
+      <div class="preset-item">
+        <span><b>${esc(p.label)}</b></span>
+        <div>
+          <button type="button" class="mini-btn" data-load="${i}">読込</button>
+          <button type="button" class="mini-btn" data-del="${i}">削除</button>
+        </div>
+      </div>`).join('');
+    wrap.querySelectorAll('[data-load]').forEach(b => b.addEventListener('click', () => {
+      const item = list[parseInt(b.getAttribute('data-load'), 10)];
+      const norm = normalizeState(item && item.state);
+      if (!norm.ok) showNotice('保存データの復元に失敗したため初期ビルドを表示しました（' + norm.reason + '）', true);
+      else if (norm.warnings && norm.warnings.length) showNotice('旧版の保存ビルドを読み込み、現在の装備条件に合わせて補正しました（' + norm.warnings.slice(0, 4).join(' / ') + (norm.warnings.length > 4 ? ' ほか' : '') + '）。', false);
+      else showNotice('保存済みビルドを読み込みました。', false);
+      state = norm.state;
+      renderAll();
+    }));
+    wrap.querySelectorAll('[data-del]').forEach(b => b.addEventListener('click', () => {
+      list.splice(parseInt(b.getAttribute('data-del'), 10), 1);
+      localStorage.setItem('sr-b-presets-v2', JSON.stringify(list));
+      renderPresets();
+    }));
+  }
+
+  function copyWithFallback(text, okMsg) {
+    const fb = $('manualCopyWrap'), ta = $('manualCopyText');
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(() => {
+        fb.style.display = 'none';
+        showNotice(okMsg + '（' + text.length + '文字）', false);
+      }).catch(() => {
+        ta.value = text; fb.style.display = 'block'; ta.select();
+        showNotice('自動コピーが拒否されました。下の枠から手動コピーしてください。', true);
+      });
+    } else {
+      ta.value = text; fb.style.display = 'block'; ta.select();
+      showNotice('下の枠から手動コピーしてください。', false);
+    }
+  }
+
+  function renderAll() {
+    renderTopControls();
+    renderSummary();
+    renderSlots();
+    renderImagines();
+    renderPresets();
+  }
+
+  function init() {
+    const params = new URLSearchParams(location.search);
+    const b = params.get('b');
+    if (b) {
+      const dec = decodeCompact(b);
+      if (dec.ok) {
+        state = dec.state;
+        if (dec.warnings && dec.warnings.length) {
+          showNotice('旧版のビルドを読み込み、現在の装備条件に合わせて補正しました（' + dec.warnings.slice(0, 4).join(' / ') + (dec.warnings.length > 4 ? ' ほか' : '') + '）。', false);
+        } else {
+          showNotice('共有URLからビルドを読み込みました。', false);
+        }
+      } else {
+        state = createDefaultState(D.specs[0].id, 'end');
+        showNotice('共有URLを復元できなかったため初期ビルドを表示しています（' + dec.reason + '）', true);
+      }
+    }
+
+    $('specSel').addEventListener('change', e => {
+      if (dirty) undoSnapshot = JSON.parse(JSON.stringify(state));
+      state = createDefaultState(e.target.value, 'end');
+      dirty = false;
+      renderAll();
+    });
+    $('btnUndo').addEventListener('click', () => {
+      if (!undoSnapshot) return;
+      state = normalizeState(undoSnapshot).state;
+      undoSnapshot = null;
+      dirty = true;
+      renderAll();
+    });
+    $('gyokoRouteSel').addEventListener('change', e => {
+      dirty = true;
+      state.gyokoRoute = e.target.value;
+      state = normalizeState(state).state;
+      renderSummary();
+    });
+    $('btnEndPreset').addEventListener('click', () => {
+      if (dirty) undoSnapshot = JSON.parse(JSON.stringify(state));
+      state = createDefaultState(state.specId, 'end');
+      dirty = false;
+      renderAll();
+    });
+    $('btnP1Preset').addEventListener('click', () => {
+      if (dirty) undoSnapshot = JSON.parse(JSON.stringify(state));
+      state = createDefaultState(state.specId, 'p1');
+      dirty = false;
+      renderAll();
+    });
+    $('btnCopyUrl').addEventListener('click', () => copyWithFallback(getShareUrl(state), 'Discord用ビルドURLをコピーしました！'));
+    $('btnCopyText').addEventListener('click', () => copyWithFallback(buildDiscordText(state), 'Discord用テキストをコピーしました！'));
+    $('btnSavePreset').addEventListener('click', () => {
+      const spec = getSpec(state.specId);
+      const label = prompt('保存名を入力してください', `${spec.cls}・${spec.name} (${state.gear.weapon.type==='gyoko'?'暁光'+state.gear.weapon.lv:'Lv'+state.gear.weapon.lv})`);
+      if (!label) return;
+      let list = [];
+      try { list = JSON.parse(localStorage.getItem('sr-b-presets-v2') || '[]'); } catch (e) {}
+      list.unshift({ label, state: JSON.parse(JSON.stringify(state)) });
+      localStorage.setItem('sr-b-presets-v2', JSON.stringify(list.slice(0, 15)));
+      showNotice('ブラウザに保存しました。', false);
+      renderPresets();
+    });
+
+    renderAll();
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})(typeof globalThis !== 'undefined' ? globalThis : window);
+
+</script>
+</body></html>
