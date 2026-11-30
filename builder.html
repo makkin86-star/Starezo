@@ -233,7 +233,7 @@ select,textarea{width:100%;padding:7px 8px;border-radius:8px;border:1px solid va
 </section>
 
 <section id="resultSec">
-<h2>2. 固定値合計・ルーン発動・共有</h2>
+<h2>2. ステータス表示（S4換算％）・ルーン発動・共有</h2>
 <div id="statSummary"></div>
 <div class="btn-bar">
   <button type="button" class="act-btn" id="btnCopyUrl">🔗 Discord用短縮URLコピー</button>
@@ -286,6 +286,18 @@ select,textarea{width:100%;padding:7px 8px;border-radius:8px;border:1px solid va
 // NOTE: All numeric tables assume 装備完成度100 (Perfection 100).
 const S4_DATA = {
   subStats: ['会心', 'ファスト', '幸運', '器用さ', '万能'],
+
+  // S4 Rating-to-Percent conversion constants (bpsr-damage-formula)
+  // ％ = Math.floor((val / (val + C)) * 10000) / 100
+  s4Scale: { 会心: 200000, ファスト: 200000, 幸運: 200000, 器用さ: 200000, 万能: 112000 },
+  basePct: { 会心: 5, ファスト: 0, 幸運: 5, 器用さ: 0, 万能: 0 },
+  // Class main-stat to Physical/Magic Attack conversion (基礎+天賦)
+  atkConv: {
+    ストームブレイド: 0.725, ゲイルランサー: 0.725, ツインストライカー: 0.725,
+    ディバインアーチャー: 0.58,
+    フロストメイジ: 0.60, ヴァーダントオラクル: 0.60, ビートパフォーマー: 0.60,
+    ヘヴィガーディアン: 0.68, シールドファイター: 0.68
+  },
 
   // 11 equipment slots
   slots: [
@@ -1017,16 +1029,43 @@ if (typeof module !== 'undefined') module.exports = S4_DATA;
       if (pTxt) pctEffects.push(`イマジン枠${idx + 1}｜${pTxt}`);
     });
 
+    const flatPct = {};
+    const directPct = { 会心: 0, ファスト: 0, 幸運: 0, 器用さ: 0, 万能: 0 };
+    const displayPct = {};
+
+    // Direct % from Gyoko ①② common rare stats (e.g. "会心+6%", "万能+8%")
+    const wep = st.gear.weapon;
+    if (wep && wep.type === 'gyoko') {
+      [wep.rare1, wep.rare2].forEach(r => {
+        const m = String(r || '').match(/^(会心|ファスト|幸運|器用さ|万能)\+(\d+(?:\.\d+)?)%$/);
+        if (m) directPct[m[1]] += parseFloat(m[2]);
+      });
+    }
+
+    D.subStats.forEach(k => {
+      const c = D.s4Scale[k] || 200000;
+      const v = totals[k] || 0;
+      // Truncate at 3rd decimal place just like in-game display
+      const conv = Math.floor((v / (v + c)) * 10000) / 100;
+      flatPct[k] = conv;
+      displayPct[k] = Math.round(((D.basePct[k] || 0) + conv + directPct[k]) * 100) / 100;
+    });
+
+    const atkRate = D.atkConv[spec.cls] || 0.6;
+    const estAtk = Math.floor(totals.main * atkRate + totals.atk);
+
     return {
-      spec, totals, mats, runeCount, pctEffects,
+      spec, totals, flatPct, directPct, displayPct, estAtk, mats, runeCount, pctEffects,
       normalDrops: Array.from(normalDrops),
       otherSources: Array.from(otherSources)
     };
   }
 
+  function fmtPct(n) { return Number(n || 0).toFixed(2) + '%'; }
+
   function buildDiscordText(st) {
     const res = computeSummary(st);
-    const { spec, totals, runeCount } = res;
+    const { spec, totals, displayPct, estAtk, runeCount } = res;
     const wep = st.gear.weapon;
     const wepLabel = wep.type === 'gyoko' ? `暁光Lv.${wep.lv}` : wep.type === 'raid' ? `レイド赤Lv.${wep.lv}` : `通常金Lv.${wep.lv}`;
     const url = getShareUrl(st);
@@ -1036,8 +1075,8 @@ if (typeof module !== 'undefined') module.exports = S4_DATA;
     return [
       `【スタレゾS4 ビルド】${spec.cls}（${spec.name}）`,
       `・武器：${wepLabel} ／ ルーン防具：${runeCount}部位 ／ イマジン：${imTxt}`,
-      `・装備祈り強度：${totals.prayer} ／ ${spec.main}：${totals.main} ／ 全属性攻：+${totals.allElemAtk}`,
-      `・固定値合計：会心${totals.会心.toLocaleString()} / ファスト${totals.ファスト.toLocaleString()} / 幸運${totals.幸運.toLocaleString()} / 器用さ${totals.器用さ.toLocaleString()} / 万能${totals.万能.toLocaleString()}`,
+      `・装備祈り強度：${totals.prayer} ／ 推定攻撃力：${estAtk.toLocaleString()} ／ 全属性攻：+${totals.allElemAtk}`,
+      `・S4換算ステ：会心${fmtPct(displayPct.会心)} / ファスト${fmtPct(displayPct.ファスト)} / 幸運${fmtPct(displayPct.幸運)} / 器用さ${fmtPct(displayPct.器用さ)} / 万能${fmtPct(displayPct.万能)}`,
       `🔗 ${url}`
     ].join('\n');
   }
@@ -1079,19 +1118,22 @@ if (typeof module !== 'undefined') module.exports = S4_DATA;
 
   function renderSummary() {
     const res = computeSummary(state);
-    const { spec, totals, mats, runeCount, pctEffects, normalDrops, otherSources } = res;
+    const { spec, totals, displayPct, estAtk, mats, runeCount, pctEffects, normalDrops, otherSources } = res;
+    const bDmg = (displayPct.万能 * 0.35).toFixed(2);
+    const bDef = (displayPct.万能 * 0.15).toFixed(2);
 
     $('statSummary').innerHTML = `
       <div class="meta-grid">
         <div class="meta-item"><span>装備由来 祈り強度</span><b>${totals.prayer.toLocaleString()}</b></div>
-        <div class="meta-item"><span>${esc(spec.main)} / 武器攻撃</span><b>${totals.main.toLocaleString()} / ${totals.atk.toLocaleString()}</b></div>
-        <div class="meta-item"><span>全属性攻撃(刻印)</span><b>+${totals.allElemAtk.toLocaleString()}</b></div>
+        <div class="meta-item"><span>推定攻撃力（装備由来）</span><b>${estAtk.toLocaleString()}</b><small style="display:block;font-size:.7rem;color:var(--sub)">${esc(spec.main)} ${totals.main.toLocaleString()} / 武器 ${totals.atk}</small></div>
+        <div class="meta-item"><span>全属性攻撃力（刻印）</span><b>+${totals.allElemAtk.toLocaleString()}</b></div>
         <div class="meta-item"><span>ルーン装備</span><b>${runeCount} / 6 部位</b></div>
       </div>
-      <p class="legend" style="margin:6px 0 4px"><b>① 固定値合計</b>（装備完成度100＋刻印＋イマジン固定値パッシブ）</p>
+      <p class="legend" style="margin:6px 0 4px"><b>① ゲーム画面表示（S4換算％）</b><br>※装備完成度100＋刻印＋イマジン固定値＋基礎5%(会心/幸運)＋暁光①②の％を加算。アビリティ・心相晶・映痕・キャラ基礎ステは未加算のため実機はさらに高くなります。</p>
       <div class="stat-bars">
-        ${D.subStats.map(k => `<div class="st-pill"><span>${esc(k)}</span><b>${totals[k].toLocaleString()}</b></div>`).join('')}
+        ${D.subStats.map(k => `<div class="st-pill"><span>${esc(k)}</span><b>${fmtPct(displayPct[k])}</b><small style="display:block;font-size:.69rem;color:var(--sub);margin-top:2px">固定値 ${totals[k].toLocaleString()}</small></div>`).join('')}
       </div>
+      <p class="legend" style="margin:5px 0 0">万能ボーナス換算目安：与ダメ・回復・バリア <b>+${bDmg}%</b> ／ 被ダメ軽減 <b>-${bDef}%</b>（S4換算式：万能÷(万能+112,000)、他4種÷(値+200,000)）</p>
       <div class="box ${runeCount >= 4 ? 'ok' : runeCount >= 2 ? 'note' : 'warn'}" style="margin-top:10px">
         <b>ルーンセット効果（${esc(spec.cls)}・${esc(spec.name)}）</b><br>
         ${runeCount >= 2 ? '✅' : '⬜'} <b>2部位</b>：${esc(spec.set2)}<br>
