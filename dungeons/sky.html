@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>遠天の神檻（ラプシス）攻略｜スタレゾ S4</title>
+<meta name="description" content="スタレゾS4極限空間「遠天の神檻」のロール別担当・ギミック要点・道中マップまとめ。">
+<meta property="og:title" content="遠天の神檻（ラプシス）攻略｜スタレゾ S4">
+<meta property="og:description" content="スタレゾS4極限空間「遠天の神檻」のロール別担当・ギミック要点・道中マップまとめ。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://makkin86-star.github.io/Starezo/dungeons/sky.html">
+<meta property="og:site_name" content="スタレゾ S4 攻略ガイド">
+<meta name="theme-color" content="#3b6df0">
+<style>
+:root{
+  --bg:#f2f4f9;--card:#ffffff;--card2:#f8faff;--ink:#1a202c;--sub:#5a6478;
+  --acc:#3b6df0;--acc-soft:#eef2ff;--acc-ink:#27408f;
+  --ok:#16a34a;--ok-soft:#dcfce7;--ok-ink:#166534;
+  --ng:#94a3b8;--ng-soft:#f1f5f9;--ng-ink:#64748b;
+  --warn:#d97706;--warn-soft:#fffbeb;--bad:#dc2626;--bad-soft:#fef2f2;
+  --line:#e2e8f0;--shadow:0 2px 10px rgba(15,23,42,.05);
+  --nav-bg:rgba(255,255,255,.95);--th-bg:#f1f5f9;--zebra:#f8fafc;
+  --note-bg:#eff6ff;--gim-bg:#ffffff;--role-bg:#f8fafc;--wipe-bg:#fff7ed;
+  --check-bg:#f0fdf4;--route-bg:#f8fafc;--noimg-bg:#f1f5f9;--noimg-ink:#475569;
+  --pv-bg:#f8fafc;--rec-bg:#f5f3ff;--rec-ink:#6d28d9;--rec-bd:#c4b5fd;
+  --tag-bg:#ede9fe;--tag-ink:#5b21b6;
+}
+[data-theme="dark"]{
+  --bg:#18191c;--card:#23252a;--card2:#2b2d33;--ink:#f2f3f5;--sub:#a3aab8;
+  --acc:#7c94ff;--acc-soft:#2d3247;--acc-ink:#c7d2fe;
+  --ok:#22c55e;--ok-soft:#173324;--ok-ink:#86efac;
+  --ng:#64748b;--ng-soft:#2b2d33;--ng-ink:#94a3b8;
+  --warn:#f59e0b;--warn-soft:#332613;--bad:#ef4444;--bad-soft:#381c20;
+  --line:#363942;--shadow:0 2px 12px rgba(0,0,0,.28);
+  --nav-bg:rgba(24,25,28,.95);--th-bg:#2d3038;--zebra:#282a30;
+  --note-bg:#1c2738;--gim-bg:#292b31;--role-bg:#1f2126;--wipe-bg:#332217;
+  --check-bg:#192b21;--route-bg:#1f2126;--noimg-bg:#1f2126;--noimg-ink:#a3aab8;
+  --pv-bg:#202227;--rec-bg:#2f2547;--rec-ink:#c4b5fd;--rec-bd:#6d28d9;
+  --tag-bg:#352957;--tag-ink:#ddd6fe;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic",Meiryo,sans-serif;background:var(--bg);color:var(--ink);line-height:1.75;font-size:15.5px;-webkit-text-size-adjust:100%;-webkit-font-smoothing:antialiased}
+header{background:linear-gradient(135deg,#1e3282 0%,#4c2fc2 55%,#2563eb 100%);color:#fff;padding:16px 14px 15px}
+.hdr-in{max-width:820px;margin:0 auto}
+.site-tabs{display:inline-flex;flex-wrap:wrap;background:rgba(0,0,0,.24);padding:3px;border-radius:999px;gap:3px;margin-bottom:10px}
+.site-tabs a{color:rgba(255,255,255,.88);text-decoration:none;font-size:.8rem;font-weight:700;padding:5px 11px;border-radius:999px;transition:.15s}
+.site-tabs a.active{background:#fff;color:#1e3282;box-shadow:0 1px 4px rgba(0,0,0,.2)}
+.hdr-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+header h1{margin:0 0 4px;font-size:1.3rem;line-height:1.35;letter-spacing:-.01em}
+.hdr-meta{margin:4px 0 0;font-size:.82rem;opacity:.92;display:flex;flex-wrap:wrap;gap:4px 12px}
+.theme-btn{flex-shrink:0;background:rgba(255,255,255,.18);color:#fff;border:1px solid rgba(255,255,255,.32);border-radius:999px;padding:5px 11px;font-size:.78rem;font-weight:700;cursor:pointer}
+.back-bar{max-width:820px;margin:0 auto;padding:8px 12px 0;display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:.84rem}
+.back-link{display:inline-flex;align-items:center;gap:4px;text-decoration:none;color:var(--acc);font-weight:700}
+nav.sticky-nav{position:sticky;top:0;z-index:60;background:var(--nav-bg);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);box-shadow:0 2px 8px rgba(0,0,0,.06)}
+.nav-row{max-width:820px;margin:0 auto;overflow-x:auto;white-space:nowrap;-webkit-overflow-scrolling:touch;padding:8px 12px;scrollbar-width:none}
+.nav-row::-webkit-scrollbar{display:none}
+.nav-row a{display:inline-block;padding:6px 12px;margin-right:6px;border-radius:999px;background:var(--acc-soft);color:var(--acc-ink);text-decoration:none;font-size:.83rem;font-weight:700}
+.nav-row a.on{background:var(--ok-soft);color:var(--ok-ink)}
+.nav-row a.pv{background:var(--ng-soft);color:var(--ng-ink)}
+main{max-width:820px;margin:0 auto;padding:10px 12px 72px}
+section{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 14px;margin:14px 0;box-shadow:var(--shadow)}
+section.preview{background:var(--pv-bg);border:2px dashed var(--line)}
+h2{font-size:1.18rem;margin:0 0 10px;padding-bottom:8px;border-bottom:2px solid var(--acc);line-height:1.4;display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+h3{font-size:1.02rem;margin:18px 0 8px;padding-left:10px;border-left:4px solid var(--acc);line-height:1.4;display:flex;align-items:center;justify-content:space-between;gap:8px}
+h4{font-size:.96rem;margin:0 0 6px}
+p{margin:8px 0}
+a{color:var(--acc)}
+.d-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:12px 0}
+@media(min-width:680px){.d-grid{grid-template-columns:repeat(3,1fr);gap:12px}}
+.d-card{display:flex;flex-direction:column;text-decoration:none;color:var(--ink);background:var(--card2);border:1.5px solid var(--line);border-radius:14px;padding:12px 11px;transition:.15s}
+.d-card:hover,.d-card:active{border-color:var(--acc);transform:translateY(-1px);box-shadow:0 4px 12px rgba(59,109,240,.12)}
+.d-card.pv-card{border-style:dashed;opacity:.88}
+.d-card .d-top{display:flex;align-items:center;justify-content:space-between;gap:4px;margin-bottom:6px}
+.d-card .d-num{font-size:.72rem;font-weight:800;color:var(--sub)}
+.d-card .d-name{font-size:.98rem;font-weight:800;line-height:1.3;margin-bottom:4px;color:var(--ink)}
+.d-card .d-boss{font-size:.78rem;color:var(--sub);line-height:1.35}
+.d-card .d-drop{font-size:.74rem;color:var(--acc);font-weight:700;margin-top:auto;padding-top:6px}
+.quick-links{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:10px}
+.q-btn{display:flex;align-items:center;justify-content:center;gap:6px;text-decoration:none;background:var(--acc-soft);color:var(--acc-ink);font-weight:700;font-size:.85rem;padding:10px 8px;border-radius:12px;border:1px solid var(--line);text-align:center}
+.role-tabs{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 8px}
+.rtab{flex:1;min-width:84px;border:1.5px solid var(--line);background:var(--card2);color:var(--ink);border-radius:10px;padding:8px 6px;font-size:.84rem;font-weight:800;cursor:pointer;text-align:center;transition:.15s}
+.rtab.act[data-rt="t"]{background:#2563eb;color:#fff;border-color:#2563eb}
+.rtab.act[data-rt="h"]{background:#16a34a;color:#fff;border-color:#16a34a}
+.rtab.act[data-rt="d"]{background:#dc2626;color:#fff;border-color:#dc2626}
+.role-panel{display:none;background:var(--card2);border:1.5px solid var(--line);border-radius:12px;padding:12px 13px;margin-bottom:10px}
+.role-panel.show{display:block}
+.role-panel ul{margin:4px 0 0;padding-left:18px}
+.common-box{background:var(--note-bg);border-left:4px solid #3b82f6;border-radius:10px;padding:10px 12px;font-size:.9rem;margin-top:8px}
+.common-box ul{margin:4px 0 0;padding-left:18px}
+.top3{background:var(--warn-soft);border:1px solid rgba(217,119,6,.3);border-radius:12px;padding:12px 14px;margin:10px 0}
+.top3 h3{margin:0 0 6px;border:none;padding:0;font-size:.98rem;color:var(--warn)}
+.top3 ol{margin:0;padding-left:20px;font-size:.93rem}
+.top3 li{margin:4px 0}
+.gim-ctrl{display:flex;justify-content:flex-end;gap:6px;margin-bottom:8px}
+.mini-btn{background:var(--card2);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:4px 10px;font-size:.76rem;font-weight:700;cursor:pointer}
+details.gim{border:1px solid var(--line);border-radius:12px;margin:10px 0;background:var(--gim-bg);overflow:hidden}
+details.gim summary{list-style:none;cursor:pointer;padding:12px 13px;display:flex;align-items:center;gap:8px;font-weight:800;font-size:.93rem;line-height:1.4;user-select:none}
+details.gim summary::-webkit-details-marker{display:none}
+details.gim summary::after{content:"＋ 詳細";margin-left:auto;font-size:.71rem;font-weight:700;color:var(--acc);background:var(--acc-soft);padding:2px 8px;border-radius:999px;flex-shrink:0}
+details.gim[open] summary::after{content:"－ 閉じる"}
+details.gim[open] summary{border-bottom:1px solid var(--line);background:var(--card2)}
+.gim-body{padding:12px 13px}
+.num{display:inline-flex;align-items:center;justify-content:center;background:var(--acc);color:#fff;border-radius:50%;width:22px;height:22px;font-size:.74rem;font-weight:700;flex-shrink:0}
+.master-tag{display:inline-block;font-size:.67rem;font-weight:800;background:#7c3aed;color:#fff;padding:1px 6px;border-radius:5px;margin-left:4px;vertical-align:1px}
+.roles{list-style:none;margin:8px 0 0;padding:0}
+.roles li{margin:5px 0;padding:7px 9px;background:var(--role-bg);border-radius:9px;font-size:.9rem}
+.chip{display:inline-block;font-size:.71rem;font-weight:700;padding:1px 7px;border-radius:6px;color:#fff;margin-right:6px;vertical-align:1px}
+.chip.t{background:#2563eb}.chip.h{background:#16a34a}.chip.d{background:#dc2626}.chip.a{background:#64748b}
+.rec{display:inline-block;font-size:.67rem;border:1px solid var(--rec-bd);color:var(--rec-ink);border-radius:5px;padding:0 5px;margin-right:5px;background:var(--rec-bg);font-weight:700}
+.badge{display:inline-block;font-size:.7rem;font-weight:700;padding:2px 8px;border-radius:999px;color:#fff;vertical-align:middle}
+.b-ok{background:var(--ok)}.b-ng{background:var(--ng)}.b-today{background:var(--warn)}
+.b-p1{background:#2563eb}.b-p2{background:#16a34a}.b-p3{background:#d97706}.b-p4{background:#9333ea}
+.tag{display:inline-block;font-size:.72rem;font-weight:700;padding:1px 7px;border-radius:6px;background:var(--tag-bg);color:var(--tag-ink);margin-right:4px}
+.copy-btn{background:var(--acc-soft);color:var(--acc-ink);border:1px solid var(--line);border-radius:8px;padding:4px 9px;font-size:.74rem;font-weight:700;cursor:pointer}
+.meta-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:10px 0 12px}
+@media(min-width:600px){.meta-grid{grid-template-columns:repeat(4,1fr)}}
+.meta-item{background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:.82rem}
+.meta-item span{display:block;font-size:.7rem;color:var(--sub);font-weight:700;margin-bottom:2px}
+.meta-item b{font-size:.9rem}
+table{width:100%;border-collapse:collapse;font-size:.85rem;margin:10px 0;border-radius:10px;overflow:hidden}
+th,td{border:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:top}
+th{background:var(--th-bg);font-weight:700;white-space:nowrap}
+tr:nth-child(even) td{background:var(--zebra)}
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.box{border-radius:11px;padding:11px 13px;margin:10px 0;font-size:.9rem}
+.note{background:var(--note-bg);border-left:4px solid #3b82f6}
+.warn{background:var(--warn-soft);border-left:4px solid var(--warn)}
+.alert{background:var(--bad-soft);border-left:4px solid var(--bad)}
+.ok{background:var(--ok-soft);border-left:4px solid var(--ok)}
+.figs{display:grid;grid-template-columns:1fr;gap:10px;margin-top:10px}
+@media(min-width:600px){.figs.multi{grid-template-columns:repeat(2,1fr)}}
+figure{margin:0;background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:6px;position:relative}
+figure img{width:100%;height:auto;border-radius:7px;display:block;cursor:zoom-in}
+figure::after{content:"🔍 拡大";position:absolute;right:11px;top:11px;background:rgba(0,0,0,.62);color:#fff;font-size:.66rem;font-weight:700;padding:2px 7px;border-radius:999px;pointer-events:none}
+figcaption{font-size:.76rem;color:var(--sub);margin-top:5px;padding:0 2px;line-height:1.45}
+.src{font-size:.71rem}
+.noimg{background:var(--noimg-bg);border:1px dashed var(--ng);border-radius:10px;padding:11px;font-size:.86rem;color:var(--noimg-ink);margin:10px 0}
+.check{list-style:none;padding:0;margin:8px 0}
+.check li{margin:6px 0;padding:8px 10px;background:var(--check-bg);border:1px solid var(--line);border-radius:10px;font-size:.9rem}
+.check input{width:18px;height:18px;vertical-align:middle;margin-right:8px;accent-color:var(--ok)}
+.check label{display:flex;align-items:flex-start;cursor:pointer}
+.check input:checked + span{text-decoration:line-through;opacity:.62}
+.chk-stat{font-size:.76rem;font-weight:700;color:var(--ok);background:var(--ok-soft);padding:2px 8px;border-radius:999px}
+.check-reset{background:transparent;color:var(--sub);border:1px solid var(--line);border-radius:8px;padding:4px 10px;font-size:.75rem;cursor:pointer;margin-top:4px}
+.route{background:var(--route-bg);border:1px solid var(--line);border-radius:11px;padding:11px 13px;font-size:.89rem;margin:10px 0}
+.phase-card{border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:12px;padding:12px 13px;margin:10px 0;background:var(--card2)}
+.goal-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin:10px 0}
+.goal-card{display:block;text-decoration:none;color:var(--ink);background:var(--card2);border:1.5px solid var(--line);border-radius:12px;padding:11px;transition:.15s}
+.goal-card:hover{border-color:var(--acc)}
+.goal-card b{display:block;font-size:.92rem;margin:4px 0 2px}
+.goal-card span{font-size:.76rem;color:var(--sub)}
+.prog-wrap{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:11px 13px;margin:10px 0}
+.prog-top{display:flex;justify-content:space-between;font-size:.84rem;font-weight:700;margin-bottom:6px}
+.prog-bar{height:9px;background:var(--line);border-radius:999px;overflow:hidden}
+.prog-fill{height:100%;background:linear-gradient(90deg,#2563eb,#7c3aed);width:0%;transition:width .25s}
+.pager{display:flex;justify-content:space-between;gap:8px;margin-top:16px}
+.pager a{flex:1;text-align:center;text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 8px;font-size:.84rem;font-weight:700;color:var(--ink)}
+.grid2{display:grid;grid-template-columns:1fr;gap:12px}
+@media(min-width:640px){.grid2{grid-template-columns:1fr 1fr}}
+ul{padding-left:20px}
+li{margin:4px 0}
+.legend{font-size:.79rem;color:var(--sub)}
+footer{font-size:.78rem;color:var(--sub);padding:10px 14px 44px;max-width:820px;margin:0 auto;text-align:center}
+#lb{display:none;position:fixed;inset:0;z-index:200;background:rgba(0,0,0,.92);padding:16px;flex-direction:column;align-items:center;justify-content:center}
+#lb.open{display:flex}
+#lb img{max-width:100%;max-height:82vh;border-radius:8px}
+#lb p{color:#e5e7eb;font-size:.84rem;margin:10px 0 0;text-align:center}
+#totop{position:fixed;right:14px;bottom:18px;z-index:90;width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:1.05rem;font-weight:700;box-shadow:0 3px 10px rgba(0,0,0,.22);cursor:pointer;display:none}
+#totop.show{display:block}
+</style>
+<script>(function(){var s=localStorage.getItem('sr-theme');var d=s?s==='dark':window.matchMedia('(prefers-color-scheme: dark)').matches;if(d)document.documentElement.setAttribute('data-theme','dark');})();</script>
+</head><body>
+<header>
+<div class="hdr-in">
+<div class="site-tabs">
+<a href="../index.html" class="active">🗺️ ダンジョン一覧</a>
+<a href="../roadmap.html" class="">🚀 育成ロードマップ</a>
+<a href="../roadmap.html#routine" class="">📅 日課・週課</a>
+<a href="../reference.html" class="">📊 数値資料</a>
+</div>
+<div class="hdr-top">
+<div>
+<h1>⑥ 遠天の神檻 攻略</h1>
+<div class="hdr-meta"><span>👹 ラプシス</span><span>🎁 武器</span><span>📅 12/3(木)</span></div>
+</div>
+<button id="themeBtn" class="theme-btn" type="button" aria-label="テーマ切替">🌙</button>
+</div>
+</div>
+</header>
+<div class="back-bar"><a href="../index.html" class="back-link">← ダンジョン一覧へ</a><button type="button" class="copy-btn" data-url="https://makkin86-star.github.io/Starezo/dungeons/sky.html">🔗 この攻略URLをコピー</button></div>
+<main>
+<section class="preview">
+<h2>⑥ 遠天の神檻 <span class="badge b-ng">12/3解放予定</span></h2>
+<div class="meta-grid">
+<div class="meta-item"><span>ボス</span><b>ラプシス</b></div>
+<div class="meta-item"><span>報酬部位</span><b>武器</b></div>
+<div class="meta-item"><span>入場目安</span><b>未解放（12/3解放後に確認）</b></div>
+<div class="meta-item"><span>道中</span><b>未解放（プレビュー）</b></div>
+</div>
+<div class="box alert"><b>⚠️ 未解放プレビュー</b>：日本版では12/3(木)解放予定です。実戦手順は解放後に更新します。</div>
+<div class="top3">
+<h3>📌 出発前に覚える3つ</h3>
+<ol><li><b>武器</b>がドロップするS4最後の極限空間（祈願の布の上限は900個）。</li><li>国内紹介記事（GameWith）によると、<b>幻影に対して「残り火」で対処する</b>ギミック概要が紹介されています。</li><li>実戦の詳しい手順・マップは<b>12/3(木)の解放後に更新予定</b>（レイドP2「ラプシス・極昼」とは別コンテンツ）。</li></ol>
+</div>
+</section>
+
+<section id="role-guide">
+<h2>🎭 自分のロールの担当（まずここだけ読む）</h2>
+<div class="role-tabs" role="tablist">
+<button type="button" class="rtab act" data-rt="t">🛡️ タンク</button>
+<button type="button" class="rtab" data-rt="h">💚 ヒーラー</button>
+<button type="button" class="rtab" data-rt="d">⚔️ アタッカー</button>
+</div>
+<div class="role-panel show" data-rp="t"><b>🛡️ タンクの担当</b><ul><li>解放後に日本版の最新ギミックに合わせて更新します。</li></ul></div>
+<div class="role-panel" data-rp="h"><b>💚 ヒーラーの担当</b><ul><li>解放後に日本版の最新ギミックに合わせて更新します。</li></ul></div>
+<div class="role-panel" data-rp="d"><b>⚔️ アタッカーの担当</b><ul><li>解放後に日本版の最新ギミックに合わせて更新します。</li></ul></div>
+<div class="common-box"><b>👥 全員共通の注意（常時表示）</b><ul><li>日本版では仕様が変わる可能性があります。解放前の予習は下の国内紹介記事リンクも参考にしてください。</li></ul></div>
+</section>
+
+
+
+<section id="route">
+<h2>🗺️ 道中ルート・マップ</h2>
+<div class="noimg">🖼️ 「遠天の神檻」は12/3解放予定のため、実戦用のマップ画像・詳細手順はまだありません。解放後に更新します。</div><div class="box note"><b>予習用・国内紹介記事</b><br><a href="https://gamewith.jp/gamedb/13529/articles/66028" target="_blank" rel="noopener">GameWith S4極限空間・新ダンジョン紹介</a>（ボス画像や「残り火」ギミックの概要が紹介されています）</div>
+</section>
+
+
+
+<section>
+<h2>🔗 出典</h2>
+<ul><li><a href="https://blueprotocol-fan.com/bpsr-s4-update-jp-20261116/" target="_blank" rel="noopener">スタレゾふぁん！日本版S4アップデートまとめ</a></li><li><a href="https://blueprotocol-fan.com/bpsr-s4-cn-guide-videos/" target="_blank" rel="noopener">スタレゾふぁん！S4戦闘コンテンツまとめ</a></li><li><a href="https://gamewith.jp/gamedb/13529/articles/66028" target="_blank" rel="noopener">GameWith S4極限空間・新ダンジョン紹介</a></li></ul>
+</section>
+
+<div class="pager">
+<a href="fort.html">← ⑤ 迷妄・暗霧要塞</a>
+<a href="../roadmap.html">🚀 育成ロードマップへ →</a>
+</div></main>
+<footer>最終確認日：2026年11月30日 ／ <a href="../index.html">ダンジョン一覧</a> ・ <a href="../roadmap.html">育成ロードマップ</a> ・ <a href="../reference.html">数値資料</a></footer>
+<div id="lb" role="dialog" aria-modal="true"><img alt=""><p></p></div>
+<button id="totop" type="button" aria-label="ページ上部へ">↑</button>
+<script>
+(function(){
+  var r=document.documentElement,tb=document.getElementById('themeBtn');
+  function upd(){tb.textContent=r.getAttribute('data-theme')==='dark'?'☀️ ライト':'🌙 ダーク';}
+  upd();
+  tb.addEventListener('click',function(){
+    var dark=r.getAttribute('data-theme')==='dark';
+    if(dark){r.removeAttribute('data-theme');localStorage.setItem('sr-theme','light');}
+    else{r.setAttribute('data-theme','dark');localStorage.setItem('sr-theme','dark');}
+    upd();
+  });
+  var lb=document.getElementById('lb'),lbi=lb.querySelector('img'),lbp=lb.querySelector('p');
+  document.querySelectorAll('figure img').forEach(function(im){
+    im.addEventListener('click',function(){lbi.src=im.src;lbp.textContent=(im.alt||'')+'（タップで閉じる）';lb.classList.add('open');});
+  });
+  lb.addEventListener('click',function(){lb.classList.remove('open');});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')lb.classList.remove('open');});
+  document.querySelectorAll('.copy-btn').forEach(function(b){
+    b.addEventListener('click',function(){
+      var u=b.getAttribute('data-url')||location.href;
+      if(navigator.clipboard){navigator.clipboard.writeText(u).then(function(){var t=b.textContent;b.textContent='✅ コピー済';setTimeout(function(){b.textContent=t;},1600);});}
+      else{prompt('URLをコピー',u);}
+    });
+  });
+  document.querySelectorAll('.rtab').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var rt=btn.getAttribute('data-rt');
+      document.querySelectorAll('.rtab').forEach(function(x){x.classList.toggle('act',x===btn);});
+      document.querySelectorAll('.role-panel').forEach(function(p){p.classList.toggle('show',p.getAttribute('data-rp')===rt);});
+      try{localStorage.setItem('sr-last-role',rt);}catch(e){}
+    });
+  });
+  try{var lr=localStorage.getItem('sr-last-role');if(lr){var b=document.querySelector('.rtab[data-rt="'+lr+'"]');if(b)b.click();}}catch(e){}
+  var openAll=document.getElementById('openAll'),closeAll=document.getElementById('closeAll');
+  if(openAll)openAll.addEventListener('click',function(){document.querySelectorAll('details.gim').forEach(function(d){d.open=true;});});
+  if(closeAll)closeAll.addEventListener('click',function(){document.querySelectorAll('details.gim').forEach(function(d){d.open=false;});});
+  function updTotal(){
+    var all=document.querySelectorAll('ul.check[data-key^="p"] input[type="checkbox"]'),done=0;
+    all.forEach(function(b){if(b.checked)done++;});
+    var pct=all.length?Math.round(done/all.length*100):0;
+    var pt=document.getElementById('progTxt'),pf=document.getElementById('progFill');
+    if(pt)pt.textContent=done+' / '+all.length+' ('+pct+'%)';
+    if(pf)pf.style.width=pct+'%';
+  }
+  document.querySelectorAll('ul.check').forEach(function(ul,ui){
+    var key='sr-v2-'+(ul.getAttribute('data-key')||ui);
+    var saved={};try{saved=JSON.parse(localStorage.getItem(key)||'{}');}catch(e){}
+    var boxes=ul.querySelectorAll('input[type="checkbox"]');
+    var stat=document.createElement('span');stat.className='chk-stat';
+    var h3=ul.previousElementSibling;if(h3&&h3.tagName==='H3')h3.appendChild(stat);
+    function updStat(){var c=0;boxes.forEach(function(b){if(b.checked)c++;});stat.textContent=c+' / '+boxes.length;updTotal();}
+    boxes.forEach(function(cb,i){
+      if(saved[i])cb.checked=true;
+      cb.addEventListener('change',function(){saved[i]=cb.checked;try{localStorage.setItem(key,JSON.stringify(saved));}catch(e){}updStat();});
+    });
+    updStat();
+    var rb=document.createElement('button');rb.type='button';rb.className='check-reset';rb.textContent='チェックをリセット';
+    rb.addEventListener('click',function(){boxes.forEach(function(cb){cb.checked=false;});saved={};try{localStorage.removeItem(key);}catch(e){}updStat();});
+    ul.after(rb);
+  });
+  var tt=document.getElementById('totop');
+  window.addEventListener('scroll',function(){tt.classList.toggle('show',window.scrollY>320);},{passive:true});
+  tt.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'});});
+  
+})();
+</script>
+</body></html>

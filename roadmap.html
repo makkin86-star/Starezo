@@ -1,14 +1,14 @@
 <!DOCTYPE html>
 <html lang="ja"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>スタレゾ S4「光跡の祈願」最強育成ロードマップ（日本版）</title>
-<meta name="description" content="スターレゾナンス日本版シーズン4「光跡の祈願」で最強を目指す完全ロードマップ。祈り強度・装備Lv320→380・暁光武器・ルーン装備・映痕/マトリックス発現・S4刻印・バトルイマジン・日課週課まで網羅。">
-<meta property="og:title" content="スタレゾ S4「光跡の祈願」最強育成ロードマップ（日本版）">
-<meta property="og:description" content="開幕〜理論値まで4フェーズで完全解説！祈り強度・暁光武器Lv380・ルーン装備Lv370・マトリックスLv16・S4刻印＆イマジン・日課週課チェックリスト付き。">
+<title>スタレゾ S4「光跡の祈願」最強育成ロードマップ</title>
+<meta name="description" content="いまの目標から選べるS4最強育成チャート（Phase 1〜4）と毎日・毎週のやることチェックリスト。">
+<meta property="og:title" content="スタレゾ S4「光跡の祈願」最強育成ロードマップ">
+<meta property="og:description" content="いまの目標から選べるS4最強育成チャート（Phase 1〜4）と毎日・毎週のやることチェックリスト。">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://makkin86-star.github.io/Starezo/roadmap.html">
 <meta property="og:site_name" content="スタレゾ S4 攻略ガイド">
-<meta name="theme-color" content="#7c3aed">
+<meta name="theme-color" content="#6d28d9">
 <style>
 :root{
   --bg:#f2f4f9;--card:#ffffff;--card2:#f8faff;--ink:#1a202c;--sub:#5a6478;
@@ -17,7 +17,7 @@
   --ng:#94a3b8;--ng-soft:#f1f5f9;--ng-ink:#64748b;
   --warn:#d97706;--warn-soft:#fffbeb;--bad:#dc2626;--bad-soft:#fef2f2;
   --line:#e2e8f0;--shadow:0 2px 10px rgba(15,23,42,.05);
-  --nav-bg:rgba(255,255,255,.94);--th-bg:#f1f5f9;--zebra:#f8fafc;
+  --nav-bg:rgba(255,255,255,.95);--th-bg:#f1f5f9;--zebra:#f8fafc;
   --note-bg:#eff6ff;--gim-bg:#ffffff;--role-bg:#f8fafc;--wipe-bg:#fff7ed;
   --check-bg:#f0fdf4;--route-bg:#f8fafc;--noimg-bg:#f1f5f9;--noimg-ink:#475569;
   --pv-bg:#f8fafc;--rec-bg:#f5f3ff;--rec-ink:#6d28d9;--rec-bd:#c4b5fd;
@@ -30,401 +30,229 @@
   --ng:#64748b;--ng-soft:#2b2d33;--ng-ink:#94a3b8;
   --warn:#f59e0b;--warn-soft:#332613;--bad:#ef4444;--bad-soft:#381c20;
   --line:#363942;--shadow:0 2px 12px rgba(0,0,0,.28);
-  --nav-bg:rgba(24,25,28,.94);--th-bg:#2d3038;--zebra:#282a30;
+  --nav-bg:rgba(24,25,28,.95);--th-bg:#2d3038;--zebra:#282a30;
   --note-bg:#1c2738;--gim-bg:#292b31;--role-bg:#1f2126;--wipe-bg:#332217;
   --check-bg:#192b21;--route-bg:#1f2126;--noimg-bg:#1f2126;--noimg-ink:#a3aab8;
   --pv-bg:#202227;--rec-bg:#2f2547;--rec-ink:#c4b5fd;--rec-bd:#6d28d9;
   --tag-bg:#352957;--tag-ink:#ddd6fe;
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:106px}
-body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic",Meiryo,sans-serif;background:var(--bg);color:var(--ink);line-height:1.78;font-size:15.5px;-webkit-text-size-adjust:100%;-webkit-font-smoothing:antialiased}
-header{background:linear-gradient(135deg,#1e3282 0%,#4c2fc2 55%,#2563eb 100%);color:#fff;padding:18px 16px 16px}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic",Meiryo,sans-serif;background:var(--bg);color:var(--ink);line-height:1.75;font-size:15.5px;-webkit-text-size-adjust:100%;-webkit-font-smoothing:antialiased}
+header{background:linear-gradient(135deg,#1e3282 0%,#4c2fc2 55%,#2563eb 100%);color:#fff;padding:16px 14px 15px}
 .hdr-in{max-width:820px;margin:0 auto}
-.site-tabs{display:inline-flex;background:rgba(0,0,0,.24);padding:3px;border-radius:999px;gap:3px;margin-bottom:12px}
-.site-tabs a{color:rgba(255,255,255,.85);text-decoration:none;font-size:.82rem;font-weight:700;padding:5px 13px;border-radius:999px;transition:.15s}
+.site-tabs{display:inline-flex;flex-wrap:wrap;background:rgba(0,0,0,.24);padding:3px;border-radius:999px;gap:3px;margin-bottom:10px}
+.site-tabs a{color:rgba(255,255,255,.88);text-decoration:none;font-size:.8rem;font-weight:700;padding:5px 11px;border-radius:999px;transition:.15s}
 .site-tabs a.active{background:#fff;color:#1e3282;box-shadow:0 1px 4px rgba(0,0,0,.2)}
-.hdr-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
-header h1{margin:0 0 4px;font-size:1.35rem;line-height:1.38;letter-spacing:-.01em}
-.hdr-meta{margin:4px 0 0;font-size:.84rem;opacity:.9;display:flex;flex-wrap:wrap;gap:6px 14px}
-.theme-btn{flex-shrink:0;background:rgba(255,255,255,.16);color:#fff;border:1px solid rgba(255,255,255,.32);border-radius:999px;padding:6px 12px;font-size:.8rem;font-weight:700;cursor:pointer;backdrop-filter:blur(6px)}
-.theme-btn:hover{background:rgba(255,255,255,.26)}
-nav.sticky-nav{position:sticky;top:0;z-index:60;background:var(--nav-bg);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);box-shadow:0 2px 8px rgba(0,0,0,.07)}
+.hdr-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+header h1{margin:0 0 4px;font-size:1.3rem;line-height:1.35;letter-spacing:-.01em}
+.hdr-meta{margin:4px 0 0;font-size:.82rem;opacity:.92;display:flex;flex-wrap:wrap;gap:4px 12px}
+.theme-btn{flex-shrink:0;background:rgba(255,255,255,.18);color:#fff;border:1px solid rgba(255,255,255,.32);border-radius:999px;padding:5px 11px;font-size:.78rem;font-weight:700;cursor:pointer}
+.back-bar{max-width:820px;margin:0 auto;padding:8px 12px 0;display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:.84rem}
+.back-link{display:inline-flex;align-items:center;gap:4px;text-decoration:none;color:var(--acc);font-weight:700}
+nav.sticky-nav{position:sticky;top:0;z-index:60;background:var(--nav-bg);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);box-shadow:0 2px 8px rgba(0,0,0,.06)}
 .nav-row{max-width:820px;margin:0 auto;overflow-x:auto;white-space:nowrap;-webkit-overflow-scrolling:touch;padding:8px 12px;scrollbar-width:none}
 .nav-row::-webkit-scrollbar{display:none}
-.nav-row a{display:inline-block;padding:6px 12px;margin-right:6px;border-radius:999px;background:var(--acc-soft);color:var(--acc-ink);text-decoration:none;font-size:.84rem;font-weight:700;transition:.15s}
-.nav-row a:hover{opacity:.85}
+.nav-row a{display:inline-block;padding:6px 12px;margin-right:6px;border-radius:999px;background:var(--acc-soft);color:var(--acc-ink);text-decoration:none;font-size:.83rem;font-weight:700}
 .nav-row a.on{background:var(--ok-soft);color:var(--ok-ink)}
 .nav-row a.pv{background:var(--ng-soft);color:var(--ng-ink)}
-.role-bar{max-width:820px;margin:0 auto;padding:6px 12px 8px;border-top:1px solid var(--line);display:flex;align-items:center;gap:6px;overflow-x:auto;white-space:nowrap;font-size:.8rem;color:var(--sub)}
-.rbtn{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:4px 11px;font-size:.78rem;font-weight:700;cursor:pointer;transition:.15s}
-.rbtn.act{background:var(--acc);color:#fff;border-color:var(--acc)}
-main{max-width:820px;margin:0 auto;padding:12px 12px 76px}
-section{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 16px;margin:16px 0;box-shadow:var(--shadow)}
+main{max-width:820px;margin:0 auto;padding:10px 12px 72px}
+section{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 14px;margin:14px 0;box-shadow:var(--shadow)}
 section.preview{background:var(--pv-bg);border:2px dashed var(--line)}
-h2{font-size:1.22rem;margin:0 0 12px;padding-bottom:10px;border-bottom:2px solid var(--acc);line-height:1.4;display:flex;flex-wrap:wrap;align-items:center;gap:7px}
-section.preview h2{border-color:var(--ng)}
-h3{font-size:1.04rem;margin:22px 0 10px;padding-left:10px;border-left:4px solid var(--acc);line-height:1.4;display:flex;align-items:center;justify-content:space-between;gap:8px}
-h4{font-size:.98rem;margin:0 0 6px;line-height:1.45}
+h2{font-size:1.18rem;margin:0 0 10px;padding-bottom:8px;border-bottom:2px solid var(--acc);line-height:1.4;display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+h3{font-size:1.02rem;margin:18px 0 8px;padding-left:10px;border-left:4px solid var(--acc);line-height:1.4;display:flex;align-items:center;justify-content:space-between;gap:8px}
+h4{font-size:.96rem;margin:0 0 6px}
 p{margin:8px 0}
 a{color:var(--acc)}
-.badge{display:inline-block;font-size:.72rem;font-weight:700;padding:2px 9px;border-radius:999px;color:#fff;vertical-align:middle}
+.d-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:12px 0}
+@media(min-width:680px){.d-grid{grid-template-columns:repeat(3,1fr);gap:12px}}
+.d-card{display:flex;flex-direction:column;text-decoration:none;color:var(--ink);background:var(--card2);border:1.5px solid var(--line);border-radius:14px;padding:12px 11px;transition:.15s}
+.d-card:hover,.d-card:active{border-color:var(--acc);transform:translateY(-1px);box-shadow:0 4px 12px rgba(59,109,240,.12)}
+.d-card.pv-card{border-style:dashed;opacity:.88}
+.d-card .d-top{display:flex;align-items:center;justify-content:space-between;gap:4px;margin-bottom:6px}
+.d-card .d-num{font-size:.72rem;font-weight:800;color:var(--sub)}
+.d-card .d-name{font-size:.98rem;font-weight:800;line-height:1.3;margin-bottom:4px;color:var(--ink)}
+.d-card .d-boss{font-size:.78rem;color:var(--sub);line-height:1.35}
+.d-card .d-drop{font-size:.74rem;color:var(--acc);font-weight:700;margin-top:auto;padding-top:6px}
+.quick-links{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:10px}
+.q-btn{display:flex;align-items:center;justify-content:center;gap:6px;text-decoration:none;background:var(--acc-soft);color:var(--acc-ink);font-weight:700;font-size:.85rem;padding:10px 8px;border-radius:12px;border:1px solid var(--line);text-align:center}
+.role-tabs{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 8px}
+.rtab{flex:1;min-width:84px;border:1.5px solid var(--line);background:var(--card2);color:var(--ink);border-radius:10px;padding:8px 6px;font-size:.84rem;font-weight:800;cursor:pointer;text-align:center;transition:.15s}
+.rtab.act[data-rt="t"]{background:#2563eb;color:#fff;border-color:#2563eb}
+.rtab.act[data-rt="h"]{background:#16a34a;color:#fff;border-color:#16a34a}
+.rtab.act[data-rt="d"]{background:#dc2626;color:#fff;border-color:#dc2626}
+.role-panel{display:none;background:var(--card2);border:1.5px solid var(--line);border-radius:12px;padding:12px 13px;margin-bottom:10px}
+.role-panel.show{display:block}
+.role-panel ul{margin:4px 0 0;padding-left:18px}
+.common-box{background:var(--note-bg);border-left:4px solid #3b82f6;border-radius:10px;padding:10px 12px;font-size:.9rem;margin-top:8px}
+.common-box ul{margin:4px 0 0;padding-left:18px}
+.top3{background:var(--warn-soft);border:1px solid rgba(217,119,6,.3);border-radius:12px;padding:12px 14px;margin:10px 0}
+.top3 h3{margin:0 0 6px;border:none;padding:0;font-size:.98rem;color:var(--warn)}
+.top3 ol{margin:0;padding-left:20px;font-size:.93rem}
+.top3 li{margin:4px 0}
+.gim-ctrl{display:flex;justify-content:flex-end;gap:6px;margin-bottom:8px}
+.mini-btn{background:var(--card2);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:4px 10px;font-size:.76rem;font-weight:700;cursor:pointer}
+details.gim{border:1px solid var(--line);border-radius:12px;margin:10px 0;background:var(--gim-bg);overflow:hidden}
+details.gim summary{list-style:none;cursor:pointer;padding:12px 13px;display:flex;align-items:center;gap:8px;font-weight:800;font-size:.93rem;line-height:1.4;user-select:none}
+details.gim summary::-webkit-details-marker{display:none}
+details.gim summary::after{content:"＋ 詳細";margin-left:auto;font-size:.71rem;font-weight:700;color:var(--acc);background:var(--acc-soft);padding:2px 8px;border-radius:999px;flex-shrink:0}
+details.gim[open] summary::after{content:"－ 閉じる"}
+details.gim[open] summary{border-bottom:1px solid var(--line);background:var(--card2)}
+.gim-body{padding:12px 13px}
+.num{display:inline-flex;align-items:center;justify-content:center;background:var(--acc);color:#fff;border-radius:50%;width:22px;height:22px;font-size:.74rem;font-weight:700;flex-shrink:0}
+.master-tag{display:inline-block;font-size:.67rem;font-weight:800;background:#7c3aed;color:#fff;padding:1px 6px;border-radius:5px;margin-left:4px;vertical-align:1px}
+.roles{list-style:none;margin:8px 0 0;padding:0}
+.roles li{margin:5px 0;padding:7px 9px;background:var(--role-bg);border-radius:9px;font-size:.9rem}
+.chip{display:inline-block;font-size:.71rem;font-weight:700;padding:1px 7px;border-radius:6px;color:#fff;margin-right:6px;vertical-align:1px}
+.chip.t{background:#2563eb}.chip.h{background:#16a34a}.chip.d{background:#dc2626}.chip.a{background:#64748b}
+.rec{display:inline-block;font-size:.67rem;border:1px solid var(--rec-bd);color:var(--rec-ink);border-radius:5px;padding:0 5px;margin-right:5px;background:var(--rec-bg);font-weight:700}
+.badge{display:inline-block;font-size:.7rem;font-weight:700;padding:2px 8px;border-radius:999px;color:#fff;vertical-align:middle}
 .b-ok{background:var(--ok)}.b-ng{background:var(--ng)}.b-today{background:var(--warn)}
 .b-p1{background:#2563eb}.b-p2{background:#16a34a}.b-p3{background:#d97706}.b-p4{background:#9333ea}
-.tag{display:inline-block;font-size:.73rem;font-weight:700;padding:1px 7px;border-radius:6px;background:var(--tag-bg);color:var(--tag-ink);margin-right:4px}
-.copy-btn{margin-left:auto;background:var(--acc-soft);color:var(--acc-ink);border:1px solid var(--line);border-radius:8px;padding:4px 9px;font-size:.74rem;font-weight:700;cursor:pointer}
-.copy-btn:active{transform:scale(.95)}
-.meta-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin:10px 0 14px}
-.meta-item{background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:8px 11px;font-size:.84rem}
-.meta-item span{display:block;font-size:.72rem;color:var(--sub);font-weight:700;margin-bottom:2px}
-.meta-item b{font-size:.92rem}
-table{width:100%;border-collapse:collapse;font-size:.87rem;margin:10px 0;border-radius:10px;overflow:hidden}
-th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+.tag{display:inline-block;font-size:.72rem;font-weight:700;padding:1px 7px;border-radius:6px;background:var(--tag-bg);color:var(--tag-ink);margin-right:4px}
+.copy-btn{background:var(--acc-soft);color:var(--acc-ink);border:1px solid var(--line);border-radius:8px;padding:4px 9px;font-size:.74rem;font-weight:700;cursor:pointer}
+.meta-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:10px 0 12px}
+@media(min-width:600px){.meta-grid{grid-template-columns:repeat(4,1fr)}}
+.meta-item{background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:.82rem}
+.meta-item span{display:block;font-size:.7rem;color:var(--sub);font-weight:700;margin-bottom:2px}
+.meta-item b{font-size:.9rem}
+table{width:100%;border-collapse:collapse;font-size:.85rem;margin:10px 0;border-radius:10px;overflow:hidden}
+th,td{border:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:top}
 th{background:var(--th-bg);font-weight:700;white-space:nowrap}
 tr:nth-child(even) td{background:var(--zebra)}
 .tw{overflow-x:auto;-webkit-overflow-scrolling:touch}
-.box{border-radius:12px;padding:12px 14px;margin:12px 0;font-size:.91rem}
+.box{border-radius:11px;padding:11px 13px;margin:10px 0;font-size:.9rem}
 .note{background:var(--note-bg);border-left:4px solid #3b82f6}
 .warn{background:var(--warn-soft);border-left:4px solid var(--warn)}
 .alert{background:var(--bad-soft);border-left:4px solid var(--bad)}
 .ok{background:var(--ok-soft);border-left:4px solid var(--ok)}
-.gim{border:1px solid var(--line);border-radius:14px;padding:14px;margin:12px 0;background:var(--gim-bg);box-shadow:0 1px 3px rgba(0,0,0,.03)}
-.num{display:inline-flex;align-items:center;justify-content:center;background:var(--acc);color:#fff;border-radius:50%;width:24px;height:24px;font-size:.78rem;font-weight:700;margin-right:8px;flex-shrink:0}
-.roles{list-style:none;margin:10px 0 0;padding:0}
-.roles li{margin:6px 0;padding:8px 10px;background:var(--role-bg);border-radius:10px;font-size:.91rem;border:1px solid transparent;transition:.15s}
-body[data-role="t"] .roles li:not([data-r="t"]):not([data-r="a"]){opacity:.38}
-body[data-role="h"] .roles li:not([data-r="h"]):not([data-r="a"]){opacity:.38}
-body[data-role="d"] .roles li:not([data-r="d"]):not([data-r="a"]){opacity:.38}
-body[data-role="t"] .roles li[data-r="t"]{border-color:#2563eb;box-shadow:0 0 0 1px #2563eb33}
-body[data-role="h"] .roles li[data-r="h"]{border-color:#16a34a;box-shadow:0 0 0 1px #16a34a33}
-body[data-role="d"] .roles li[data-r="d"]{border-color:#dc2626;box-shadow:0 0 0 1px #dc262633}
-.chip{display:inline-block;font-size:.72rem;font-weight:700;padding:2px 8px;border-radius:6px;color:#fff;margin-right:7px;vertical-align:1px}
-.chip.t{background:#2563eb}.chip.h{background:#16a34a}.chip.d{background:#dc2626}.chip.a{background:#64748b}
-.rec{display:inline-block;font-size:.68rem;border:1px solid var(--rec-bd);color:var(--rec-ink);border-radius:6px;padding:0 5px;margin-right:6px;background:var(--rec-bg);font-weight:700}
-.figs{display:grid;grid-template-columns:1fr;gap:10px;margin-top:12px}
+.figs{display:grid;grid-template-columns:1fr;gap:10px;margin-top:10px}
 @media(min-width:600px){.figs.multi{grid-template-columns:repeat(2,1fr)}}
 figure{margin:0;background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:6px;position:relative}
 figure img{width:100%;height:auto;border-radius:7px;display:block;cursor:zoom-in}
-figure::after{content:"🔍 拡大";position:absolute;right:12px;top:12px;background:rgba(0,0,0,.62);color:#fff;font-size:.68rem;font-weight:700;padding:2px 7px;border-radius:999px;pointer-events:none}
-figcaption{font-size:.78rem;color:var(--sub);margin-top:6px;padding:0 2px;line-height:1.5}
-.src{font-size:.73rem}
-.noimg{background:var(--noimg-bg);border:1px dashed var(--ng);border-radius:10px;padding:12px;font-size:.87rem;color:var(--noimg-ink);margin:12px 0}
-.wipe{background:var(--wipe-bg);border:1px solid rgba(217,119,6,.25);border-radius:12px;padding:12px 14px;margin:14px 0}
-.wipe h4{color:var(--warn)}
-.wipe ul{margin:6px 0 0;padding-left:20px}
-.check-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:18px}
-.chk-stat{font-size:.78rem;font-weight:700;color:var(--ok);background:var(--ok-soft);padding:2px 9px;border-radius:999px}
+figure::after{content:"🔍 拡大";position:absolute;right:11px;top:11px;background:rgba(0,0,0,.62);color:#fff;font-size:.66rem;font-weight:700;padding:2px 7px;border-radius:999px;pointer-events:none}
+figcaption{font-size:.76rem;color:var(--sub);margin-top:5px;padding:0 2px;line-height:1.45}
+.src{font-size:.71rem}
+.noimg{background:var(--noimg-bg);border:1px dashed var(--ng);border-radius:10px;padding:11px;font-size:.86rem;color:var(--noimg-ink);margin:10px 0}
 .check{list-style:none;padding:0;margin:8px 0}
-.check li{margin:6px 0;padding:9px 11px;background:var(--check-bg);border:1px solid var(--line);border-radius:10px;font-size:.91rem}
-.check input{width:19px;height:19px;vertical-align:middle;margin-right:8px;accent-color:var(--ok)}
+.check li{margin:6px 0;padding:8px 10px;background:var(--check-bg);border:1px solid var(--line);border-radius:10px;font-size:.9rem}
+.check input{width:18px;height:18px;vertical-align:middle;margin-right:8px;accent-color:var(--ok)}
 .check label{display:flex;align-items:flex-start;cursor:pointer}
-.check input:checked + span{text-decoration:line-through;opacity:.65}
-.check-reset{background:transparent;color:var(--sub);border:1px solid var(--line);border-radius:8px;padding:4px 10px;font-size:.76rem;cursor:pointer;margin-top:4px}
-.route{background:var(--route-bg);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:.9rem;margin:10px 0}
-.phase-card{border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:12px;padding:13px 14px;margin:12px 0;background:var(--card2)}
-.prog-wrap{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:12px 0}
-.prog-top{display:flex;justify-content:space-between;font-size:.86rem;font-weight:700;margin-bottom:6px}
-.prog-bar{height:10px;background:var(--line);border-radius:999px;overflow:hidden}
+.check input:checked + span{text-decoration:line-through;opacity:.62}
+.chk-stat{font-size:.76rem;font-weight:700;color:var(--ok);background:var(--ok-soft);padding:2px 8px;border-radius:999px}
+.check-reset{background:transparent;color:var(--sub);border:1px solid var(--line);border-radius:8px;padding:4px 10px;font-size:.75rem;cursor:pointer;margin-top:4px}
+.route{background:var(--route-bg);border:1px solid var(--line);border-radius:11px;padding:11px 13px;font-size:.89rem;margin:10px 0}
+.phase-card{border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:12px;padding:12px 13px;margin:10px 0;background:var(--card2)}
+.goal-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin:10px 0}
+.goal-card{display:block;text-decoration:none;color:var(--ink);background:var(--card2);border:1.5px solid var(--line);border-radius:12px;padding:11px;transition:.15s}
+.goal-card:hover{border-color:var(--acc)}
+.goal-card b{display:block;font-size:.92rem;margin:4px 0 2px}
+.goal-card span{font-size:.76rem;color:var(--sub)}
+.prog-wrap{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:11px 13px;margin:10px 0}
+.prog-top{display:flex;justify-content:space-between;font-size:.84rem;font-weight:700;margin-bottom:6px}
+.prog-bar{height:9px;background:var(--line);border-radius:999px;overflow:hidden}
 .prog-fill{height:100%;background:linear-gradient(90deg,#2563eb,#7c3aed);width:0%;transition:width .25s}
+.pager{display:flex;justify-content:space-between;gap:8px;margin-top:16px}
+.pager a{flex:1;text-align:center;text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 8px;font-size:.84rem;font-weight:700;color:var(--ink)}
 .grid2{display:grid;grid-template-columns:1fr;gap:12px}
 @media(min-width:640px){.grid2{grid-template-columns:1fr 1fr}}
 ul{padding-left:20px}
 li{margin:4px 0}
-.legend{font-size:.8rem;color:var(--sub)}
-footer{font-size:.8rem;color:var(--sub);padding:10px 14px 44px;max-width:820px;margin:0 auto;text-align:center}
+.legend{font-size:.79rem;color:var(--sub)}
+footer{font-size:.78rem;color:var(--sub);padding:10px 14px 44px;max-width:820px;margin:0 auto;text-align:center}
 #lb{display:none;position:fixed;inset:0;z-index:200;background:rgba(0,0,0,.92);padding:16px;flex-direction:column;align-items:center;justify-content:center}
 #lb.open{display:flex}
-#lb img{max-width:100%;max-height:82vh;border-radius:8px;box-shadow:0 4px 24px rgba(0,0,0,.5)}
-#lb p{color:#e5e7eb;font-size:.85rem;margin:10px 0 0;text-align:center}
-#totop{position:fixed;right:14px;bottom:18px;z-index:90;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:1.1rem;font-weight:700;box-shadow:0 3px 12px rgba(0,0,0,.22);cursor:pointer;display:none}
+#lb img{max-width:100%;max-height:82vh;border-radius:8px}
+#lb p{color:#e5e7eb;font-size:.84rem;margin:10px 0 0;text-align:center}
+#totop{position:fixed;right:14px;bottom:18px;z-index:90;width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:1.05rem;font-weight:700;box-shadow:0 3px 10px rgba(0,0,0,.22);cursor:pointer;display:none}
 #totop.show{display:block}
-@media(max-width:520px){
-  section{padding:15px 12px;border-radius:13px}
-  header h1{font-size:1.22rem}
-  th,td{padding:6px 7px;font-size:.82rem}
-}
 </style>
-<script>
-(function(){var s=localStorage.getItem('sr-theme');var d=s?s==='dark':window.matchMedia('(prefers-color-scheme: dark)').matches;if(d)document.documentElement.setAttribute('data-theme','dark');})();
-</script>
+<script>(function(){var s=localStorage.getItem('sr-theme');var d=s?s==='dark':window.matchMedia('(prefers-color-scheme: dark)').matches;if(d)document.documentElement.setAttribute('data-theme','dark');})();</script>
 </head><body>
 <header>
 <div class="hdr-in">
 <div class="site-tabs">
-<a href="index.html">📖 ダンジョン攻略</a>
-<a href="roadmap.html" class="active">🚀 最強ロードマップ</a>
+<a href="index.html" class="">🗺️ ダンジョン一覧</a>
+<a href="roadmap.html" class="active">🚀 育成ロードマップ</a>
+<a href="roadmap.html#routine" class="">📅 日課・週課</a>
+<a href="reference.html" class="">📊 数値資料</a>
 </div>
 <div class="hdr-top">
 <div>
-<h1>🚀 スタレゾ S4「光跡の祈願」最強育成ロードマップ</h1>
-<div class="hdr-meta">
-<span>📅 確認日：2026/11/30</span>
-<span>🎯 開幕〜理論値（Lv.380）完全チャート</span>
-</div>
+<h1>🚀 S4「光跡の祈願」最強育成ロードマップ</h1>
+<div class="hdr-meta"><span>📅 確認日：2026/11/30</span><span>🎯 マスター1〜5は12/14解放予定</span></div>
 </div>
 <button id="themeBtn" class="theme-btn" type="button" aria-label="テーマ切替">🌙</button>
 </div>
 </div>
 </header>
-
-<nav class="sticky-nav">
-<div class="nav-row">
-<a href="#overview">全体チャート</a>
-<a href="#phase1">Phase1</a>
-<a href="#phase2">Phase2</a>
-<a href="#phase3">Phase3</a>
-<a href="#phase4">Phase4</a>
-<a href="#gear">武器・防具</a>
-<a href="#matrix">心相晶・映痕</a>
-<a href="#mod">改造・刻印</a>
-<a href="#imagine">イマジン</a>
-<a href="#routine">日課・週課</a>
-<a href="#meta">環境クラス</a>
-<a href="#sources">出典</a>
-</div>
-</nav>
-
+<nav class="sticky-nav"><div class="nav-row">
+<a href="#goals">いまの目標</a><a href="#phase1">Phase1</a><a href="#phase2">Phase2</a><a href="#phase3">Phase3</a><a href="#phase4">Phase4</a><a href="#routine" class="on">📅 日課・週課</a><a href="reference.html">📊 数値資料へ →</a>
+</div></nav>
 <main>
-
-<section id="overview">
-<h2>🗺️ 最強への全体チャート（4フェーズ）</h2>
+<section id="goals">
+<h2>🎯 いまの目標から選ぶ</h2>
 <div class="prog-wrap">
 <div class="prog-top"><span>🏆 ロードマップ達成度（Phase 1〜4）</span><span id="progTxt">0 / 0 (0%)</span></div>
 <div class="prog-bar"><div class="prog-fill" id="progFill"></div></div>
 </div>
-<p>シーズン4「光跡の祈願」で最終的に目指す最強ライン（理論値構成）は、<b>暁光武器Lv.380＋ルーン防具Lv.370（4部位）＋極限空間Lv.360金装備（残り部位）＋不朽品質「映痕」＋赤品質「極」刻印＋S4最適バトルイマジン</b>です。</p>
-
-<div class="tw"><table>
-<tr><th>フェーズ</th><th>装備目標</th><th>主な周回先・やること</th></tr>
-<tr><td><span class="badge b-p1">Phase 1</span><br>基盤づくり</td><td>全身 <b>Lv.320金装備</b><br>暁光武器 Lv.320</td><td>開幕特典＆無料金ウィル回収／祈願心相晶の育成／極限空間ハード周回／蒼海武器(Lv280)を暁光へUG</td></tr>
-<tr><td><span class="badge b-p2">Phase 2</span><br>中盤戦</td><td><b>Lv.340金</b>＆<b>ルーンLv.340→350</b><br>レイド武器350 or 暁光340</td><td>極限空間マスター1〜5／20人レイド(N/H)でルーン4部位セット発動／マトリックスLv.10↑育成</td></tr>
-<tr><td><span class="badge b-p3">Phase 3</span><br>終盤戦</td><td><b>Lv.360金</b>＆<b>ルーンLv.370</b><br><b>暁光武器 Lv.380</b></td><td>極限空間マスター6〜20／20人レイド・ナイトメア／闇なき星のコア＆清輝の熾金で武器最終強化</td></tr>
-<tr><td><span class="badge b-p4">Phase 4</span><br>理論値仕上げ</td><td><b>不朽映痕</b>・<b>赤刻印「極」</b><br>全装備改造＆改鋳100</td><td>マトリックスLv.16で不朽映痕厳選／レアステ改造／ラプシス赤刻印の上級装着／イマジン高ランク化</td></tr>
-</table></div>
-
-<div class="box alert"><b>🔥 S4で絶対に外せない3つの鉄則</b>
-<ul><li><b>① 最優先は「祈り強度」</b>：敵より低いと与ダメ・回復が減り被ダメが激増します。逆に敵より+600pt以上高ければ<b>与ダメ+20%・回復+8%</b>。祈願心相晶の強化とLv.320〜360装備への更新が最優先です。</li><li><b>② ステータス換算率の引き下げに注意</b>：S4開始時に会心・幸運・ファスト・器用さ・万能・レジストの固定値→％換算が下がっています。S3装備のまま粘らず、<b>さっさとLv.320以上のS4装備に乗り換える</b>のが正解です。</li><li><b>③ 映痕は「マトリックスLv.16」まで温存が鉄則</b>：一度因子に装着した映痕は無料で外せず（継承プリズム80バインドローズジェム消費）、Lv.16になると通常でも不朽5.5%・8枠出現になります。序盤はつなぎで割り切りましょう。</li></ul>
+<div class="goal-grid">
+<a href="#phase1" class="goal-card"><span class="badge b-p1">Phase 1</span><b>Lv.320装備＆無料特典</b><span>いま（〜12/13）の最優先</span></a>
+<a href="#phase2" class="goal-card"><span class="badge b-p2">Phase 2</span><b>Lv.340＆ルーン4部位</b><span>マスター1〜5（12/14〜）</span></a>
+<a href="#phase3" class="goal-card"><span class="badge b-p3">Phase 3</span><b>Lv.360/370＆暁光380</b><span>マスター6〜20＆レイドNM</span></a>
+<a href="#phase4" class="goal-card"><span class="badge b-p4">Phase 4</span><b>不朽映痕＆赤刻印「極」</b><span>理論値・最終厳選</span></a>
+</div>
+<div class="box warn"><b>⚠️ 解放日程＆要確認メモ</b>
+<ul><li><b>マスター1〜5は 2026年12月14日解放予定</b>（<a href="https://gamewith.jp/bpsr/562852" target="_blank" rel="noopener">GameWith</a>）。まずはPhase 1と日課・週課で土台を固めましょう。</li><li><b>20人レイドの難易度（要確認）</b>：公式発表の「ハード廃止」と解説記事の「イージー廃止の記載ミスでは」で資料が食い違っています。日本版レイド開放後にゲーム内で確認してください。</li><li>詳細な数値表（ドロップ表・暁光素材・マトリックス確率・刻印・イマジン・クラス傾向）は <a href="reference.html"><b>📊 数値資料ページ</b></a> に分けています。</li></ul>
 </div>
 </section>
 
 <section id="phase1">
-<h2><span class="badge b-p1">Phase 1</span> 開幕〜基盤づくり（装備Lv.320＆特典全回収）</h2>
-<p>まずは<b>無料で配られる超強力な育成資源</b>を取り切り、全身Lv.320装備と祈願心相晶で「祈り強度」の土台を作ります。</p>
-
-<div class="phase-card">
-<h4>1. 期間限定の無料特典・金イマジンを最優先で確保</h4>
-<ul><li><b>開幕記念特典（メール）</b>：紫品質装備箱(Lv.320)×1、改鋳石(Lv.320)×111、強化モジュール・卓越×11、促進プリズム×11、111万ルーノなど。</li><li><b>特別ログイン「朝夕の願い」（〜2027/2/1）</b>：<b>奥義ウィル・欠片×100</b>（イマジン研究所メイソンで<b>S4新ボス金ウィル含む好きなボス金ウィル1体と交換可</b>！）、促進プリズム×60、ウィルガシャコイン×10。</li><li><b>海風祭「星の軌跡」（〜2027/1/4）</b>：目標達成で<b>S1〜S4フィールドボス金イマジンセレクト×1</b>、S1〜S4最上級素材選択、強化モジュール卓越（精選）。週末の「夜空に閃く花火」クイズで星痕を大量回収。</li><li><b>クラススキルリセット＆バトルイマジン変換（〜2027/4/15）</b>：スキルリセットは最大6回（消費ルーノ＆書を全返還）。メイン職を変える絶好のタイミングです。</li></ul>
-</div>
-
-<div class="phase-card">
-<h4>2. メインストーリー → 祈願心相晶 → 極限空間ハード周回</h4>
-<ul><li>メインストーリー「白昼夢、夜の歌」を進めて新マップ「モンテノール渓谷」と各コンテンツを解放。</li><li><b>祈願心相晶</b>を開き、刷新された8種類の領域から自分の型に合うものを1つ選んでノード解放＆レベル上げ（＝祈り強度UP）。</li><li><b>極限空間（ハード）</b>を周回し、全身を<b>装備Lv.320金装備</b>で固める（S4はノーマル廃止、ハードから開始）。部位ごとの周回先は下の「武器・防具」表を参照。</li><li>S3の<b>Lv.280「蒼海武器」</b>を持っているなら、NPC「ルネール」で<b>光り輝く星のコア×20</b>を使って<b>Lv.320暁光武器</b>へアップグレード（永久実績「蒼海・記念」で闇なき星のコア×2も入手可能）。未所持なら12/3解放の「遠天の神檻」でLv.320金武器を確保。</li></ul>
-</div>
-
-<h3>✅ Phase 1 達成チェックリスト</h3>
-<ul class="check" data-key="p1"><li><label><input type="checkbox"> <span>メールの開幕記念特典（改鋳石111・促進プリズム11等）を受け取った</span></label></li><li><label><input type="checkbox"> <span>「朝夕の願い」＆「星の軌跡」を進めて無料ボス金イマジンを確保した</span></label></li><li><label><input type="checkbox"> <span>祈願心相晶の領域を選択し、ノード解放とレベル上げを開始した</span></label></li><li><label><input type="checkbox"> <span>極限空間ハードを周回し、全身を装備Lv.320以上にした</span></label></li><li><label><input type="checkbox"> <span>蒼海武器(Lv280)をLv.320暁光武器へアップグレード（またはLv320金武器を確保）した</span></label></li></ul>
+<h2><span class="badge b-p1">Phase 1</span> いま最優先：Lv.320揃え＆無料特典回収</h2>
+<div class="phase-card"><ul><li><b>無料ボス金イマジン回収</b>：ログイン「朝夕の願い」（奥義ウィル欠片×100＝S4新ボス金ウィル交換可・促進プリズム×60）＋海風祭「星の軌跡」（S1〜S4フィールドボス金イマジンセレクト×1）。</li><li><b>祈願心相晶の育成</b>：8領域から自クラスに合うものを選択しレベル上げ（＝祈り強度UP）。</li><li><b>極限空間ハード周回</b>：全身をLv.320金装備にする（<a href="reference.html#gear">部位別ドロップ表</a>）。</li><li><b>武器</b>：S3のLv.280「蒼海武器」持ちはNPCルネールで「光り輝く星のコア×20」を使い<b>Lv.320暁光武器</b>へUG。未所持なら12/3解放の<a href="dungeons/sky.html">遠天の神檻</a>でLv.320金武器を確保。</li></ul></div>
+<h3>✅ Phase 1 チェック</h3>
+<ul class="check" data-key="p1"><li><label><input type="checkbox"> <span>メールの開幕記念特典を受け取った</span></label></li><li><label><input type="checkbox"> <span>「朝夕の願い」「星の軌跡」で無料金イマジンを確保した</span></label></li><li><label><input type="checkbox"> <span>祈願心相晶の育成を開始した</span></label></li><li><label><input type="checkbox"> <span>極限空間ハードで全身Lv.320装備にした</span></label></li><li><label><input type="checkbox"> <span>Lv.320暁光武器へUG（またはLv.320金武器を確保）した</span></label></li></ul>
 </section>
 
 <section id="phase2">
-<h2><span class="badge b-p2">Phase 2</span> 中盤戦（マスター1〜5・Lv.340＆ルーン4部位）</h2>
-<p>ハードを卒業したら、<b>極限空間マスター1〜5</b>と<b>S4新20人レイド（ノーマル/ハード）</b>へ進み、戦力を一段階引き上げます。</p>
-
-<div class="phase-card">
-<h4>1. 装備Lv.340＆レイドルーン装備4部位セットの構築</h4>
-<ul><li><b>極限空間マスター1〜5</b>：ドロップが<b>装備Lv.340</b>に上昇。装備改造用の「精制型触媒石」や「改鋳石Lv.340」もここで集める。</li><li><b>20人レイド「蒼穹の彼方、昼夜の果て」</b>（S4レイド開放後）：<b>ルーン装備（Lv.340）</b>をNPC「キャシー」で交換（逐光合金×60）。</li><li><b>最強の部位配分（4＋2構成）</b>：ルーン装備の対象は防具6部位（頭・胴・腕・靴・腕輪左・腕輪右）。このうち<b>4部位をルーン装備にして4セット効果を発動</b>させ、残り2部位とアクセ4部位（耳・首・指・護符）は極限空間の金装備（レアステ付き）で組むのが基本です。</li><li>ハードのラプシス・極夜を撃破すると、合金の欠片で交換できる<b>イミテーション版（Lv.340）</b>も解放され、サブ職育成が楽になります。</li><li>余力があれば「逐光結晶×20」でルーン装備を<b>Lv.340 → Lv.350へ装備突破</b>。</li></ul>
-</div>
-
-<div class="phase-card">
-<h4>2. 武器更新 ＆ マトリックスLv.10〜15育成</h4>
-<ul><li><b>暁光武器ルート</b>：闇なき星のコア×8で<b>Lv.320 → Lv.340</b>へ強化。</li><li><b>レイド武器ルート</b>：完成度100のLv.340金武器＋清輝の熾金×50＋20,000ルーノで<b>赤品質レイド武器（Lv.350）</b>を作成可能（レアステ1枠を選択可能）。</li><li><b>心相マトリックス</b>：デイリー活躍度500ptや不安定空間で「巡光の部分因子」を集め、促進プリズム（経験値+10）を投入して<b>まずはLv.10（エピック8.5%・6枠）→ Lv.16を目指す</b>。</li></ul>
-</div>
-
-<h3>✅ Phase 2 達成チェックリスト</h3>
-<ul class="check" data-key="p2"><li><label><input type="checkbox"> <span>極限空間マスター1〜5を安定クリアし、主要部位をLv.340金装備に更新した</span></label></li><li><label><input type="checkbox"> <span>S4新レイドに挑戦し、ルーン装備Lv.340を4部位揃えてセット効果を発動した</span></label></li><li><label><input type="checkbox"> <span>武器を暁光Lv.340（または赤レイド武器Lv.350）へ強化した</span></label></li><li><label><input type="checkbox"> <span>心相マトリックスのレベル上げを進め、つなぎの映痕を主要因子に装着した</span></label></li><li><label><input type="checkbox"> <span>週上限の「闇なき星のコア（週4）」「極限空間改鋳石（週40）」を毎週回収している</span></label></li></ul>
+<h2><span class="badge b-p2">Phase 2</span> マスター1〜5（12/14〜）：Lv.340＆ルーン4部位</h2>
+<div class="phase-card"><ul><li><b>極限空間マスター1〜5</b>：Lv.340金装備・精制型触媒石・改鋳石Lv.340を集める。</li><li><b>20人レイド「蒼穹の彼方、昼夜の果て」</b>（※難易度・交換条件は要確認）：ルーン装備Lv.340を<b>防具4部位</b>揃えてセット効果発動（残り2部位＋アクセ4部位は極限空間金装備）。逐光結晶×20でLv.350突破。</li><li><b>武器更新</b>：暁光Lv.340（闇コア×8）または赤レイド武器Lv.350（完成度100のLv.340金武器＋清輝の熾金×50）。</li><li><b>心相マトリックス</b>：促進プリズムでLv上げ（Lv.10でエピック8.5%・6枠 → <a href="reference.html#matrix">確率表</a>）。装着した映痕は無料で外せないため、序盤は上書き前提のつなぎにする。</li></ul></div>
+<h3>✅ Phase 2 チェック</h3>
+<ul class="check" data-key="p2"><li><label><input type="checkbox"> <span>マスター1〜5で主要部位をLv.340金装備にした</span></label></li><li><label><input type="checkbox"> <span>ルーン装備Lv.340を4部位揃えてセット効果を発動した</span></label></li><li><label><input type="checkbox"> <span>武器を暁光Lv.340（または赤レイド武器Lv.350）にした</span></label></li><li><label><input type="checkbox"> <span>心相マトリックスのLv上げを進めている</span></label></li></ul>
 </section>
 
 <section id="phase3">
-<h2><span class="badge b-p3">Phase 3</span> 終盤戦（マスター6〜20・ルーンLv.370＆暁光Lv.380）</h2>
-<p>ここからはS4最高帯のコンテンツへ。<b>最終ベース装備（Lv.360/370/380）</b>を完成させるフェーズです。</p>
-
-<div class="phase-card">
-<h4>1. マスター6〜20 ＆ 20人レイド・ナイトメア制覇</h4>
-<ul><li><b>極限空間マスター6〜20</b>：ドロップが<b>装備Lv.360金装備</b>になり、最終改造素材「特異型触媒石」が落ちるようになります。祈願結晶塵のドロップ上限も撤廃されます。</li><li><b>20人レイド・ナイトメア</b>：S4ではナイトメアの難易度が従来より緩和されています。ここで「照愿合金×80」を集めて<b>ルーン装備Lv.360</b>を4部位作成。</li><li><b>ルーン装備の最終突破</b>：照愿結晶×25で<b>Lv.365</b>、さらに×25で最大<b>Lv.370</b>へ到達！</li><li>※ナイトメアのラプシス・極昼撃破で、Lv.360ルーン装備のイミテーション版も解放。</li></ul>
-</div>
-
-<div class="phase-card">
-<h4>2. 最終最強武器「暁光Lv.380」の完成</h4>
-<ul><li><b>暁光武器（最大Lv.380）</b>：Lv.340→360（闇コア36＋清輝の熾金50）→ <b>Lv.380（闇コア46＋清輝の熾金100）</b>。</li><li><b>なぜ暁光Lv.380が最強か</b>：基礎Lvが最高なうえ、<b>レアステータスを4つ（共通進化2枠＋クラス専用2枠）自由にカスタマイズ</b>できるため、理論値火力が頭一つ抜けます。</li><li><b>レイド赤武器Lv.370との比較</b>：暁光のコア集め途中の強力な繋ぎ／代替として、完成度100のLv.360金武器＋清輝の熾金×100で作れるLv.370赤武器も極めて強力です。</li><li><b>サブ職最強の近道</b>：Lv.380暁光武器（またはLv.370レイド武器）を装備すると、NPCハーヴェイで<b>イミテーション版（特異型合金の欠片200個／100個）</b>が交換解放され、他クラスも一気に最強武器を持てます！</li></ul>
-</div>
-
-<h3>✅ Phase 3 達成チェックリスト</h3>
-<ul class="check" data-key="p3"><li><label><input type="checkbox"> <span>極限空間マスター6〜20を周回し、ルーン以外の部位をLv.360金装備で固めた</span></label></li><li><label><input type="checkbox"> <span>20人レイド・ナイトメアでルーン装備Lv.360を4部位揃え、Lv.370まで装備突破した</span></label></li><li><label><input type="checkbox"> <span>暁光武器をLv.360 → Lv.380（またはレイド赤武器Lv.370）まで完成させた</span></label></li><li><label><input type="checkbox"> <span>暁光武器のレアステータス4枠を自分の流派の最適効果に改造した</span></label></li></ul>
+<h2><span class="badge b-p3">Phase 3</span> 終盤戦：Lv.360/370＆暁光武器Lv.380</h2>
+<div class="phase-card"><ul><li><b>極限空間マスター6〜20</b>：Lv.360金装備＆特異型触媒石を集める（祈願結晶塵の上限なし）。</li><li><b>20人レイド・ナイトメア</b>：ルーン装備Lv.360を4部位揃え、照愿結晶×25×2回で<b>Lv.365 → Lv.370</b>へ最終突破。</li><li><b>最終最強武器「暁光Lv.380」</b>：Lv.340→360（闇コア36＋熾金50）→ Lv.380（闇コア46＋熾金100）。レアステ4枠を自由改造（<a href="reference.html#gear">強化素材表</a>）。</li><li><b>サブ職の近道</b>：Lv.380暁光（またはLv.370赤武器）を装備すると、NPCハーヴェイでサブ職用イミテーション版が解放。</li></ul></div>
+<h3>✅ Phase 3 チェック</h3>
+<ul class="check" data-key="p3"><li><label><input type="checkbox"> <span>ルーン以外の部位をLv.360金装備で固めた</span></label></li><li><label><input type="checkbox"> <span>ルーン装備4部位をLv.370まで突破した</span></label></li><li><label><input type="checkbox"> <span>暁光武器Lv.380（またはレイド赤武器Lv.370）を完成させた</span></label></li><li><label><input type="checkbox"> <span>暁光武器のレアステータス4枠を最適化した</span></label></li></ul>
 </section>
 
 <section id="phase4">
-<h2><span class="badge b-p4">Phase 4</span> 理論値仕上げ（不朽映痕・赤刻印「極」・全改造）</h2>
-<p>ベース装備が揃ったら、最後に差がつく<b>4大エンドコンテンツ厳選</b>を詰めます。</p>
-<div class="phase-card">
-<ul><li><b>① マトリックスLv.16で「不朽」映痕を厳選</b>：Lv.16到達後は通常でも不朽5.5%・8枠出現。<b>系統グレーティング</b>（クラス映痕確定）・<b>均衡グレーティング</b>（特定ステ確定）・<b>極大グレーティング</b>（その品質の最高値確定）を組み合わせて、メイン/サブ/極性/クラス映痕を不朽品質で埋める。</li><li><b>② 全Lv.360装備の完成度100＋改鋳3枠目指定＋レアステ改造</b>：完成度100にしたあと、改鋳石（武器10/他5）で3枠目の進化ステを理想ステに変更。さらに装備改造でレアステも理想値（武器・アクセは対ボスダメ/攻撃力など）へ揃える。</li><li><b>③ 赤品質刻印（ラプシス系）の上級装着「極」厳選</b>：20人レイド産の赤刻印を武器・耳・首・指に装着。上級装着（極5%・精30%）で高ランクを狙う。防具4部位は金刻印、腕輪・護符は紫刻印の最適種で統一。</li><li><b>④ S4バトルイマジン高ランク化＆最適化</b>：大陸版S4環境では「クラス差よりS4イマジンと育成差」が大きいとされています。イマジン変換契約（S1〜S3用・S4用）やレグディニス遺跡素材を集中投資し、自分の流派の最適2枠を高ランクに育てる。</li></ul>
-</div>
-
-<h3>✅ Phase 4 理論値チェックリスト</h3>
-<ul class="check" data-key="p4"><li><label><input type="checkbox"> <span>心相マトリックスをLv.16まで上げ、主要因子に不朽／エピック映痕を装着した</span></label></li><li><label><input type="checkbox"> <span>Lv.360通常装備すべてを完成度100にし、改鋳3枠目＆レアステータスを最適化した</span></label></li><li><label><input type="checkbox"> <span>武器・耳・首・指に赤品質ラプシス系刻印、防具・腕輪・護符にS4最適刻印を装着した</span></label></li><li><label><input type="checkbox"> <span>自流派に最適なバトルイマジン2枠を最大ランク近くまで育成・変換した</span></label></li></ul>
-</section>
-
-<section id="gear">
-<h2>⚔️ 武器・防具・強化素材リファレンス</h2>
-
-<h3>1. 極限空間の難易度別Lv ＆ 部位ドロップ早見表</h3>
-<div class="tw"><table>
-<tr><th>難易度</th><th>ドロップ装備Lv</th><th>落ちる触媒石</th><th>改鋳100必要数</th></tr>
-<tr><td>ハード</td><td><b>Lv.320</b></td><td>恒常型触媒石</td><td>武器100 / 他50</td></tr>
-<tr><td>マスター1〜5</td><td><b>Lv.340</b></td><td>精制型触媒石</td><td>武器132 / 他66</td></tr>
-<tr><td>マスター6〜20</td><td><b>Lv.360</b></td><td>特異型触媒石</td><td>武器132 / 他66</td></tr>
-</table></div>
-
-<div class="tw"><table>
-<tr><th>極限空間</th><th>ドロップ部位</th><th>解放状況</th></tr>
-<tr><td><a href="index.html#mirror">鏡中の審判</a></td><td>ガントレット（腕）・耳飾り</td><td>解放済み</td></tr>
-<tr><td><a href="index.html#dragon">迷妄・巨竜の爪痕</a></td><td>ヘルム（頭）・首飾り</td><td>解放済み</td></tr>
-<tr><td><a href="index.html#garden">荒廃の庭</a></td><td>胴部・指輪</td><td>解放済み</td></tr>
-<tr><td><a href="index.html#moon">迷妄・流月の野</a></td><td>腕輪（左）・腕輪（右）</td><td>解放済み</td></tr>
-<tr><td><a href="index.html#fort">迷妄・暗霧要塞</a></td><td>靴（脚）・護符</td><td>本日11/30解放</td></tr>
-<tr><td><a href="index.html#pv-sky">遠天の神檻</a></td><td><b>武器</b></td><td>12/3解放予定</td></tr>
-</table></div>
-
-<h3>2. 暁光武器（Lv.320 → Lv.380）強化チャート</h3>
-<p>作成：NPC「ルネール」 ／ 強化：NPC「キャシー」。同じクラスの暁光武器は1本まで所持可。</p>
-<div class="tw"><table>
-<tr><th>段階</th><th>必要素材</th><th>主な入手先・メモ</th></tr>
-<tr><td><b>Lv.320 入手</b><br>（UGルート）</td><td>Lv.280蒼海武器 ＋ 光り輝く星のコア×20</td><td>S3武器持ちは断然お得！S1〜S3回帰レイドで週4個集まる</td></tr>
-<tr><td><b>Lv.320 入手</b><br>（直接製作）</td><td>闇なき星のコア×120 ＋ ルーノ(バインド)10万</td><td>蒼海武器がない場合の新規ルート</td></tr>
-<tr><td><b>→ Lv.340</b></td><td>Lv.320暁光 ＋ 闇なき星のコア×8</td><td>S4レイド開放後はS1〜S4レイドで闇コア週4個</td></tr>
-<tr><td><b>→ Lv.360</b></td><td>Lv.340暁光 ＋ 闇なき星のコア×36 ＋ 清輝の熾金×50</td><td>熾金はS4レイド・不安定空間・幻曜から交換(最大30)</td></tr>
-<tr><td><b>→ Lv.380</b></td><td>Lv.360暁光 ＋ 闇なき星のコア×46 ＋ 清輝の熾金×100</td><td>装備後、特異型合金の欠片×200でイミテ版解放</td></tr>
-</table></div>
-<div class="box note"><b>クラフト装備の豆知識</b>：鍛造・木工・工芸・織物のLv50/55/60でLv320/340/360金装備を製作可能。通常装備と違い進化ステータスが<b>1枠のみ</b>（数値は大きいが合計値は少なめ）なので、「特定1ステだけ極端に重要なビルド」や序盤の穴埋めに有効です。</div>
-</section>
-
-<section id="matrix">
-<h2>💎 祈願心相晶・映痕・マトリックス発現</h2>
-<p>S4で「心相刻印」「虚妄エネルギー」が廃止され、代わりに因子スロットへ装着する新システム<b>「映痕（マトリックス発現）」</b>が最強ビルドの核になりました。</p>
-
-<h3>マトリックスレベル別の出現枠＆確率（重要ライン抜粋）</h3>
-<p>場所：バハマール高原 NPC「遺産専門家・マエル」。発現1回に「巡光の部分因子×10」（Lvアップ毎に+2）。「促進プリズム」を使うと経験値+10＆祝福確率が適用されます。</p>
-<div class="tw"><table>
-<tr><th>マトリックスLv</th><th>出現枠</th><th>通常確率（卓越 / エピック / 不朽）</th><th>祝福時（卓越 / エピック / 不朽）</th></tr>
-<tr><td>Lv.1</td><td>3枠</td><td>0% / 0% / 0%（上級100%）</td><td>5% / 0% / 0%</td></tr>
-<tr><td>Lv.4</td><td>4枠</td><td>5% / 0% / 0%</td><td>10% / 2.5% / 0%</td></tr>
-<tr><td>Lv.10</td><td>6枠</td><td>22% / <b>8.5%</b> / 0%</td><td>22% / 8.5% / 0%（通常と同率）</td></tr>
-<tr><td>Lv.11</td><td>6枠</td><td>25% / 9.5% / 0%</td><td>25% / 9.5% / <b>0.2%</b>（不朽解禁）</td></tr>
-<tr><td><b>Lv.16（最大）</b></td><td><b>8枠</b></td><td>30% / 15% / <b>5.5%</b></td><td>30% / 15% / <b>5.5%</b>（通常と同率）</td></tr>
-</table></div>
-
-<div class="box warn"><b>⚠️ 映痕で絶対に損しないコツ</b>
-<ul><li><b>Lv.10とLv.16は「通常」と「祝福」の確率が同じ</b>。特にLv.16到達後は促進プリズムを使わなくても不朽5.5%で回せます！</li><li><b>保管庫</b>は初期5枠（派生グレーティングで最大30枠）。保存しなかった映痕は消滅します。</li><li>装着済みの映痕は保管庫に戻せず、別因子へ移すには<b>継承プリズム（80バインドローズジェム）</b>が必要。本命因子が揃うまでは無理に高価な映痕を移動しないこと。</li><li><b>ステータス映痕（不朽の最大値）</b>：メイン＝筋力/知力/敏捷+1.5%・物/魔攻+3% ／ サブ＝会心/ファスト/幸運/器用さ/万能+2000。</li></ul>
-</div>
-</section>
-
-<section id="mod">
-<h2>🔧 装備改造・改鋳・S4最強刻印ガイド</h2>
-
-<h3>1. 装備改造（レアステータス変更）</h3>
-<p>場所：アステルリーズ NPC「マクシム」。必要素材はLv.320/340/360でそれぞれ「再構築晶石×5＋精練素材×50＋触媒石（5 / 6 / 9個）」（<b>武器は2倍</b>）。</p>
-<div class="tw"><table>
-<tr><th>部位</th><th>狙いたい主なレアステータス（例）</th></tr>
-<tr><td><b>武器</b></td><td>対ボスダメージボーナス3.5% / 物・魔攻撃力3.5% / 攻撃速度3.5% / 詠唱速度7% / ブレイク効率18%</td></tr>
-<tr><td><b>耳・首・指・護符</b></td><td>対ボスダメージボーナス2% / 物・魔攻撃力2% / 攻撃速度2% / 詠唱速度4%</td></tr>
-<tr><td><b>防具4部位</b></td><td>頭:詠唱2% / 胴:バリア強度4% / 腕:攻撃速度1% / 靴:移動速度+400（またはHP上限・防御・耐性）</td></tr>
-<tr><td><b>腕輪（左・右）</b></td><td>回復力4% / HP上限4000〜6000 / 物理防御 / 全属性耐性</td></tr>
-</table></div>
-
-<h3>2. S4刻印の最終目標一覧（数値は「極」装着時）</h3>
-<p>上級装着の確率：<b>通常65% / 精30% / 極5%</b>。最終的には赤品質刻印の「極」を目指します。</p>
-<div class="tw"><table>
-<tr><th>対象部位</th><th>最終目標の刻印（S4）</th><th>効果（極）</th><th>主な入手先</th></tr>
-<tr><td><b>武器・耳・首・指</b></td><td><span class="tag">赤</span>ラプシス / 白夜 / 極夜の刻印</td><td>全属性攻撃力<b>+123</b><br>筋力or知力or敏捷<b>+147</b></td><td>20人レイド・取引所</td></tr>
-<tr><td><b>頭・胴・腕・靴</b></td><td><span class="tag">金</span>渓谷の尖兵(会心) / 邪教徒(ファスト)<br>流浪の旅人(幸運) / 渓流の異影(器用さ)</td><td>各ステ<b>+4560</b><br>万能<b>+4040</b></td><td>フィールドボス討伐（鍵）・取引所・選択箱</td></tr>
-<tr><td><b>腕輪(左右)・護符</b></td><td><span class="tag">紫</span>渓谷の闘技者(会心) / ゴブリンセージ(ファスト)<br>渓谷の遊猟者(幸運) / ダークリバーフィン(器用さ)</td><td>各ステ<b>+3520</b><br>万能<b>+3000</b></td><td>精鋭討伐（鍵）・取引所・選択箱</td></tr>
-</table></div>
-</section>
-
-<section id="imagine">
-<h2>🐉 S4バトルイマジン戦略＆変換の活用</h2>
-<p>大陸版S4では「S4バトルイマジンが極めて強力で、採用したクラスの火力が大きく伸びる」と評価されています。</p>
-
-<h3>S4 特殊ガシャ金イマジン（4種）</h3>
-<div class="tw"><table>
-<tr><th>イマジン</th><th>特徴・向いている型</th><th>パッシブ（最大時）</th></tr>
-<tr><td><b>触花の残影</b></td><td><b>器用さ特化</b>（90%到達でクラススキル単体ダメ最大+30%＆全属性攻撃力UP）</td><td>器用さ最大+15%</td></tr>
-<tr><td><b>幻花の残骸</b></td><td><b>ファスト特化</b>（90%到達でクラススキルCD最大30%短縮＆全属性攻撃力UP）</td><td>ファスト最大+15%</td></tr>
-<tr><td><b>月影と陽炎</b></td><td><b>幸運特化</b>（幸運＆幸運効果発生率大幅UP、幸運の一撃で追加魔法ダメ/祝福）</td><td>幸運ダメ倍率UP＆追撃</td></tr>
-<tr><td><b>トナティウ</b></td><td><b>通常攻撃特化</b>（20秒間、通常攻撃に最大100%の追撃発生。CD最短60秒）</td><td>マスタリー後の通常攻撃会心ダメUP</td></tr>
-</table></div>
-
-<h3>S4 ボス金イマジン（5種・無料交換対象！）</h3>
-<div class="tw"><table>
-<tr><th>イマジン</th><th>役割・効果（最大時）</th></tr>
-<tr><td><b>渓流の異影</b></td><td>15秒持続の木杭を設置し受けたダメ割合で周囲へ拡散＋パッシブで<b>筋力/知力/敏捷+15%</b></td></tr>
-<tr><td><b>流浪の旅人</b></td><td>20秒間 <b>幸運+20%</b> ＋ パッシブで幸運+89,600</td></tr>
-<tr><td><b>貝を集めし邪教徒</b></td><td>20秒間 <b>会心+20%</b> ＋ パッシブで会心+89,600</td></tr>
-<tr><td><b>渓谷の尖兵</b></td><td><b>PT支援（タンク向け）</b>：周囲最大10名の全属性ボーナスUP（レジストでさらに加算）</td></tr>
-<tr><td><b>夢現の宿主</b></td><td><b>PT支援（タンク/耐久向け）</b>：最大HP100%シールド＋周囲最大10名の攻撃力最大+12%</td></tr>
-</table></div>
-
-<div class="box ok"><b>💡 コスパ最強の育成ワザ</b>
-<ul><li>ログイン「朝夕の願い」の<b>奥義ウィル欠片×100</b>で、S4新ボス金ウィル（上の5種）から1体選んで即交換できます！</li><li>過去シーズンの育成済み金イマジンを使わなくなった場合は、<b>バトルイマジン変換イベント（〜2027/4/15）</b>で「イマジン帰律の契約（S1〜S3同士）」「イマジン流転の契約（S4同士）」を使い、ランクをそのまま引き継げます（特殊金は特殊金同士、一般金は一般金同士のみ）。</li></ul>
-</div>
+<h2><span class="badge b-p4">Phase 4</span> 理論値仕上げ：不朽映痕＆赤刻印「極」</h2>
+<div class="phase-card"><ul><li><b>マトリックスLv.16で不朽映痕厳選</b>：Lv.16は通常でも不朽5.5%・8枠出現。系統・均衡・極大グレーティングで理想の不朽映痕を狙う（<a href="reference.html#matrix">詳細</a>）。</li><li><b>全装備完成度100＋改鋳3枠目指定＋レアステ改造</b>（<a href="reference.html#mod">部位別おすすめ</a>）。</li><li><b>S4最強刻印</b>：武器・耳・首・指に20人レイド産の赤刻印（ラプシス系）を上級装着で「極」狙い（<a href="reference.html#mod">刻印一覧</a>）。</li><li><b>S4バトルイマジン高ランク化</b>：変換イベント（〜2027/4/15）やレグディニス遺跡素材で最適2枠を仕上げる（<a href="reference.html#imagine">一覧</a>）。</li></ul></div>
+<h3>✅ Phase 4 チェック</h3>
+<ul class="check" data-key="p4"><li><label><input type="checkbox"> <span>マトリックスLv.16到達＆主要因子に不朽/エピック映痕を装着</span></label></li><li><label><input type="checkbox"> <span>全Lv.360装備の完成度100・改鋳3枠目・レアステ改造完了</span></label></li><li><label><input type="checkbox"> <span>赤品質ラプシス系刻印＆S4最適刻印を装着</span></label></li><li><label><input type="checkbox"> <span>最適バトルイマジン2枠を育成・変換完了</span></label></li></ul>
 </section>
 
 <section id="routine">
-<h2>📅 取り逃し厳禁！日課・週課チェックリスト</h2>
-<p>最強への近道は<b>時間制限のある素材（週上限・日課）を取りこぼさないこと</b>です。</p>
-
+<h2>📅 毎日・毎週のやること（取り逃し防止）</h2>
 <div class="grid2">
 <div>
-<h3>☀️ 毎日やること（デイリー）</h3>
-<ul class="check" data-key="daily"><li><label><input type="checkbox"> <span><b>デイリー活躍度 500pt</b>（巡光の部分因子＋初級星宝箱＋ローズジェム）</span></label></li><li><label><input type="checkbox"> <span><b>不安定な空間 ×2回</b>（改鋳石・S4レイド開放後は熾金＆闇コア箱）</span></label></li><li><label><input type="checkbox"> <span><b>ギルド出席 ＆ ギルド輸送</b>（最低2000pt納品で非バインドルーノ確保）</span></label></li><li><label><input type="checkbox"> <span><b>神秘ストア確認</b>（金イマジン素材・スキル本・改鋳石）</span></label></li><li><label><input type="checkbox"> <span><b>フォーカス消費</b>（毎日400回復・上限2000。精錬素材の採掘・鍛造が無難）</span></label></li><li><label><input type="checkbox"> <span><b>ボス/精鋭戦利品の鍵</b>（毎日各2本・上限6本 → 3日に1回は必ず消化！）</span></label></li></ul>
+<h3>☀️ 毎日（デイリー）</h3>
+<ul class="check" data-key="daily"><li><label><input type="checkbox"> <span><b>活躍度 500pt</b>（巡光の部分因子＋初級星宝箱）</span></label></li><li><label><input type="checkbox"> <span><b>不安定な空間 ×2</b>（改鋳石・S4レイド後は熾金＆闇コア箱）</span></label></li><li><label><input type="checkbox"> <span><b>ギルド出席＆輸送</b>（最低2000pt納品）</span></label></li><li><label><input type="checkbox"> <span><b>神秘ストア確認</b>（金イマジン素材・スキル本）</span></label></li><li><label><input type="checkbox"> <span><b>フォーカス消費</b>（毎日400回復・上限2000）</span></label></li><li><label><input type="checkbox"> <span><b>ボス/精鋭戦利品の鍵</b>（毎日各2本・上限6本→3日に1回消化）</span></label></li></ul>
 </div>
 <div>
-<h3>📆 毎週・隔週やること（ウィークリー）</h3>
-<ul class="check" data-key="weekly"><li><label><input type="checkbox"> <span><b>開拓者褒賞</b>（極限空間6回・ボス/精鋭6体・フォーカス900pt → 翌週に金装備＆改鋳石）</span></label></li><li><label><input type="checkbox"> <span><b>極限空間 改鋳石掘り</b>（週上限40個＝20周。必要なLv帯で周回）</span></label></li><li><label><input type="checkbox"> <span><b>高難易度20人レイド</b>（S4レイド前は回帰で光コア週4／開放後は闇コア週4＆ルーン合金）</span></label></li><li><label><input type="checkbox"> <span><b>各ショップ週交換</b>（カラフル・シーズン・ギルド雑貨店・モジュール・装備交換・補償ショップ）</span></label></li><li><label><input type="checkbox"> <span><b>ギルドハント（ハード）＆ ギルドダンス</b>（金イマジン素材＆貢献コイン）</span></label></li><li><label><input type="checkbox"> <span><b>レグディニス遺跡（隔週月曜リセット）</b>：金イマジン素材＆最上級素材選択箱の最重要供給源！</span></label></li></ul>
+<h3>📆 毎週・隔週（ウィークリー）</h3>
+<ul class="check" data-key="weekly"><li><label><input type="checkbox"> <span><b>開拓者褒賞</b>（極限6回・ボス/精鋭6体・フォーカス900pt）</span></label></li><li><label><input type="checkbox"> <span><b>極限空間 改鋳石掘り</b>（週上限40個＝20周）</span></label></li><li><label><input type="checkbox"> <span><b>20人レイド</b>（S4レイド前は回帰で光コア週4／開放後は闇コア週4）</span></label></li><li><label><input type="checkbox"> <span><b>各ショップ週交換</b>（カラフル・シーズン・ギルド・モジュール・補償）</span></label></li><li><label><input type="checkbox"> <span><b>ギルドハント（ハード）＆ダンス</b></span></label></li><li><label><input type="checkbox"> <span><b>レグディニス遺跡（隔週月曜）</b>：金イマジン素材＆最上級素材選択箱</span></label></li></ul>
 </div>
 </div>
-<div class="box note"><b>補足</b>：S4では<b>ワールドレイドは調整のため一時閉鎖中</b>で、閉鎖期間中の報酬は毎週ゲーム内メールで自動配布されます。また、アステルリーズのNPC「レナール（メビウス商会連合）」への納品もシーズン上限まで回収しておくとお得です。</div>
+<div class="box note">※ワールドレイドはS4で一時閉鎖中（報酬は毎週メール自動配布）。</div>
 </section>
 
-<section id="meta">
-<h2>🏆 S4環境クラス傾向（大陸版参考）</h2>
-<p>大陸版S4の評価では、<b>アタッカー間のクラス差は比較的小さく、装備・S4バトルイマジン・プレイヤースキルで火力が決まる環境</b>とされています。自分の好きな職を極めるのが一番です。</p>
-
-<div class="tw"><table>
-<tr><th>ロール</th><th>大陸版S4 注目流派（参考）</th><th>ポイント</th></tr>
-<tr><td><b>タンク</b></td><td><b>光盾 / 剛身</b>（王朝）<br>次点：光砕 / 剛守</td><td>基本は光盾・剛身の2強。光盾で受けきれない場面は剛身が輝く</td></tr>
-<tr><td><b>ヒーラー</b></td><td><b>響奏</b>（王朝） / <b>狂音(天武器前提)</b><br>次点：威咲 / 森癒</td><td>響奏は安定感抜群。狂音は天武器（暁光）＋高額投資で圧倒的火力</td></tr>
-<tr><td><b>アタッカー</b></td><td>月影・霜天・氷牙・乱風・狼弓・炎舞・双炎 等</td><td>クラス差が小さく横並び。S4新イマジン＆映痕の完成度で大きく伸びる</td></tr>
-</table></div>
-
-<div class="box ok"><b>💰 過去イマジンを流用しやすいコスパ優秀クラス（大陸版S4例）</b><br>
-・<b>響奏</b>（ティナ＋ガトグリフ） ／ <b>鷹弓・雷刃・炎舞</b>（イゴレウス＋ロローラ） ／ <b>氷牙</b>（イゴレウス＋ボイス）<br>
-※日本版ではバランス調整や環境差により変動する可能性があります。</div>
-</section>
-
-<section id="sources">
-<h2>🔗 出典と注意</h2>
-<ul>
-<li><a href="https://blueprotocol-fan.com/bpsr-s4-update-jp-20261116/" target="_blank" rel="noopener">スタレゾふぁん！日本版S4アップデート内容まとめ</a>（2026/11/16付公式アップデート情報ベース）</li>
-<li><a href="https://blueprotocol-fan.com/sr-raid-gear/" target="_blank" rel="noopener">スタレゾふぁん！武器・装備入手方法と強化まとめ</a></li>
-<li><a href="https://blueprotocol-fan.com/bpsr-s4-ex-effect/" target="_blank" rel="noopener">スタレゾふぁん！S4限定効果「映痕」「祈願心相晶」「因子」まとめ</a></li>
-<li><a href="https://blueprotocol-fan.com/bpsr-battle-imagine-s4/" target="_blank" rel="noopener">スタレゾふぁん！S4バトルイマジン一覧・性能まとめ</a></li>
-<li><a href="https://blueprotocol-fan.com/bpsr-recommended-classes/" target="_blank" rel="noopener">スタレゾふぁん！最新クラスティアリスト（S4参考）</a></li>
-<li><a href="https://blueprotocol-fan.com/bpsr-todo-list/" target="_blank" rel="noopener">スタレゾふぁん！やることリスト（日課・週課）</a></li>
-<li>GameWith（スタレゾ攻略）…祈り強度・暁光武器・ルーン装備の補足（検索結果で確認）</li>
-</ul>
-<div class="box warn">一部アイテム名称（ルーン合金・結晶など）は大陸版由来の表記を含みます。日本版アップデートにより名称や数値が調整される場合があるため、最終確認はゲーム内表示をご確認ください。</div>
-</section>
-</main>
-<footer>最終確認日：2026年11月30日 ／ <a href="index.html">📖 ダンジョン攻略ガイドへ</a></footer>
+<div class="pager"><a href="index.html">← 🗺️ ダンジョン一覧</a><a href="reference.html">📊 数値資料ページへ →</a></div></main>
+<footer>最終確認日：2026年11月30日 ／ <a href="index.html">ダンジョン一覧</a> ・ <a href="roadmap.html">育成ロードマップ</a> ・ <a href="reference.html">数値資料</a></footer>
+<div id="lb" role="dialog" aria-modal="true"><img alt=""><p></p></div>
 <button id="totop" type="button" aria-label="ページ上部へ">↑</button>
 <script>
 (function(){
@@ -437,17 +265,31 @@ footer{font-size:.8rem;color:var(--sub);padding:10px 14px 44px;max-width:820px;m
     else{r.setAttribute('data-theme','dark');localStorage.setItem('sr-theme','dark');}
     upd();
   });
-  document.querySelectorAll('section[id] > h2').forEach(function(h){
-    var id=h.parentElement.id;
-    if(['overview','phase1','phase2','phase3','phase4','gear','matrix','mod','imagine','routine','meta'].indexOf(id)<0)return;
-    var b=document.createElement('button');b.type='button';b.className='copy-btn';b.textContent='🔗 URLコピー';
-    b.addEventListener('click',function(){
-      var u=location.protocol.indexOf('http')===0?(location.origin+location.pathname+'#'+id):('https://makkin86-star.github.io/Starezo/roadmap.html#'+id);
-      if(navigator.clipboard){navigator.clipboard.writeText(u).then(function(){b.textContent='✅ コピー済';setTimeout(function(){b.textContent='🔗 URLコピー';},1800);});}
-      else{prompt('このURLをコピーしてDiscordに貼れます',u);}
-    });
-    h.appendChild(b);
+  var lb=document.getElementById('lb'),lbi=lb.querySelector('img'),lbp=lb.querySelector('p');
+  document.querySelectorAll('figure img').forEach(function(im){
+    im.addEventListener('click',function(){lbi.src=im.src;lbp.textContent=(im.alt||'')+'（タップで閉じる）';lb.classList.add('open');});
   });
+  lb.addEventListener('click',function(){lb.classList.remove('open');});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')lb.classList.remove('open');});
+  document.querySelectorAll('.copy-btn').forEach(function(b){
+    b.addEventListener('click',function(){
+      var u=b.getAttribute('data-url')||location.href;
+      if(navigator.clipboard){navigator.clipboard.writeText(u).then(function(){var t=b.textContent;b.textContent='✅ コピー済';setTimeout(function(){b.textContent=t;},1600);});}
+      else{prompt('URLをコピー',u);}
+    });
+  });
+  document.querySelectorAll('.rtab').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var rt=btn.getAttribute('data-rt');
+      document.querySelectorAll('.rtab').forEach(function(x){x.classList.toggle('act',x===btn);});
+      document.querySelectorAll('.role-panel').forEach(function(p){p.classList.toggle('show',p.getAttribute('data-rp')===rt);});
+      try{localStorage.setItem('sr-last-role',rt);}catch(e){}
+    });
+  });
+  try{var lr=localStorage.getItem('sr-last-role');if(lr){var b=document.querySelector('.rtab[data-rt="'+lr+'"]');if(b)b.click();}}catch(e){}
+  var openAll=document.getElementById('openAll'),closeAll=document.getElementById('closeAll');
+  if(openAll)openAll.addEventListener('click',function(){document.querySelectorAll('details.gim').forEach(function(d){d.open=true;});});
+  if(closeAll)closeAll.addEventListener('click',function(){document.querySelectorAll('details.gim').forEach(function(d){d.open=false;});});
   function updTotal(){
     var all=document.querySelectorAll('ul.check[data-key^="p"] input[type="checkbox"]'),done=0;
     all.forEach(function(b){if(b.checked)done++;});
@@ -457,12 +299,11 @@ footer{font-size:.8rem;color:var(--sub);padding:10px 14px 44px;max-width:820px;m
     if(pf)pf.style.width=pct+'%';
   }
   document.querySelectorAll('ul.check').forEach(function(ul,ui){
-    var key='sr-rm-'+(ul.getAttribute('data-key')||ui);
+    var key='sr-v2-'+(ul.getAttribute('data-key')||ui);
     var saved={};try{saved=JSON.parse(localStorage.getItem(key)||'{}');}catch(e){}
     var boxes=ul.querySelectorAll('input[type="checkbox"]');
     var stat=document.createElement('span');stat.className='chk-stat';
-    var h3=ul.previousElementSibling;
-    if(h3&&h3.tagName==='H3')h3.appendChild(stat);
+    var h3=ul.previousElementSibling;if(h3&&h3.tagName==='H3')h3.appendChild(stat);
     function updStat(){var c=0;boxes.forEach(function(b){if(b.checked)c++;});stat.textContent=c+' / '+boxes.length;updTotal();}
     boxes.forEach(function(cb,i){
       if(saved[i])cb.checked=true;
@@ -474,8 +315,9 @@ footer{font-size:.8rem;color:var(--sub);padding:10px 14px 44px;max-width:820px;m
     ul.after(rb);
   });
   var tt=document.getElementById('totop');
-  window.addEventListener('scroll',function(){tt.classList.toggle('show',window.scrollY>360);},{passive:true});
+  window.addEventListener('scroll',function(){tt.classList.toggle('show',window.scrollY>320);},{passive:true});
   tt.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'});});
+  
 })();
 </script>
 </body></html>
