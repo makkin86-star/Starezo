@@ -2,9 +2,9 @@
 <html lang="ja"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>S4 20人レイド「蒼穹の彼方・昼夜の果て」攻略｜スタレゾ</title>
-<meta name="description" content="スタレゾS4 20人レイド（ラプシス P1/P2/P3）の必要祈り強度・マクロ・ロール別ギミック攻略まとめ。">
+<meta name="description" content="スタレゾS4 20人レイド（ラプシス P1/P2/P3）のハード・ナイトメア別攻略、タイムライン、マクロまとめ。">
 <meta property="og:title" content="S4 20人レイド「蒼穹の彼方・昼夜の果て」攻略｜スタレゾ">
-<meta property="og:description" content="スタレゾS4 20人レイド（ラプシス P1/P2/P3）の必要祈り強度・マクロ・ロール別ギミック攻略まとめ。">
+<meta property="og:description" content="スタレゾS4 20人レイド（ラプシス P1/P2/P3）のハード・ナイトメア別攻略、タイムライン、マクロまとめ。">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://makkin86-star.github.io/Starezo/raid.html">
 <meta property="og:site_name" content="スタレゾ S4 攻略ガイド">
@@ -170,10 +170,71 @@ footer{font-size:.78rem;color:var(--sub);padding:10px 14px 44px;max-width:820px;
 .macro-box{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:10px 0}
 .macro-hdr{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;font-size:.86rem}
 .macro-box pre{margin:0;white-space:pre-wrap;font-family:ui-monospace,Consolas,monospace;font-size:.82rem;line-height:1.6;background:var(--bg);padding:8px 10px;border-radius:8px;border:1px solid var(--line)}
-.tl-list{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0;padding:0;list-style:none}
-.tl-list li{background:var(--card2);border:1px solid var(--line);border-radius:8px;padding:4px 9px;font-size:.8rem;font-weight:700}
-.tl-list li.tb{border-color:#dc2626;color:#dc2626}
-.tl-list li.key{border-color:var(--acc);color:var(--acc)}
+
+/* Difficulty switcher */
+.diff-switch{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 14px}
+.ds-btn{display:flex;align-items:center;justify-content:center;gap:6px;padding:10px 12px;border-radius:12px;font-size:.88rem;font-weight:800;text-decoration:none;border:2px solid var(--line);background:var(--card);color:var(--txt);transition:transform .12s,border-color .15s}
+.ds-btn:hover{transform:translateY(-1px)}
+.ds-hard.act{border-color:#0284c7;background:rgba(2,132,199,.14);color:#0369a1}
+[data-theme="dark"] .ds-hard.act{border-color:#38bdf8;background:rgba(56,189,248,.16);color:#7dd3fc}
+.ds-nm.act{border-color:#dc2626;background:rgba(220,38,38,.14);color:#b91c1c}
+[data-theme="dark"] .ds-nm.act{border-color:#f87171;background:rgba(248,113,113,.16);color:#fca5a5}
+
+/* Phase card split buttons on raid.html */
+.raid-card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:8px}
+.raid-card-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.raid-card-name{font-size:1.05rem;font-weight:800}
+.raid-card-meta{font-size:.82rem;color:var(--muted);line-height:1.5}
+.raid-btn-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:4px}
+.raid-btn-row.single{grid-template-columns:1fr}
+.rbtn{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:9px 8px;border-radius:10px;text-decoration:none;font-weight:800;font-size:.86rem;border:1.5px solid var(--line);transition:transform .12s}
+.rbtn:hover{transform:translateY(-1px)}
+.rbtn small{font-size:.7rem;font-weight:600;opacity:.85;margin-top:2px}
+.rbtn-hard{background:rgba(2,132,199,.1);border-color:#0284c7;color:#0369a1}
+[data-theme="dark"] .rbtn-hard{background:rgba(56,189,248,.14);border-color:#38bdf8;color:#7dd3fc}
+.rbtn-nm{background:rgba(220,38,38,.1);border-color:#dc2626;color:#b91c1c}
+[data-theme="dark"] .rbtn-nm{background:rgba(248,113,113,.14);border-color:#f87171;color:#fca5a5}
+.rbtn-pv{background:var(--card2);border-color:var(--line);color:var(--txt)}
+
+/* Vertical Timeline Table */
+.tl-note{font-size:.82rem;margin-bottom:10px}
+.tl-wrap{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--card)}
+.tl-table{width:100%;border-collapse:collapse;font-size:.84rem;table-layout:fixed}
+.tl-table thead th{background:var(--card2);color:var(--muted);font-size:.75rem;font-weight:800;text-align:left;padding:8px 10px;border-bottom:1px solid var(--line)}
+.tl-table td{padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:middle;line-height:1.45;word-break:break-word}
+.tl-table tr:last-child td{border-bottom:none}
+.tl-table .col-time{width:92px}
+.tl-table .col-name{width:34%}
+.tl-table .col-cue{width:auto;color:var(--txt)}
+.tl-phase td{background:var(--card2);font-weight:800;font-size:.83rem;color:var(--acc);padding:8px 10px;border-left:4px solid var(--acc);border-top:1px solid var(--line)}
+.tl-table tbody tr.row-tb td:first-child{border-left:4px solid #dc2626}
+.tl-table tbody tr.row-tb{background:rgba(220,38,38,.07)}
+[data-theme="dark"] .tl-table tbody tr.row-tb{background:rgba(248,113,113,.10)}
+.tl-table tbody tr.row-key td:first-child{border-left:4px solid var(--acc)}
+.tl-table tbody tr.row-key{background:rgba(245,158,11,.05)}
+[data-theme="dark"] .tl-table tbody tr.row-key{background:rgba(251,191,36,.07)}
+.tl-table tbody tr.row-sub td{padding-top:5px;padding-bottom:5px;font-size:.8rem;color:var(--muted)}
+.tl-table tbody tr.row-sub td.col-name b{font-weight:700;color:var(--txt)}
+.tl-time-wrap{display:flex;flex-direction:column;gap:3px;align-items:flex-start}
+.tl-step{font-family:ui-monospace,Consolas,monospace;font-size:.74rem;font-weight:800;color:var(--muted)}
+.tl-step.sub{padding-left:10px}
+.tl-trig{display:inline-block;font-size:.68rem;font-weight:800;padding:1px 5px;border-radius:5px;background:var(--card2);border:1px solid var(--line);color:var(--txt)}
+.tl-time-in{width:56px;padding:2px 5px;font-family:ui-monospace,Consolas,monospace;font-size:.76rem;font-weight:700;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--txt);text-align:center}
+.tl-time-in:focus{outline:none;border-color:var(--acc)}
+.tl-tag{display:inline-block;font-size:.68rem;font-weight:800;padding:1px 6px;border-radius:999px;margin-right:5px;vertical-align:1px}
+.tl-tag.tb{background:#dc2626;color:#fff}
+.tl-tag.key{background:var(--acc);color:#fff}
+.tl-tag.norm{background:var(--card2);border:1px solid var(--line);color:var(--muted)}
+.tl-tag.sub{background:transparent;border:1px solid var(--line);color:var(--muted)}
+.tl-actions{display:flex;justify-content:flex-end;margin-top:6px}
+@media(max-width:540px){
+  .tl-table{font-size:.78rem}
+  .tl-table thead th,.tl-table td{padding:6px 6px}
+  .tl-table .col-time{width:70px}
+  .tl-table .col-name{width:35%}
+  .tl-time-in{width:48px;font-size:.72rem;padding:2px 3px}
+  .tl-tag{display:block;width:fit-content;margin:0 0 2px}
+}
 </style>
 <script>(function(){var s=localStorage.getItem('sr-theme');var d=s?s==='dark':window.matchMedia('(prefers-color-scheme: dark)').matches;if(d)document.documentElement.setAttribute('data-theme','dark');})();</script>
 </head><body>
@@ -190,7 +251,7 @@ footer{font-size:.78rem;color:var(--sub);padding:10px 14px 44px;max-width:820px;
 <div class="hdr-top">
 <div>
 <h1>⚔️ S4 20人レイド「蒼穹の彼方・昼夜の果て」</h1>
-<div class="hdr-meta"><span>📅 確認日：2026/12/14</span><span>👹 ラプシス（P1 / P2 / P3）</span><span>🎁 ルーン装備・闇コア・赤刻印</span></div>
+<div class="hdr-meta"><span>📅 確認日：2026/12/14</span><span>👹 ラプシス（P1 / P2 / P3）</span><span>🛡️ ハード ／ 🔥 ナイトメア別</span></div>
 </div>
 <button id="themeBtn" class="theme-btn" type="button" aria-label="テーマ切替">🌙</button>
 </div>
@@ -199,37 +260,45 @@ footer{font-size:.78rem;color:var(--sub);padding:10px 14px 44px;max-width:820px;
 
 <main>
 <section>
-<h2>⚔️ S4 20人レイド「蒼穹の彼方・昼夜の果て」フェーズ選択</h2>
-<p class="legend">3段階のボス（ラプシス）に挑戦する週間20人レイドです。各カードを押すとロール別担当・マクロ・ギミック解説へ進めます。</p>
+<h2>⚔️ S4 20人レイド「蒼穹の彼方・昼夜の果て」</h2>
+<p class="legend">挑戦する<b>フェーズ</b>と<b>難易度（ハード／ナイトメア）</b>を選んでください。難易度ごとに専用ページへ分かれています。</p>
 <div class="d-grid">
-  <a href="raids/p1.html" class="d-card">
-    <div class="d-top"><span class="d-num">Phase 1</span><span class="badge b-ok">詳細ガイドあり</span></div>
-    <div class="d-name">P1：ラプシス</div>
-    <div class="d-boss">ハード：強度2,120 / 60,200<br>NM：強度3,410 / 67,700</div>
-    <div class="d-drop">📋 マクロ・タイムライン・画像8枚</div>
-  </a>
-  <a href="raids/p2.html" class="d-card">
-    <div class="d-top"><span class="d-num">Phase 2</span><span class="badge b-ok">詳細ガイドあり</span></div>
-    <div class="d-name">P2：ラプシス・極昼</div>
-    <div class="d-boss">ハード：強度2,120 / 62,100<br>NM：強度3,410（スコア要確認）</div>
-    <div class="d-drop">📋 塔踏みマクロ・誘導・画像6枚</div>
-  </a>
-  <a href="raids/p3.html" class="d-card pv-card">
-    <div class="d-top"><span class="d-num">Phase 3</span><span class="badge b-ng">予習プレビュー</span></div>
-    <div class="d-name">P3：ラプシス・極夜</div>
-    <div class="d-boss">ハード：強度2,120 / 63,500<br>NM：強度3,410（スコア要確認）</div>
-    <div class="d-drop">🔍 主要ギミック概要</div>
-  </a>
+  <div class="raid-card">
+    <div class="raid-card-top"><span class="d-num">Phase 1</span><span class="badge b-ok">詳細ガイドあり</span></div>
+    <div class="raid-card-name">P1：ラプシス</div>
+    <div class="raid-card-meta">剣2:2・パックマン・連続爆発・ルーン揃え（NMはタンクスイッチ＆お散歩追加）</div>
+    <div class="raid-btn-row">
+      <a href="raids/p1-hard.html" class="rbtn rbtn-hard">🛡️ ハード<small>強度2,120 / 60,200</small></a>
+      <a href="raids/p1-nm.html" class="rbtn rbtn-nm">🔥 ナイトメア<small>強度3,410 / 67,700</small></a>
+    </div>
+  </div>
+  <div class="raid-card">
+    <div class="raid-card-top"><span class="d-num">Phase 2</span><span class="badge b-ok">詳細ガイドあり</span></div>
+    <div class="raid-card-name">P2：ラプシス・極昼</div>
+    <div class="raid-card-meta">3体分身・反時計回り誘導・時間差頭割り・分身カウンター・塔踏み</div>
+    <div class="raid-btn-row">
+      <a href="raids/p2-hard.html" class="rbtn rbtn-hard">🛡️ ハード<small>強度2,120 / 62,100</small></a>
+      <a href="raids/p2-nm.html" class="rbtn rbtn-nm">🔥 ナイトメア<small>強度3,410 / 要確認</small></a>
+    </div>
+  </div>
+  <div class="raid-card">
+    <div class="raid-card-top"><span class="d-num">Phase 3</span><span class="badge b-ng">予習プレビュー</span></div>
+    <div class="raid-card-name">P3：ラプシス・極夜</div>
+    <div class="raid-card-meta">光と闇の複合ギミック・時光の侵蝕（日本版詳細公開後にハード/NM分割予定）</div>
+    <div class="raid-btn-row single">
+      <a href="raids/p3.html" class="rbtn rbtn-pv">🔍 予習プレビューを見る<small>ハード 2,120 / 63,500 ・ NM 3,410</small></a>
+    </div>
+  </div>
 </div>
 </section>
 
 <section id="req">
 <h2>📊 推奨 祈り強度・能力スコア一覧</h2>
 <div class="tw"><table>
-<tr><th>フェーズ</th><th>ハード（祈り強度・スコア）</th><th>ナイトメア（祈り強度・スコア）</th><th>主な報酬</th></tr>
-<tr><td><a href="raids/p1.html"><b>P1：ラプシス</b></a></td><td>2,120 ・ 60,200</td><td>3,410 ・ 67,700</td><td rowspan="3">闇なき星のコア（週上限4）<br>ルーン合金・結晶<br>清輝の熾金・赤品質ラプシス刻印</td></tr>
-<tr><td><a href="raids/p2.html"><b>P2：ラプシス・極昼</b></a></td><td>2,120 ・ 62,100</td><td>3,410 ・ 要確認</td></tr>
-<tr><td><a href="raids/p3.html"><b>P3：ラプシス・極夜</b></a></td><td>2,120 ・ 63,500</td><td>3,410 ・ 要確認</td></tr>
+<tr><th>フェーズ</th><th>🛡️ ハード（祈り強度・スコア）</th><th>🔥 ナイトメア（祈り強度・スコア）</th><th>主な報酬</th></tr>
+<tr><td><b>P1：ラプシス</b></td><td><a href="raids/p1-hard.html">2,120 ・ 60,200</a></td><td><a href="raids/p1-nm.html">3,410 ・ 67,700</a></td><td rowspan="3">闇なき星のコア（週上限4）<br>ルーン合金・結晶<br>清輝の熾金・赤品質ラプシス刻印</td></tr>
+<tr><td><b>P2：ラプシス・極昼</b></td><td><a href="raids/p2-hard.html">2,120 ・ 62,100</a></td><td><a href="raids/p2-nm.html">3,410 ・ 要確認</a></td></tr>
+<tr><td><b>P3：ラプシス・極夜</b></td><td><a href="raids/p3.html">2,120 ・ 63,500</a></td><td><a href="raids/p3.html">3,410 ・ 要確認</a></td></tr>
 </table></div>
 <p class="legend">※S4ではレイドのイージー廃止・ハード/ナイトメア中心へ調整されています。実際の解放難易度・報酬上限はゲーム内画面もご確認ください。</p>
 </section>
@@ -287,6 +356,28 @@ footer{font-size:.78rem;color:var(--sub);padding:10px 14px 44px;max-width:820px;
   var openAll=document.getElementById('openAll'),closeAll=document.getElementById('closeAll');
   if(openAll)openAll.addEventListener('click',function(){document.querySelectorAll('details.gim').forEach(function(d){d.open=true;});});
   if(closeAll)closeAll.addEventListener('click',function(){document.querySelectorAll('details.gim').forEach(function(d){d.open=false;});});
+  // Timeline time-memo persistence
+  document.querySelectorAll('.tl-table').forEach(function(tbl){
+    var id=tbl.getAttribute('data-tl-id');
+    var key='sr-tl-'+id;
+    var saved={};try{saved=JSON.parse(localStorage.getItem(key)||'{}');}catch(e){}
+    tbl.querySelectorAll('.tl-time-in').forEach(function(inp){
+      var idx=inp.getAttribute('data-idx');
+      if(saved[idx])inp.value=saved[idx];
+      inp.addEventListener('input',function(){
+        saved[idx]=inp.value;
+        try{localStorage.setItem(key,JSON.stringify(saved));}catch(e){}
+      });
+    });
+  });
+  document.querySelectorAll('.tl-reset').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var id=btn.getAttribute('data-tl');
+      try{localStorage.removeItem('sr-tl-'+id);}catch(e){}
+      document.querySelectorAll('.tl-time-in[data-tl="'+id+'"]').forEach(function(inp){inp.value='';});
+    });
+  });
+  // Checklist persistence
   document.querySelectorAll('ul.check').forEach(function(ul,ui){
     var key='sr-raid-'+(ul.getAttribute('data-key')||ui);
     var saved={};try{saved=JSON.parse(localStorage.getItem(key)||'{}');}catch(e){}
